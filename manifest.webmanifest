@@ -25,5 +25,19 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Outils d'entraînement",
+      "url": "outils-entrainement.html"
+    },
+    {
+      "name": "Tir de précision",
+      "url": "tir-de-precision.html"
+    },
+    {
+      "name": "Mon annonce",
+      "url": "annonce.html"
+    }
   ]
 }
