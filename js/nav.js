@@ -82,7 +82,8 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     '.lang-sw{display:inline-flex;align-items:center;flex:none;height:38px;margin-left:.4rem;border:1px solid var(--line,#d5dbe3);border-radius:99px;overflow:hidden;background:var(--card,#fff);font-size:.82rem;font-weight:600}' +
     '.lang-sw>*{padding:0 .6rem;height:100%;display:inline-flex;align-items:center;color:var(--mut,#5a6676);text-decoration:none}' +
     '.lang-sw>[aria-current]{background:var(--txt,#1b2430);color:#fff}.lang-sw a:hover{color:var(--acc,#e0601f)}' +
-    'html.mts-big .lang-sw{height:46px}@media print{.lang-sw{display:none!important}}';
+    'html.mts-big .lang-sw{height:46px}@media print{.lang-sw{display:none!important}}' +
+    '@media(max-width:430px){.lang-sw>[aria-current]{display:none}.lang-sw{margin-left:.25rem}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- Fil d'Ariane + bouton Retour vers la page parente ---------- */
@@ -96,7 +97,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     d.className = 'crumbs'; d.setAttribute('role', 'navigation'); d.setAttribute('aria-label', MTS_L("Fil d'Ariane", 'Breadcrumb'));
     /* site où l'on est + changement de site */
     var sw = document.createElement('span'); sw.className = 'site-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', MTS_L('Changer de site', 'Change site'));
-    sw.innerHTML = '<span class="on" aria-current="true" title="Vous êtes sur SQ"><img class="sw-ico" src="' + rel('img/picto-sq.png') + '" alt="">SQ</span><a href="https://pistol.montirsportif.com/" title="Aller sur le site Pistolet"><img class="sw-ico" src="' + rel('img/picto-pistolet-fftir.png') + '" alt="">Pistolet</a><a href="https://rifle.montirsportif.com/" title="Aller sur le site Carabine"><img class="sw-ico" src="' + rel('img/picto-carabine-fftir.png') + '" alt="">Carabine</a><a href="https://edt.montirsportif.com/" title="Aller sur le site École de tir"><img class="sw-ico" src="' + rel('img/fftir-ecole-de-tir.png') + '" alt="">École de tir</a><a href="https://thot.montirsportif.com/" title="Aller sur le site Thot"><img class="sw-ico" src="' + rel('img/picto-thot.png') + '" alt="">Thot</a><a href="https://tar.montirsportif.com/" title="Aller sur le site TAR (Tir aux Armes Réglementaires)"><img class="sw-ico" src="' + rel('img/picto-tar-fftir.png') + '" alt="">TAR</a><a href="https://club.montirsportif.com/" title="Aller sur le site Club (la vie du club)"><img class="sw-ico" src="' + rel('img/picto-club.png') + '" alt="">Club</a><a href="https://actu.montirsportif.com/" title="Aller sur le site Actu (l’actualité du tir sportif)"><img class="sw-ico" src="' + rel('img/picto-actu.png') + '" alt="">Actu</a>';
+    sw.innerHTML = '<span class="on" aria-current="true" title="' + MTS_L('Vous êtes sur SQ', 'You are on SQ') + '"><img class="sw-ico" src="' + rel('img/picto-sq.png') + '" alt="">SQ</span><a href="https://pistol.montirsportif.com/" title="' + MTS_L('Aller sur le site Pistolet', 'Go to the Pistol site (in French)') + '"><img class="sw-ico" src="' + rel('img/picto-pistolet-fftir.png') + '" alt="">' + MTS_L('Pistolet', 'Pistol') + '</a><a href="https://rifle.montirsportif.com/' + (EN ? 'en/' : '') + '" title="' + MTS_L('Aller sur le site Carabine', 'Go to the Rifle site') + '"><img class="sw-ico" src="' + rel('img/picto-carabine-fftir.png') + '" alt="">' + MTS_L('Carabine', 'Rifle') + '</a><a href="https://edt.montirsportif.com/" title="' + MTS_L('Aller sur le site École de tir', 'Go to the Shooting School site (in French)') + '"><img class="sw-ico" src="' + rel('img/fftir-ecole-de-tir.png') + '" alt="">' + MTS_L('École de tir', 'Shooting School') + '</a><a href="https://thot.montirsportif.com/" title="' + MTS_L('Aller sur le site Thot', 'Go to the Thot site (in French)') + '"><img class="sw-ico" src="' + rel('img/picto-thot.png') + '" alt="">Thot</a><a href="https://tar.montirsportif.com/" title="' + MTS_L('Aller sur le site TAR (Tir aux Armes Réglementaires)', 'Go to the TAR site (service arms, in French)') + '"><img class="sw-ico" src="' + rel('img/picto-tar-fftir.png') + '" alt="">TAR</a><a href="https://club.montirsportif.com/" title="' + MTS_L('Aller sur le site Club (la vie du club)', 'Go to the Club site (in French)') + '"><img class="sw-ico" src="' + rel('img/picto-club.png') + '" alt="">Club</a><a href="https://actu.montirsportif.com/" title="' + MTS_L('Aller sur le site Actu (l’actualité du tir sportif)', 'Go to the Actu site (news, in French)') + '"><img class="sw-ico" src="' + rel('img/picto-actu.png') + '" alt="">Actu</a>';
     d.appendChild(sw);
     var s0 = document.createElement('span'); s0.className = 'sep'; s0.textContent = '›'; d.appendChild(s0);
     chain.forEach(function (c, i) {
@@ -148,7 +149,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     add(rel('navigation.html'), ico('compass') + MTS_L('Naviguer dans le site', 'Find your way around'));
     add(rel('plan-du-site.html'), ico('map') + MTS_L('Plan du site', 'Site map'));
     h(MTS_L('Aussi chez MonTirSportif', 'More from MonTirSportif (in French)'));
-    [['https://pistol.montirsportif.com/', MTS_L('Le site Pistolet ↗', 'The Pistol site ↗')], ['https://rifle.montirsportif.com/', MTS_L('Le site Carabine ↗', 'The Rifle site ↗')], ['https://edt.montirsportif.com/', MTS_L('Le site École de tir ↗', 'The Shooting School site ↗')], ['https://club.montirsportif.com/', MTS_L('Le site Club ↗', 'The Club site ↗')], ['https://actu.montirsportif.com/', MTS_L('Le site Actu ↗', 'The Actu site ↗')]].forEach(function (x) { var l = add(x[0], x[1]); l.target = '_blank'; l.rel = 'noopener'; });
+    [['https://pistol.montirsportif.com/', MTS_L('Le site Pistolet ↗', 'The Pistol site ↗')], ['https://rifle.montirsportif.com/' + (EN ? 'en/' : ''), MTS_L('Le site Carabine ↗', 'The Rifle site ↗')], ['https://edt.montirsportif.com/', MTS_L('Le site École de tir ↗', 'The Shooting School site ↗')], ['https://club.montirsportif.com/', MTS_L('Le site Club ↗', 'The Club site ↗')], ['https://actu.montirsportif.com/', MTS_L('Le site Actu ↗', 'The Actu site ↗')]].forEach(function (x) { var l = add(x[0], x[1]); l.target = '_blank'; l.rel = 'noopener'; });
     document.body.appendChild(m);
 
     function place() { var r = document.querySelector('header').getBoundingClientRect(); m.style.top = Math.max(0, r.bottom) + 'px'; }
@@ -270,7 +271,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
   var base = me ? me.src.replace(/js\/nav\.js(\?.*)?$/, '') : '';
   var S = [
     ['pistol', MTS_L('Pistolet', 'Pistol'), MTS_L('Pistolet ISSF', 'ISSF pistol (in French)'), 'picto-pistolet-fftir.png'],
-    ['rifle', MTS_L('Carabine', 'Rifle'), MTS_L('Carabine ISSF', 'ISSF rifle (in French)'), 'picto-carabine-fftir.png'],
+    ['rifle', MTS_L('Carabine', 'Rifle'), MTS_L('Carabine ISSF', 'ISSF rifle'), 'picto-carabine-fftir.png'],
     ['edt', MTS_L('École de tir', 'Shooting School'), MTS_L('Les jeunes de 7 à 14 ans', 'Young shooters aged 7 to 14 (in French)'), 'fftir-ecole-de-tir.png'],
     ['sq', 'SQ', MTS_L('Cible électronique Sport Quantum', 'Sport Quantum electronic target'), 'picto-sq.png'],
     ['tar', 'TAR', MTS_L('Tir aux armes réglementaires', 'Service arms shooting (in French)'), 'picto-tar-fftir.png'],
@@ -316,7 +317,7 @@ function MTS_L(fr, en) { return window.MTS_EN ? en : fr; }
     S.forEach(function (s) {
       var inner = '<img class="sw-ico" src="' + base + 'img/' + s[3] + '" alt=""><span>' + s[1] + '<small>' + s[2] + '</small></span>';
       h += s[0] === cur ? '<li><span class="cur" aria-current="true">' + inner + '<span class="ok" aria-hidden="true">✓</span></span></li>'
-                        : '<li><a href="https://' + s[0] + '.montirsportif.com/">' + inner + '</a></li>';
+                        : '<li><a href="https://' + s[0] + '.montirsportif.com/' + (window.MTS_EN && /^(sq|rifle)$/.test(s[0]) ? 'en/' : '') + '">' + inner + '</a></li>';
     });
     dd.innerHTML = h + '</ul>';
     sw.dataset.dd = '1'; sw.parentNode.replaceChild(dd, sw);
