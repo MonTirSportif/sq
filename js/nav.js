@@ -28,6 +28,7 @@
     'navigation.html': ['Naviguer dans le site', 'index.html'],
     'annonce.html': ['Mon annonce', 'index.html'],
     'plan-du-site.html': ['Plan du site', 'index.html'],
+    'groupe-utilisateurs.html': ['Le groupe des utilisateurs', 'index.html'],
     'a-propos.html': ['À propos', 'index.html']
   };
   window.MTS_T = T; window.MTS_KEY = key; window.MTS_BASE = base;
