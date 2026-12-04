@@ -12,6 +12,9 @@
 <title>Mon annonce – SQ – MonTirSportif</title>
 <meta name="description" content="Application gratuite pour travailler l'annonce : touchez votre annonce puis l'impact réel sur un carton ISSF, et suivez annonces justes, écart moyen et progrès.">
 <link rel="canonical" href="https://sq.montirsportif.com/annonce.html">
+<link rel="alternate" hreflang="fr" href="https://sq.montirsportif.com/annonce.html">
+<link rel="alternate" hreflang="en" href="https://sq.montirsportif.com/en/annonce.html">
+<link rel="alternate" hreflang="x-default" href="https://sq.montirsportif.com/annonce.html">
 <link rel="icon" type="image/png" href="img/coeur.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="SQ">
@@ -221,7 +224,7 @@ html.mts-big #annonce-app #an .chart text{font-size:12px}
 </footer>
 
 <script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Vidéo";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
-<script src="js/share.js?v=20261201b"></script>
+<script src="js/share.js?v=20261204en"></script>
 <script>
 (function(){
 'use strict';
@@ -364,7 +367,7 @@ function render(){
   var b='';
   if(st.ann>=3){var bl=Math.hypot(st.bx,st.by);
     b='<p><b>Tendance :</b> vos impacts tombent en moyenne <b>'+fr(Math.abs(st.by))+' mm '+(st.by>=0?'plus haut':'plus bas')+'</b> et <b>'+fr(Math.abs(st.bx))+' mm '+(st.bx>=0?'plus à droite':'plus à gauche')+'</b> que vos annonces.</p>';
-    if(st.ann>=5&&bl>=c.step/2&&bl>=0.6*st.dist) b+='<div class="tip"><b>Un écart toujours dans le même sens</b> (plus d’une demi-zone) : votre annonce est sans doute bonne, c’est le réglage qu’il faut revoir. <a href="reglage-clics.html">Mes clics de réglage →</a></div>';}
+    if(st.ann>=5&&bl>=c.step/2&&bl>=0.6*st.dist) b+='<div class="tip"><b>Un écart toujours dans le même sens</b> (plus d’une demi-zone) : votre annonce est sans doute bonne, c’est le réglage qu’il faut revoir. <a href="https://pistol.montirsportif.com/reglage-clics.html">Mes clics de réglage →</a></div>';}
   if(st.none) b+='<p class="muted">'+st.none+' coup'+(st.none>1?'s':'')+' sans annonce (« Je ne sais pas »).</p>';
   var tg='';Object.keys(TAGS).forEach(function(t){var s=cur.shots.filter(function(x){return x.a&&x.tags.indexOf(t)>=0});if(s.length)tg+='<li>'+TAGS[t]+' : '+Math.round(100*s.filter(function(x){return x.ok}).length/s.length)+' % justes ('+s.length+' coup'+(s.length>1?'s':'')+')</li>'});
   if(tg) b+='<p><b>Selon vos notes :</b></p><ul style="margin:0;padding-left:1.2rem">'+tg+'</ul>';
@@ -424,8 +427,8 @@ $('anCsv').addEventListener('click',function(){var rows=[['seance','date','cible
 render();applyBig();
 })();
 </script>
-<script src="js/nav.js?v=20261204g" defer></script>
-<script src="js/search.js?v=20261202" data-base=""></script>
-<script src="js/listen.js"></script>
+<script src="js/nav.js?v=20261204en" defer></script>
+<script src="js/search.js?v=20261204en" data-base=""></script>
+<script src="js/listen.js?v=20261204en"></script>
 </body>
 </html>
