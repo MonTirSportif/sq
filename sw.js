@@ -1,10 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-<<<<<<< Updated upstream
-var VERSION = 'mts-sq-2026-12-04b-fl-es-de-trad';
-=======
-var VERSION = 'mts-sq-2026-12-04b-fl-es-de-it';
->>>>>>> Stashed changes
+var VERSION = 'mts-sq-2026-12-04b-fl-es-de-trad-it';
 var PRECACHE = [
   "./",
   "a-propos.html",
