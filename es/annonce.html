@@ -207,15 +207,15 @@ html.mts-big #annonce-app #an .chart text{font-size:12px}
 <li><b>Justo después de que salga el disparo</b>, sin mirar el blanco, toca el punto que anuncias, según la imagen de miras en el momento del disparo.</li>
 <li><b>Mira el impacto</b> (catalejo o blanco electrónico) y tócalo en el blanco.</li>
 <li>Si quieres, anota lo que sentiste: tirón del disparador, muñeca, mirada desviada… La app muestra entonces si tus anuncios son más precisos cuando el disparo es bueno.</li>
-<li>Si los impactos caen siempre del mismo lado de tus anuncios, ya no es el anuncio: es el <a href="https://pistol.montirsportif.com/reglage-clics.html">el reglaje de las miras (en francés)</a>.</li>
+<li>Si los impactos caen siempre del mismo lado de tus anuncios, ya no es el anuncio: es el <a href="https://pistol.montirsportif.com/es/reglage-clics.html">el reglaje de las miras</a>.</li>
 </ol>
-<p class="muted">Para anunciar bien: <a href="https://prep.montirsportif.com/preparation-technique.html#annonce">el anuncio del disparo, paso a paso (en francés)</a>.</p>
+<p class="muted">Para anunciar bien: <a href="https://prep.montirsportif.com/es/preparation-technique.html#annonce">el anuncio del disparo, paso a paso</a>.</p>
 </div>
 </div>
 </section><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://sq.montirsportif.com/es/annonce.html</p></main>
 <footer> <img alt="MonTirSportif" class="footlogo" src="../img/logo.png"/> <p><b>MonTirSportif</b> — La pasión por el tiro y por compartir. Escríbenos: <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
-<p class="foot-links"><a href="../c-est-nouveau.html">Novedades (en francés)</a> · <a href="groupe-utilisateurs.html">El grupo SQ Air</a> · <a href="plan-du-site.html">Mapa del sitio</a> · <a href="a-propos.html">Acerca de</a> · <a href="https://pistol.montirsportif.com/bensport.html" rel="noopener" target="_blank">bensport</a></p>
-<div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Aviso legal (en francés)</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Privacidad y cookies (en francés)</a></p></div>
+<p class="foot-links"><a href="../c-est-nouveau.html">Novedades (en francés)</a> · <a href="groupe-utilisateurs.html">El grupo SQ Air</a> · <a href="plan-du-site.html">Mapa del sitio</a> · <a href="a-propos.html">Acerca de</a> · <a href="https://pistol.montirsportif.com/es/bensport.html" rel="noopener" target="_blank">bensport</a></p>
+<div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/es/mentions-legales.html">Aviso legal</a> · <a href="https://pistol.montirsportif.com/es/confidentialite.html">Privacidad y cookies</a></p></div>
 <script defer="" src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
 </footer>
 <script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Vídeo";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
@@ -362,7 +362,7 @@ function render(){
   var b='';
   if(st.ann>=3){var bl=Math.hypot(st.bx,st.by);
     b='<p><b>Tendencia:</b> de media tus impactos caen <b>'+fr(Math.abs(st.by))+' mm '+(st.by>=0?'más alto':'más bajo')+'</b> y <b>'+fr(Math.abs(st.bx))+' mm '+(st.bx>=0?'más a la derecha':'más a la izquierda')+'</b> que tus anuncios.</p>';
-    if(st.ann>=5&&bl>=c.step/2&&bl>=0.6*st.dist) b+='<div class="tip"><b>A gap always in the same direction</b> (more than half a ring): your call is probably right, it is the sight adjustment that needs checking. <a href="https://pistol.montirsportif.com/reglage-clics.html">Sight adjustment clicks (in French) →</a></div>';}
+    if(st.ann>=5&&bl>=c.step/2&&bl>=0.6*st.dist) b+='<div class="tip"><b>A gap always in the same direction</b> (more than half a ring): your call is probably right, it is the sight adjustment that needs checking. <a href="https://pistol.montirsportif.com/es/reglage-clics.html">Sight adjustment clicks →</a></div>';}
   if(st.none) b+='<p class="muted">'+st.none+' shot'+(st.none>1?'s':'')+' sin anuncio («No lo sé»).</p>';
   var tg='';Object.keys(TAGS).forEach(function(t){var s=cur.shots.filter(function(x){return x.a&&x.tags.indexOf(t)>=0});if(s.length)tg+='<li>'+TAGS[t]+': '+Math.round(100*s.filter(function(x){return x.ok}).length/s.length)+' % correctos ('+s.length+' shot'+(s.length>1?'s':'')+')</li>'});
   if(tg) b+='<p><b>Según tus notas:</b></p><ul style="margin:0;padding-left:1.2rem">'+tg+'</ul>';
