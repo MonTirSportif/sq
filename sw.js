@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-04b-fl-es-de-trad-it-seo-qqfl7-carte-it2-cartesite';
+var VERSION = 'mts-sq-2026-12-04b-fl-es-de-trad-it-seo-qqfl7-carte-it2-cartesite-lm';
 var PRECACHE = [
   "./",
   "a-propos.html",
@@ -39,7 +39,7 @@ var PRECACHE = [
   "img/picto-thot.png",
   "img/sportquantum-logo.png",
   "js/listen.js?v=20261204en",
-  "js/nav.js?v=20261205fl",
+  "js/nav.js?v=20261207lm",
   "js/search.js?v=20261204en",
   "js/share.js?v=20261204en",
   "manifest.webmanifest"
