@@ -5,7 +5,15 @@
   if (!root || !window.supabase) return;
   var SB_URL = 'https://usubspvspiuqirugdurj.supabase.co';
   var SB_KEY = 'sb_publishable_7ebnCy3RhxWwxb75Jo8YBw_7hDN-Fkw';
-  var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  var KEEPK = 'mts-sqg-keep', SKEY = 'sb-usubspvspiuqirugdurj-auth-token', MK = 'mts-sqg-membre', HK = 'mts-sqg-hist', QK = 'mts-sqg-queue';
+  function keep() { try { return localStorage.getItem(KEEPK) !== '0'; } catch (e) { return true; } }
+  function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  var STORE = {
+    getItem: function (k) { try { return localStorage.getItem(k) || sessionStorage.getItem(k); } catch (e) { return null; } },
+    setItem: function (k, v) { try { if (keep()) { localStorage.setItem(k, v); sessionStorage.removeItem(k); } else { sessionStorage.setItem(k, v); localStorage.removeItem(k); } } catch (e) {} },
+    removeItem: function (k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} }
+  };
+  var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: STORE } });
   var PAGE = root.getAttribute('data-page'); /* compte | match */
   var LANG = (document.documentElement.lang || 'fr').slice(0, 2);
   var BASE = root.getAttribute('data-base') || '';
@@ -110,6 +118,15 @@
     }
   };
   var L = T[LANG] || T.fr;
+  var K = {
+    fr: { keep: 'Rester connecté sur cet appareil', keep_p: 'Conseillé sur votre téléphone : sur les stands, il n’y a souvent pas de réseau. Décochez sur un appareil partagé.', off: 'Hors réseau : vous restez connecté. Vos résultats sont gardés sur cet appareil et envoyés dès le retour du réseau.', off_prof: 'Le profil se modifie quand le réseau revient.', queued: 'Pas de réseau : résultat gardé sur cet appareil, il sera envoyé dès le retour du réseau.', pending: 'en attente d’envoi', sent_n: 'résultat(s) en attente envoyé(s).', off_login: 'Pas de réseau : la connexion demande Internet. Cochez « Rester connecté » la prochaine fois pour garder l’accès sur le stand.' },
+    en: { keep: 'Stay signed in on this device', keep_p: 'Recommended on your phone: there is often no network at the range. Untick on a shared device.', off: 'No network: you stay signed in. Your results are kept on this device and sent as soon as the network is back.', off_prof: 'Your profile can be edited when the network is back.', queued: 'No network: result kept on this device, it will be sent as soon as the network is back.', pending: 'waiting to be sent', sent_n: 'pending result(s) sent.', off_login: 'No network: signing in needs the Internet. Tick “Stay signed in” next time to keep access at the range.' },
+    de: { keep: 'Auf diesem Gerät angemeldet bleiben', keep_p: 'Empfohlen auf deinem Handy: Am Schießstand gibt es oft kein Netz. Auf einem geteilten Gerät abwählen.', off: 'Kein Netz: Du bleibst angemeldet. Deine Ergebnisse werden auf diesem Gerät gespeichert und gesendet, sobald das Netz zurück ist.', off_prof: 'Das Profil lässt sich wieder bearbeiten, sobald das Netz zurück ist.', queued: 'Kein Netz: Ergebnis auf diesem Gerät gespeichert, es wird gesendet, sobald das Netz zurück ist.', pending: 'wartet auf Versand', sent_n: 'wartende(s) Ergebnis(se) gesendet.', off_login: 'Kein Netz: Die Anmeldung braucht Internet. Wähle beim nächsten Mal „Angemeldet bleiben“, um am Stand Zugriff zu behalten.' },
+    es: { keep: 'Mantener la sesión en este dispositivo', keep_p: 'Recomendado en su teléfono: en las galerías a menudo no hay cobertura. Desmárquelo en un dispositivo compartido.', off: 'Sin cobertura: sigue conectado. Sus resultados se guardan en este dispositivo y se envían en cuanto vuelva la red.', off_prof: 'El perfil podrá modificarse cuando vuelva la red.', queued: 'Sin cobertura: resultado guardado en este dispositivo, se enviará en cuanto vuelva la red.', pending: 'pendiente de envío', sent_n: 'resultado(s) pendiente(s) enviado(s).', off_login: 'Sin cobertura: conectarse requiere Internet. Marque «Mantener la sesión» la próxima vez para conservar el acceso en la galería.' },
+    it: { keep: 'Resta connesso su questo dispositivo', keep_p: 'Consigliato sul telefono: al poligono spesso non c’è rete. Toglilo su un dispositivo condiviso.', off: 'Nessuna rete: resti connesso. I tuoi risultati restano su questo dispositivo e vengono inviati appena torna la rete.', off_prof: 'Il profilo si modifica quando torna la rete.', queued: 'Nessuna rete: risultato salvato su questo dispositivo, verrà inviato appena torna la rete.', pending: 'in attesa di invio', sent_n: 'risultato/i in attesa inviato/i.', off_login: 'Nessuna rete: l’accesso richiede Internet. La prossima volta spunta «Resta connesso» per mantenere l’accesso al poligono.' },
+    pt: { keep: 'Manter a sessão neste dispositivo', keep_p: 'Aconselhado no telemóvel: nas carreiras de tiro muitas vezes não há rede. Desmarque num dispositivo partilhado.', off: 'Sem rede: continua ligado. Os seus resultados ficam neste dispositivo e são enviados assim que a rede voltar.', off_prof: 'O perfil pode ser alterado quando a rede voltar.', queued: 'Sem rede: resultado guardado neste dispositivo, será enviado assim que a rede voltar.', pending: 'à espera de envio', sent_n: 'resultado(s) pendente(s) enviado(s).', off_login: 'Sem rede: iniciar sessão requer Internet. Da próxima vez, marque «Manter a sessão» para manter o acesso na carreira de tiro.' }
+  }[LANG] || null;
+  if (!K) K = { keep: 'Rester connecté sur cet appareil', keep_p: '', off: 'Hors réseau : vous restez connecté.', off_prof: '', queued: 'Résultat gardé sur cet appareil.', pending: 'en attente d’envoi', sent_n: 'résultat(s) envoyé(s).', off_login: 'Pas de réseau.' };
   /* Libellés de l'export texte (.txt) et des deux boutons de téléchargement */
   var X = {
     fr: { txt: 'Télécharger mes données (texte)', json: 'Télécharger mes données (JSON)', h: 'MES DONNÉES – GROUPE DES UTILISATEURS SQ AIR', made: 'Fichier créé le', acc: 'Compte', mail: 'Adresse mail', created: 'Compte créé le', prof: 'Profil', res: 'Résultats', sug: 'Suggestions', tir: 'Tirages au sort', none: 'aucun', yes: 'oui', no: 'non', coups: 'coups', pub: 'dans les classements' },
@@ -178,7 +195,7 @@
   document.head.appendChild(st);
 
   var st2 = document.createElement('style');
-  st2.textContent = '#sqg-app{max-width:1100px;margin:1.2rem auto 0;padding:0 1rem;box-sizing:border-box}.sqg-f{align-items:end}.sqg-chk input,.sqg-prefs input{accent-color:var(--acc)}.sqg-acct{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--card));border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1rem}' +
+  st2.textContent = '.sqg-keep{display:flex;gap:.55rem;align-items:flex-start;flex-basis:100%;margin-top:.2rem;font-size:.92rem;cursor:pointer}.sqg-keep input{width:1.15rem;height:1.15rem;margin-top:.15rem;accent-color:var(--acc);flex:none}.sqg-keep small{display:block;color:var(--mut);font-size:.8rem}.sqg-off{background:#fff4e0;border:1px solid #f0c674;border-radius:12px;padding:.6rem .9rem;margin:-.4rem 0 1rem;font-weight:600}.sqg-pend{color:#b26a00;font-size:.8rem;font-weight:600}' + '#sqg-app{max-width:1100px;margin:1.2rem auto 0;padding:0 1rem;box-sizing:border-box}.sqg-f{align-items:end}.sqg-chk input,.sqg-prefs input{accent-color:var(--acc)}.sqg-acct{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--card));border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1rem}' +
     '.sqg-av{width:3.2rem;height:3.2rem;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:700;flex:none;text-transform:uppercase}' +
     '.sqg-acct-t{flex:1;min-width:12rem}.sqg-acct-t b{display:block;font-size:1.15rem;line-height:1.25}.sqg-acct-t small{display:block;color:var(--mut);font-size:.85rem;overflow-wrap:anywhere}' +
     '.sqg-badge{display:inline-block;margin-top:.3rem;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.15rem .55rem;border-radius:99px;background:#e6f4ea;color:#2e7d32}.sqg-badge.todo{background:#fff4e5;color:#a15c00}' +
@@ -195,7 +212,7 @@
   document.head.appendChild(st2);
 
   /* ---------- état ---------- */
-  var user = null, membre = null;
+  var user = null, membre = null, OFF = false;
   function render(html) { root.innerHTML = html + '<p class="sqg-note">🔒 ' + esc(L.priv) + '</p>'; status(); }
   function status() {
     try { if (membre && membre.pseudo) localStorage.setItem('mts-sqg-pseudo', membre.pseudo); else if (!user) localStorage.removeItem('mts-sqg-pseudo'); } catch (e) {}
@@ -218,9 +235,16 @@
     var nm = (membre && membre.pseudo) || user.email, since = '';
     try { since = new Date(user.created_at).toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
     return '<div class="sqg-acct"><span class="sqg-av" aria-hidden="true">' + esc(nm.charAt(0)) + '</span><div class="sqg-acct-t"><b>' + esc(nm) + '</b><small>' + (nm !== user.email ? esc(user.email) + (since ? ' · ' : '') : '') + (since ? esc(U.since) + ' ' + esc(since) : '') + '</small>' +
-      '<span class="sqg-badge' + (membre ? '' : ' todo') + '">' + esc(membre ? U.member : U.todo) + '</span></div><button type="button" class="sqg-btn sec" id="sqg-out">' + esc(L.logout) + '</button></div>';
+      '<span class="sqg-badge' + (membre ? '' : ' todo') + '">' + esc(membre ? U.member : U.todo) + '</span></div><button type="button" class="sqg-btn sec" id="sqg-out">' + esc(L.logout) + '</button>' +
+      '<label class="sqg-keep" title="' + esc(K.keep_p) + '"><input type="checkbox" id="sqg-keep"' + (keep() ? ' checked' : '') + '><span><b>' + esc(K.keep) + '</b><small>' + esc(K.keep_p) + '</small></span></label></div>' +
+      (OFF ? '<p class="sqg-off">📶 ' + esc(K.off) + '</p>' : '');
   }
-  function bindHeader() { $('#sqg-out').addEventListener('click', function () { sb.auth.signOut().then(function () { user = null; membre = null; try { localStorage.removeItem('mts-sqg-pseudo'); } catch (e) {} start(); }); }); }
+  function bindHeader() {
+    $('#sqg-keep').addEventListener('change', function () {
+      try { localStorage.setItem(KEEPK, this.checked ? '1' : '0'); var v = localStorage.getItem(SKEY) || sessionStorage.getItem(SKEY); if (v) STORE.setItem(SKEY, v); } catch (e) {}
+      if (window.MTS_SQG_STATUS) window.MTS_SQG_STATUS();
+    });
+    $('#sqg-out').addEventListener('click', function () { sb.auth.signOut({ scope: OFF ? 'local' : 'global' }).then(function () { ls(MK, null); ls(HK, null); user = null; membre = null; try { localStorage.removeItem('mts-sqg-pseudo'); } catch (e) {} start(); }); }); }
 
   function profileForm(isNew) {
     var m = membre || { pays: LANG === 'de' ? 'DE' : 'FR', langue: LANG, disciplines: [] };
@@ -253,7 +277,7 @@
       var q = membre ? sb.from('membres').update(row).eq('id', user.id).select().single() : sb.from('membres').insert(row).select().single();
       q.then(function (r) {
         if (r.error) { msg(pm, r.error.code === '23505' ? L.pseudo_taken : L.err + errText(r.error)); return; }
-        var wasNew = !membre; membre = r.data; status(); msg(pm, L.saved, true); if (wasNew && after) after();
+        var wasNew = !membre; membre = r.data; ls(MK, membre); status(); msg(pm, L.saved, true); if (wasNew && after) after();
       });
     });
   }
@@ -265,6 +289,7 @@
       '<div class="sqg-sub"><h3>' + esc(U.dl_t) + '</h3><p>' + esc(U.dl_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-txt">⬇ ' + esc(X.txt) + '</button><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(X.json) + '</button></div></div>' +
       '<div class="sqg-sub dz"><h3>' + esc(U.dz_t) + '</h3><p>' + esc(U.dz_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn danger" id="sqg-del">' + esc(L.del) + '</button><span id="sqg-dm" class="sqg-msg"></span></div></div></div>' : ''));
     bindHeader(); bindProfile(viewCompte);
+    if (OFF) { Array.prototype.forEach.call(root.querySelectorAll('#sqg-prof input,#sqg-prof select,#sqg-prof button,button[form=sqg-prof],#sqg-txt,#sqg-exp,#sqg-del'), function (x) { x.disabled = true; }); var pf = $('#sqg-prof'); if (pf) pf.insertAdjacentHTML('beforebegin', '<p class="sqg-msg ko">' + esc(K.off_prof) + '</p>'); }
     if (!membre) return;
     function getAll() {
       return Promise.all([sb.from('membres').select('*').eq('id', user.id), sb.from('resultats').select('*').eq('membre_id', user.id).order('jour'), sb.from('suggestions').select('*').eq('membre_id', user.id), sb.from('tirages').select('*')]);
@@ -330,8 +355,13 @@
     $('#sqg-res').addEventListener('submit', function (e) {
       e.preventDefault(); var rm = $('#sqg-rm'), n = +$('#r-coups').value, s = +$('#r-score').value, dec = $('#r-dec').checked;
       if (s > n * (dec ? 10.9 : 10)) { msg(rm, L.score_max); return; }
-      sb.from('resultats').insert({ jour: $('#r-jour').value, type: $('#r-type').value, discipline: $('#r-disc').value, nb_coups: n, score: s, decimal: dec,
-        competition: $('#r-comp').value.trim() || null, notes: $('#r-notes').value.trim() || null, public: !!($('#r-pub') && $('#r-pub').checked) }).then(function (r) {
+      var row = { jour: $('#r-jour').value, type: $('#r-type').value, discipline: $('#r-disc').value, nb_coups: n, score: s, decimal: dec,
+        competition: $('#r-comp').value.trim() || null, notes: $('#r-notes').value.trim() || null, public: !!($('#r-pub') && $('#r-pub').checked) };
+      if (OFF || !navigator.onLine) {
+        var q = ls(QK) || []; q.push(Object.assign({ _q: Date.now(), _u: user.id }, row)); ls(QK, q.slice(-200));
+        msg(rm, K.queued, true); $('#r-score').value = ''; $('#r-comp').value = ''; $('#r-notes').value = ''; loadHist(); return;
+      }
+      sb.from('resultats').insert(row).then(function (r) {
         if (r.error) { msg(rm, L.err + errText(r.error)); return; }
         msg(rm, L.added, true); $('#r-score').value = ''; $('#r-comp').value = ''; $('#r-notes').value = ''; loadHist();
       });
@@ -347,11 +377,20 @@
       var q = ''; try { q = new URL(x.lien_sq).searchParams.get('s') || ''; } catch (e) {}
       return q ? ' <a class="sqg-ana" href="' + BASE + 'analyser-seance.html?s=' + encodeURIComponent(q) + '" title="Voir l’analyse de la séance" aria-label="Voir l’analyse de la séance" style="text-decoration:none">📊</a>' : '';
     }
+    function showHist(data) {
+        var q = (ls(QK) || []).filter(function (x) { return x._u === user.id; });
+        rows = q.concat(data || []);
+        if (!rows.length) { $('#sqg-hist').innerHTML = '<p>' + esc(L.none) + '</p>'; $('#sqg-stats').innerHTML = ''; return; }
+        drawHist();
+    }
     function loadHist() {
+      if (OFF || !navigator.onLine) { showHist(ls(HK)); return; }
       sb.from('resultats').select('*').eq('membre_id', user.id).order('jour', { ascending: false }).order('id', { ascending: false }).limit(500).then(function (r) {
         if (r.error) { $('#sqg-hist').textContent = L.err + errText(r.error); return; }
-        rows = r.data || [];
-        if (!rows.length) { $('#sqg-hist').innerHTML = '<p>' + esc(L.none) + '</p>'; $('#sqg-stats').innerHTML = ''; return; }
+        ls(HK, (r.data || []).slice(0, 300)); showHist(r.data);
+      });
+    }
+    function drawHist() {
         var by = {}; rows.forEach(function (x) { var k = x.discipline + '|' + x.nb_coups; (by[k] = by[k] || []).push(+x.score); });
         $('#sqg-stats').innerHTML = '<div class="sqg-stats">' + Object.keys(by).map(function (k) {
           var p = k.split('|'), a = by[k], best = Math.max.apply(null, a), avg = a.reduce(function (s, v) { return s + v; }, 0) / a.length;
@@ -359,11 +398,11 @@
         }).join('') + '</div>';
         $('#sqg-hist').innerHTML = '<table class="sqg-tbl"><thead><tr><th>' + esc(L.jour) + '</th><th>' + esc(L.type) + '</th><th>' + esc(L.discipline) + '</th><th class="hide-s">' + esc(L.coups) + '</th><th>' + esc(L.score) + '</th><th class="hide-s">' + esc(L.compet).replace(/\s*\(.*\)/, '') + '</th><th></th></tr></thead><tbody>' +
           rows.map(function (x) {
-            return '<tr><td>' + esc(fmtDate(x.jour)) + '</td><td>' + esc(x.type === 'match' ? L.match : L.entr) + '</td><td>' + esc(DLAB[x.discipline] || x.discipline) + '</td><td class="hide-s">' + x.nb_coups + '</td><td class="n">' + (+x.score).toFixed(x.decimal ? 1 : 0) + anaLink(x) +
-              '</td><td class="hide-s">' + esc(x.competition || '') + '</td><td><button type="button" class="sqg-x" data-id="' + x.id + '" title="' + esc(L.delr) + '" aria-label="' + esc(L.delr) + '">✕</button></td></tr>';
+            return '<tr' + (x._q ? ' class="pend"' : '') + '><td>' + esc(fmtDate(x.jour)) + (x._q ? '<br><span class="sqg-pend">⏳ ' + esc(K.pending) + '</span>' : '') + '</td><td>' + esc(x.type === 'match' ? L.match : L.entr) + '</td><td>' + esc(DLAB[x.discipline] || x.discipline) + '</td><td class="hide-s">' + x.nb_coups + '</td><td class="n">' + (+x.score).toFixed(x.decimal ? 1 : 0) + anaLink(x) +
+              '</td><td class="hide-s">' + esc(x.competition || '') + '</td><td>' + (x._q ? '' : '<button type="button" class="sqg-x" data-id="' + x.id + '" title="' + esc(L.delr) + '" aria-label="' + esc(L.delr) + '">✕</button>') + '</td></tr>';
           }).join('') + '</tbody></table>';
-      });
     }
+    window.addEventListener('mts-sqg-synced', loadHist);
     $('#sqg-hist').addEventListener('click', function (e) {
       var b = e.target.closest('.sqg-x'); if (!b || !confirm(L.delr_c)) return;
       sb.from('resultats').delete().eq('id', +b.dataset.id).then(function (r) { if (r.error) alert(L.err + errText(r.error)); else loadHist(); });
@@ -371,15 +410,40 @@
     loadHist();
   }
 
+  function flush() {
+    var q = ls(QK) || []; if (!q.length || !navigator.onLine) return Promise.resolve(0);
+    return sb.auth.getSession().then(function (r) {
+      var u = r.data.session && r.data.session.user; if (!u) return 0;
+      var mine = q.filter(function (x) { return x._u === u.id; }), rest = q.filter(function (x) { return x._u !== u.id; });
+      if (!mine.length) return 0;
+      var rows = mine.map(function (x) { var o = Object.assign({}, x); delete o._q; delete o._u; return o; });
+      return sb.from('resultats').insert(rows).then(function (res) { if (res.error) return 0; ls(QK, rest.length ? rest : null); return mine.length; });
+    });
+  }
+  window.addEventListener('online', function () {
+    OFF = false;
+    flush().then(function (n) { if (n) { window.dispatchEvent(new Event('mts-sqg-synced')); var m = $('#sqg-rm') || $('#sqg-pm'); if (m) msg(m, n + ' ' + K.sent_n, true); } start(); });
+  });
+  window.addEventListener('offline', function () { if (user && membre) { OFF = true; start(); } });
   function start() {
-    if (!navigator.onLine) { render('<div class="sqg-card"><p>' + esc(L.offline) + '</p></div>'); return; }
+    if (!navigator.onLine) {
+      var sv = null; try { sv = JSON.parse(STORE.getItem(SKEY) || 'null'); } catch (e) {}
+      var cm = ls(MK);
+      if (sv && sv.user && cm && cm.id === sv.user.id) {
+        OFF = true; user = sv.user; membre = cm;
+        if (PAGE === 'match') viewMatch(); else viewCompte(); return;
+      }
+      render('<div class="sqg-card"><p>' + esc(sv && sv.user ? L.offline : K.off_login) + '</p></div>'); return;
+    }
+    OFF = false;
     root.innerHTML = '<p>' + esc(L.loading) + '</p>';
     sb.auth.getSession().then(function (r) {
       user = r.data.session && r.data.session.user;
       if (!user) { membre = null; viewLogin(); return; }
       sb.from('membres').select('*').eq('id', user.id).maybeSingle().then(function (m) {
         if (m.error) { render(header() + '<div class="sqg-card"><p class="sqg-msg ko">' + esc(L.err + errText(m.error)) + '</p></div>'); bindHeader(); return; }
-        membre = m.data;
+        membre = m.data; ls(MK, membre);
+        flush().then(function (n) { if (n && PAGE === 'match') window.dispatchEvent(new Event('mts-sqg-synced')); });
         if (PAGE === 'match') viewMatch(); else viewCompte();
       });
     });

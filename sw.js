@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-08-statut-gc-bk-as';
+var VERSION = 'mts-sq-2026-12-08-hors-reseau';
 var PRECACHE = [
   "./",
   "a-propos.html",
@@ -8,6 +8,18 @@ var PRECACHE = [
   "c-est-nouveau.html",
   "enregistrer-match.html",
   "gerer-compte.html",
+  "js/vendor/supabase-2.120.0.js",
+  "js/sq-groupe.js?v=20261208off",
+  "en/gerer-compte.html",
+  "en/enregistrer-match.html",
+  "de/gerer-compte.html",
+  "de/enregistrer-match.html",
+  "es/gerer-compte.html",
+  "es/enregistrer-match.html",
+  "it/gerer-compte.html",
+  "it/enregistrer-match.html",
+  "pt/gerer-compte.html",
+  "pt/enregistrer-match.html",
   "groupe-utilisateurs.html",
   "index.html",
   "jeux.html",
@@ -46,7 +58,7 @@ var PRECACHE = [
   "img/picto-thot.png",
   "img/sportquantum-logo.png",
   "js/listen.js?v=20261207pt",
-  "js/sq-statut.js?v=20261208st",
+  "js/sq-statut.js?v=20261208off",
   "js/nav.js?v=20261208mce",
   "js/search.js?v=20261207pt",
   "js/share.js?v=20261207pt",

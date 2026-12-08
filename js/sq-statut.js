@@ -20,7 +20,7 @@
   document.head.appendChild(st);
 
   function session() {
-    try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.currentSession) s = s.currentSession; return s && s.user && (s.refresh_token || s.access_token) ? s : null; } catch (e) { return null; }
+    try { var s = JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || 'null'); if (s && s.currentSession) s = s.currentSession; return s && s.user && (s.refresh_token || s.access_token) ? s : null; } catch (e) { return null; }
   }
   function pseudo() { try { return localStorage.getItem('mts-sqg-pseudo') || ''; } catch (e) { return ''; } }
 
