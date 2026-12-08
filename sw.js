@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-04b-fl-es-de-trad-it-seo-qqfl7-carte-it2-cartesite-lm-cs2-it3-lf';
+var VERSION = 'mts-sq-2026-12-07pt';
 var PRECACHE = [
   "./",
   "a-propos.html",
@@ -15,6 +15,7 @@ var PRECACHE = [
   "suivi.html",
   "tir-de-precision.html",
   "offline.html",
+  "pt/offline.html",
   "en/offline.html",
   "it/offline.html",
   "de/offline.html",
@@ -38,10 +39,10 @@ var PRECACHE = [
   "img/picto-tar-fftir.png",
   "img/picto-thot.png",
   "img/sportquantum-logo.png",
-  "js/listen.js?v=20261204en",
-  "js/nav.js?v=20261207lm",
-  "js/search.js?v=20261204en",
-  "js/share.js?v=20261204en",
+  "js/listen.js?v=20261207pt",
+  "js/nav.js?v=20261207pt",
+  "js/search.js?v=20261207pt",
+  "js/share.js?v=20261207pt",
   "manifest.webmanifest"
 ];
 
