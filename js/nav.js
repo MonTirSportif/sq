@@ -38,6 +38,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
   var T = {
     'index.html': ['Accueil', null],
     'outils-entrainement.html': ["Outils d'entraînement", 'index.html'],
+    'analyser-seance.html': ["Analyser ma séance", 'outils-entrainement.html'],
     'tir-de-precision.html': ['Tir de précision', 'index.html'],
     'jeux.html': ['Les jeux', 'index.html'],
     'suivi.html': ['Suivi et entretien', 'index.html'],
@@ -57,6 +58,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
   if (EN) T = {
     'index.html': ['Home', null],
     'outils-entrainement.html': ['Training tools', 'index.html'],
+    'analyser-seance.html': ["Analyse my session", 'outils-entrainement.html'],
     'tir-de-precision.html': ['Precision shooting', 'index.html'],
     'jeux.html': ['Games', 'index.html'],
     'suivi.html': ['Tracking and maintenance', 'index.html'],
