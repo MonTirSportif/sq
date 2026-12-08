@@ -3,11 +3,14 @@
    puis transmet la séance à l'analyse (analyse-match.js) sur la même page. Rien n'est envoyé. */
 (function () {
 'use strict';
-const KEY = 'mts-analyse-match', PREF = 'mts-seance-disc';
+const KEY = 'mts-analyse-match', PREF = 'mts-seance-disc', HK = 'mts-seance-liens';
+const ROOT = (document.currentScript && document.currentScript.src.replace(/js\/analyse-seance\.js.*$/, '')) || '';
 const $ = id => document.getElementById(id);
+const T = (fr, ...a) => (window.MTS_AT ? window.MTS_AT(fr, ...a) : fr.replace(/\{(\d)\}/g, (_, i) => a[i]));
+const esc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const DISC = {
-  p10: { label: 'Pistolet 10 m', code: '100', max: 10, dec: false, mouche: true, kind: 'int' },
-  c10: { label: 'Carabine 10 m', code: '104', max: 10.9, dec: true, mouche: false, kind: 'dec' }
+  p10: { label: T('Pistolet 10 m'), code: '100', max: 10, dec: false, mouche: true, kind: 'int' },
+  c10: { label: T('Carabine 10 m'), code: '104', max: 10.9, dec: true, mouche: false, kind: 'dec' }
 };
 let last = null; // dernière séance lue : { all, card, start, src }
 
@@ -25,7 +28,7 @@ function show(scroll) {
   if (!last) return;
   const all = last.all.slice();
   const match = all.filter(p => !p.e).sort((a, b) => (a.o - b.o) || (a.ts - b.ts));
-  if (!match.length) { msg('Aucun coup de match dans cette séance (seulement des coups d’essai ?).', true); return; }
+  if (!match.length) { msg(T('Aucun coup de match dans cette séance (seulement des coups d’essai ?).'), true); return; }
   let disc = $('se-disc').value;
   if (disc === 'auto') disc = sqDisc(last.card) || pref() || 'p10';
   const D = DISC[disc];
@@ -41,12 +44,13 @@ function show(scroll) {
   const xr = disc === 'p10' ? 4.75 : -1;
   const sqv = { disc, card: last.card || D.label, start,
     shots: all.map(p => ({ e: !!p.e, s: p.e ? 0 : p.s, o: p.o, sd: p.sd, x: p.x, y: p.y, t: p.ts, x10: Math.floor(p.sd + 1e-9) === 10 && Math.hypot(p.x, p.y) <= xr })) };
-  const A = { v: 1, name: 'Séance SQ' + (last.card ? ' · ' + last.card : ''), date: iso, place: '', cat: '', code: D.code, label: D.label,
+  const A = { v: 1, name: T('Séance SQ') + (last.card ? ' · ' + last.card : ''), date: iso, place: '', cat: '', code: D.code, label: D.label,
     disc, n, per, dec: D.dec, mouche: D.mouche, kind: D.kind, ph: null, max: D.max, shots, sqv, sample: false, at: Date.now() };
   try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {}
   window.dispatchEvent(new StorageEvent('storage', { key: KEY }));
   const ess = all.length - match.length;
-  msg(`${match.length} coups de match lus depuis ${last.src}${ess ? ` (et ${ess} coup${ess > 1 ? 's' : ''} d’essai)` : ''} · ${D.label} · ${n} série${n > 1 ? 's' : ''} de 10.`);
+  msg(T('{0} coups de match lus depuis {1}', match.length, T(last.src)) + (ess ? ' ' + T(ess > 1 ? '(et {0} coups d’essai)' : '(et {0} coup d’essai)', ess) : '') + ` · ${D.label} · ` + T(n > 1 ? '{0} séries de 10.' : '{0} série de 10.', n));
+  remember(match, D, n);
   $('se-disc-row').hidden = false;
   if (scroll) $('an').scrollIntoView({ behavior: 'smooth', block: 'start' });
   save({ jour: iso, disc, n: match.length, shots: A.shots, dec: D.dec });
@@ -70,12 +74,12 @@ function save(d) {
 async function doSave(d) {
   const c = client();
   if (!c) { acct(''); return; }
-  if (!navigator.onLine) { acct('Hors connexion : la séance n’a pas pu être enregistrée dans votre compte.', 'bad'); return; }
+  if (!navigator.onLine) { acct(T('Hors connexion : la séance n’a pas pu être enregistrée dans votre compte.'), 'bad'); return; }
   try {
     const ses = (await c.auth.getSession()).data.session, user = ses && ses.user;
-    if (!user) { acct('💡 <a href="gerer-compte.html">Connectez-vous au groupe SQ Air</a> pour garder vos séances : chaque séance lue ici sera enregistrée dans votre compte.'); return; }
+    if (!user) { acct('💡 ' + T('<a href="gerer-compte.html">Connectez-vous au groupe SQ Air</a> pour garder vos séances : chaque séance lue ici sera enregistrée dans votre compte.')); return; }
     const m = await c.from('membres').select('id').eq('id', user.id).maybeSingle();
-    if (!m.data) { acct('💡 <a href="gerer-compte.html">Complétez votre profil</a> dans le groupe SQ Air pour que vos séances soient enregistrées dans votre compte.'); return; }
+    if (!m.data) { acct('💡 ' + T('<a href="gerer-compte.html">Complétez votre profil</a> dans le groupe SQ Air pour que vos séances soient enregistrées dans votre compte.')); return; }
     const nb = Math.min(d.n, 120), sum = d.shots.slice(0, nb).reduce((x, y) => x + y.v, 0);
     const row = { jour: d.jour, type: 'entrainement', discipline: d.disc === 'c10' ? 'carabine_10m' : 'pistolet_10m', nb_coups: nb,
       score: d.dec ? Math.round(sum * 10) / 10 : Math.round(sum), decimal: d.dec, lien_sq: last.link };
@@ -85,9 +89,9 @@ async function doSave(d) {
     if (ex.data && ex.data.length) r = await c.from('resultats').update(row).eq('id', ex.data[0].id);
     else r = await c.from('resultats').insert(Object.assign({ public: false }, row));
     if (r.error) throw r.error;
-    acct(`✅ Séance ${ex.data && ex.data.length ? 'déjà dans votre compte : mise à jour' : 'enregistrée dans votre compte'} (${user.email}). Retrouvez-la dans <a href="enregistrer-match.html">votre historique</a>.`, 'ok');
+    acct('✅ ' + T(ex.data && ex.data.length ? 'Séance déjà dans votre compte : mise à jour ({0}).' : 'Séance enregistrée dans votre compte ({0}).', esc(user.email)) + ' ' + T('Retrouvez-la dans <a href="enregistrer-match.html">votre historique</a>.'), 'ok');
   } catch (e) {
-    acct('La séance n’a pas pu être enregistrée dans votre compte : ' + (e && e.message ? e.message : 'erreur inconnue') + '.', 'bad');
+    acct(T('La séance n’a pas pu être enregistrée dans votre compte : {0}.', esc(e && e.message ? e.message : T('erreur inconnue'))), 'bad');
   }
 }
 
@@ -95,13 +99,13 @@ async function doSave(d) {
 let brP = null;
 function loadBrotli() {
   if (window.BrotliDecode) return Promise.resolve(); if (brP) return brP;
-  brP = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'js/brotli-decode.min.js'; sc.onload = () => ok(); sc.onerror = () => { brP = null; ko(new Error('brotli')); }; document.head.appendChild(sc); });
+  brP = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = ROOT + 'js/brotli-decode.min.js'; sc.onload = () => ok(); sc.onerror = () => { brP = null; ko(new Error('brotli')); }; document.head.appendChild(sc); });
   return brP;
 }
 async function fromLink(link) {
   let s = ''; try { const u = new URL(link.trim()); s = u.searchParams.get('s') || ''; } catch (e) { const m = /[?&]s=([^&\s]+)/.exec(link); if (m) s = decodeURIComponent(m[1]); }
   const raw = s;
-  if (!s) { msg('Lien non reconnu : collez le lien de partage complet de la SQ (https://sqm.app/s?s=…).', true); return; }
+  if (!s) { msg(T('Lien non reconnu : collez le lien de partage complet de la SQ (https://sqm.app/s?s=…).'), true); return; }
   s = s.replace(/-/g, '+').replace(/_/g, '/').replace(/ /g, '+'); while (s.length % 4) s += '=';
   const bin = atob(s), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
   await loadBrotli(); const b = window.BrotliDecode(u8);
@@ -109,7 +113,7 @@ async function fromLink(link) {
   /* Impacts de 13 octets, suivis de 3 octets de plus quand le bit 0x01 du drapeau est mis ; sinon impacts fixes de 16 octets. */
   const offs = []; { let o = 22; while (o + 13 <= b.length) { offs.push(o); o += 13 + ((b[o] & 1) ? 3 : 0); }
     if (o !== b.length) { offs.length = 0; if ((b.length - 22) % 16 === 0) for (let q = 22; q + 16 <= b.length; q += 16) offs.push(q); } }
-  if (b.length < 22 + 13 || !offs.length) { msg('Lien SQ illisible ou incomplet : vérifiez que tout le lien a été copié.', true); return; }
+  if (b.length < 22 + 13 || !offs.length) { msg(T('Lien SQ illisible ou incomplet : vérifiez que tout le lien a été copié.'), true); return; }
   const start = dv.getUint32(6, true) * 1000; let t = start;
   const s24 = o => { let v = b[o] | (b[o + 1] << 8) | (b[o + 2] << 16); if (v & 0x800000) v -= 0x1000000; return v; };
   const all = [];
@@ -130,7 +134,7 @@ function fromFile(text) {
     if (t === 'info card') card = f.slice(1).filter(Boolean).pop() || '';
     else if (t === 'header') hdr = f.slice(1).map(h => h.toLowerCase());
     else if (t === 'impact' && hdr) { const r = {}; hdr.forEach((h, i) => r[h] = f[i + 1]); imp.push(r); } });
-  if (!imp.length) { msg('Fichier non reconnu : ce n’est pas un export SQ (aucun impact trouvé).', true); return; }
+  if (!imp.length) { msg(T('Fichier non reconnu : ce n’est pas un export SQ (aucun impact trouvé).'), true); return; }
   const num = v => parseFloat(String(v ?? '').replace(',', '.'));
   const all = imp.map(r => ({ e: /sight/i.test(r['serie type'] || '') || /essai/i.test(r['serie'] || ''), s: num(r['serie']), o: num(r['impact order']), sd: num(r['score (decimal)']), x: num(r['position x']), y: num(r['position y']), ts: num(r['timestamp']) }));
   const t0 = Math.min(...all.map(p => p.ts).filter(v => !isNaN(v)));
@@ -142,19 +146,19 @@ function fromFile(text) {
 let scanStream = null, scanRaf = 0, scanDet = null, jsqrP = null;
 function loadJsQR() {
   if (window.jsQR) return Promise.resolve(); if (jsqrP) return jsqrP;
-  jsqrP = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'js/vendor/jsqr.min.js'; s.onload = () => ok(); s.onerror = () => { jsqrP = null; ko(new Error('jsQR')); }; document.head.appendChild(s); });
+  jsqrP = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = ROOT + 'js/vendor/jsqr.min.js'; s.onload = () => ok(); s.onerror = () => { jsqrP = null; ko(new Error('jsQR')); }; document.head.appendChild(s); });
   return jsqrP;
 }
 function scanStop() { cancelAnimationFrame(scanRaf); scanRaf = 0; if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; } const v = $('se-vid'); v.srcObject = null; $('se-scan').hidden = true; }
 async function scanStart() {
   const info = $('se-scaninfo'), v = $('se-vid');
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { msg('Appareil photo indisponible sur ce navigateur : collez le lien SQ dans le champ.', true); return; }
-  $('se-scan').hidden = false; info.textContent = 'Autorisez l’appareil photo, puis cadrez le QR code affiché par la SQ dans le carré.';
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { msg(T('Appareil photo indisponible sur ce navigateur : collez le lien SQ dans le champ.'), true); return; }
+  $('se-scan').hidden = false; info.textContent = T('Autorisez l’appareil photo, puis cadrez le QR code affiché par la SQ dans le carré.');
   try { scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); }
-  catch (e) { info.textContent = 'Accès à l’appareil photo refusé. Autorisez-le dans les réglages du navigateur, ou collez le lien SQ.'; return; }
+  catch (e) { info.textContent = T('Accès à l’appareil photo refusé. Autorisez-le dans les réglages du navigateur, ou collez le lien SQ.'); return; }
   v.srcObject = scanStream; try { await v.play(); } catch (e) {}
   scanDet = null; try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) scanDet = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) {}
-  if (!scanDet) { try { await loadJsQR(); } catch (e) { info.textContent = 'Lecteur de QR code indisponible : collez le lien SQ.'; return; } }
+  if (!scanDet) { try { await loadJsQR(); } catch (e) { info.textContent = T('Lecteur de QR code indisponible : collez le lien SQ.'); return; } }
   const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true }); let busy = false;
   const tick = async () => {
     scanRaf = requestAnimationFrame(tick); if (busy || !scanStream || v.readyState < 2) return; busy = true;
@@ -167,18 +171,60 @@ async function scanStart() {
   tick();
 }
 function found(txt) {
-  if (!/sqm\.app/i.test(txt)) { $('se-scaninfo').textContent = 'Ce QR code n’est pas celui d’une séance SQ. Cadrez le QR code affiché par la cible.'; return; }
-  scanStop(); fromLink(txt).catch(() => msg('Lecture impossible : QR code SQ illisible.', true));
+  if (!/sqm\.app/i.test(txt)) { $('se-scaninfo').textContent = T('Ce QR code n’est pas celui d’une séance SQ. Cadrez le QR code affiché par la cible.'); return; }
+  scanStop(); fromLink(txt).catch(() => msg(T('Lecture impossible : QR code SQ illisible.'), true));
 }
+
+
+/* ---------- Mes séances récentes : les 50 derniers liens / QR codes SQ, gardés sur cet appareil ---------- */
+function histAll() { try { const h = JSON.parse(localStorage.getItem(HK) || '[]'); return Array.isArray(h) ? h : []; } catch (e) { return []; } }
+function histSave(h) { try { localStorage.setItem(HK, JSON.stringify(h.slice(0, 50))); } catch (e) {} }
+function remember(match, D, n) {
+  if (!last || !last.link) return;
+  const tot = match.reduce((x, r) => x + (D.kind === 'dec' ? Math.round(r.sd * 10) / 10 : Math.min(Math.floor(r.sd + 1e-9), D.max)), 0);
+  const it = { link: last.link, at: last.start || Date.now(), card: last.card || '', disc: $('se-disc').value === 'auto' ? (sqDisc(last.card) || pref() || 'p10') : $('se-disc').value,
+    n: match.length, score: D.dec ? Math.round(tot * 10) / 10 : Math.round(tot), dec: D.dec, seen: Date.now() };
+  histSave([it].concat(histAll().filter(x => x.link !== it.link)));
+  histDraw();
+}
+function histDraw() {
+  const box = $('se-hist'); if (!box) return;
+  const h = histAll();
+  if (!h.length) { box.hidden = true; box.innerHTML = ''; return; }
+  const loc = document.documentElement.lang || 'fr';
+  const dt = t => { try { return new Date(t).toLocaleString(loc, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+  box.hidden = false;
+  box.innerHTML = `<div class="se-hh"><h3>${esc(T('Mes séances récentes'))} <small>(${h.length}/50)</small></h3><button type="button" class="se-hclear">${esc(T('Tout effacer'))}</button></div>` +
+    `<p class="an-n" style="margin:.1rem 0 .5rem">${esc(T('Les 50 dernières séances lues par QR code ou par lien, gardées sur cet appareil, même sans réseau. Touchez une séance pour revoir son analyse.'))}</p><ol class="se-hl">` +
+    h.map((x, i) => `<li><button type="button" class="se-hopen" data-i="${i}"><b>${esc(x.dec ? String(x.score).replace('.', ',') : x.score)}</b><span>${esc(DISC[x.disc] ? DISC[x.disc].label : '')} · ${esc(T('{0} coups', x.n))}${x.card ? ' · ' + esc(x.card) : ''}</span><small>${esc(dt(x.at))}</small></button><button type="button" class="se-hdel" data-i="${i}" title="${esc(T('Retirer de la liste'))}" aria-label="${esc(T('Retirer de la liste'))}">✕</button></li>`).join('') + '</ol>';
+}
+document.addEventListener('click', e => {
+  const o = e.target.closest('.se-hopen');
+  if (o) { const x = histAll()[+o.dataset.i]; if (!x) return; if (x.disc && $('se-disc')) { $('se-disc').value = x.disc; } fromLink(x.link).catch(() => msg(T('Lecture impossible : lien SQ illisible.'), true)); return; }
+  const d = e.target.closest('.se-hdel');
+  if (d) { const h = histAll(); h.splice(+d.dataset.i, 1); histSave(h); histDraw(); return; }
+  if (e.target.closest('.se-hclear') && confirm(T('Effacer la liste des séances récentes de cet appareil ?'))) { histSave([]); histDraw(); }
+});
+(function () {
+  const anchor = $('se-acct'); if (!anchor || $('se-hist')) return;
+  const box = document.createElement('div'); box.id = 'se-hist'; box.className = 'se-hist'; box.hidden = true; anchor.insertAdjacentElement('afterend', box);
+  const st = document.createElement('style');
+  st.textContent = '.se-hist{margin:1rem 0 .4rem;border:1px solid var(--line,#d5dbe3);border-radius:14px;padding:.8rem 1rem;background:var(--card,#fff)}.se-hh{display:flex;align-items:center;gap:.6rem;justify-content:space-between}.se-hh h3{margin:0;font-size:1.05rem}.se-hh small{color:var(--mut,#5b6876);font-weight:400}' +
+    '.se-hclear{font:inherit;font-size:.82rem;border:1px solid var(--line,#d5dbe3);background:none;border-radius:99px;padding:.25rem .7rem;cursor:pointer;color:var(--mut,#5b6876)}.se-hl{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;max-height:22rem;overflow:auto}' +
+    '.se-hl li{display:flex;gap:.3rem;align-items:stretch}.se-hopen{flex:1;display:grid;grid-template-columns:auto 1fr auto;gap:.2rem .7rem;align-items:center;text-align:left;font:inherit;border:1px solid var(--line,#d5dbe3);background:var(--bg,#f3f5f8);border-radius:10px;padding:.45rem .7rem;cursor:pointer;color:var(--txt,#1b2430)}' +
+    '.se-hopen:hover{border-color:var(--acc,#12938a)}.se-hopen b{font-size:1.05rem;min-width:3.2rem}.se-hopen span{font-size:.88rem}.se-hopen small{color:var(--mut,#5b6876);font-size:.78rem}.se-hdel{border:0;background:none;color:var(--mut,#5b6876);cursor:pointer;padding:0 .4rem}.se-hdel:hover{color:#c62828}@media(max-width:560px){.se-hopen{grid-template-columns:auto 1fr}.se-hopen small{grid-column:1/-1}}@media print{.se-hist{display:none}}';
+  document.head.appendChild(st);
+  histDraw();
+})();
 
 /* ---------- Commandes ---------- */
 $('se-scan-btn').addEventListener('click', () => { $('se-linkrow').hidden = true; scanStart(); });
 $('se-scan-stop').addEventListener('click', scanStop);
 $('se-link-btn').addEventListener('click', () => { scanStop(); $('se-linkrow').hidden = false; $('se-link').focus(); });
-$('se-go').addEventListener('click', () => { const v = $('se-link').value; if (!v.trim()) { msg('Collez d’abord le lien SQ dans le champ.', true); return; } fromLink(v).then(() => { $('se-link').value = ''; }).catch(() => msg('Lecture impossible : lien SQ illisible.', true)); });
+$('se-go').addEventListener('click', () => { const v = $('se-link').value; if (!v.trim()) { msg(T('Collez d’abord le lien SQ dans le champ.'), true); return; } fromLink(v).then(() => { $('se-link').value = ''; }).catch(() => msg(T('Lecture impossible : lien SQ illisible.'), true)); });
 $('se-link').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('se-go').click(); } });
 $('se-file').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => fromFile(String(r.result)); r.readAsText(f); e.target.value = ''; });
 $('se-disc').addEventListener('change', () => { const v = $('se-disc').value; try { if (v !== 'auto') localStorage.setItem(PREF, v); } catch (e) {} show(false); });
 /* Lien ouvert directement : analyser-seance.html?s=… (ou #s=…) */
-(function () { const q = location.search + '&' + location.hash.slice(1); const m = /[?&]s=([^&]+)/.exec(q); if (m) fromLink('https://sqm.app/s?s=' + m[1]).catch(() => msg('Lien SQ illisible.', true)); })();
+(function () { const q = location.search + '&' + location.hash.slice(1); const m = /[?&]s=([^&]+)/.exec(q); if (m) fromLink('https://sqm.app/s?s=' + m[1]).catch(() => msg(T('Lien SQ illisible.'), true)); })();
 })();
