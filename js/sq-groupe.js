@@ -151,7 +151,11 @@
 
   /* ---------- état ---------- */
   var user = null, membre = null;
-  function render(html) { root.innerHTML = html + '<p class="sqg-note">🔒 ' + esc(L.priv) + '</p>'; }
+  function render(html) { root.innerHTML = html + '<p class="sqg-note">🔒 ' + esc(L.priv) + '</p>'; status(); }
+  function status() {
+    try { if (membre && membre.pseudo) localStorage.setItem('mts-sqg-pseudo', membre.pseudo); else if (!user) localStorage.removeItem('mts-sqg-pseudo'); } catch (e) {}
+    if (window.MTS_SQG_STATUS) window.MTS_SQG_STATUS();
+  }
 
   function viewLogin() {
     render('<div class="sqg-card"><h2>' + esc(L.login_t) + '</h2><p>' + esc(L.login_p) + '</p><form id="sqg-login" class="sqg-f"><label>' + esc(L.email) +
@@ -167,7 +171,7 @@
   function header() {
     return '<div class="sqg-row" style="margin:0 0 .8rem"><span class="sqg-who">' + esc(L.hello) + '<b>' + esc(user.email) + '</b></span><span class="sqg-sp"></span><button type="button" class="sqg-btn sec" id="sqg-out">' + esc(L.logout) + '</button></div>';
   }
-  function bindHeader() { $('#sqg-out').addEventListener('click', function () { sb.auth.signOut().then(start); }); }
+  function bindHeader() { $('#sqg-out').addEventListener('click', function () { sb.auth.signOut().then(function () { user = null; membre = null; try { localStorage.removeItem('mts-sqg-pseudo'); } catch (e) {} start(); }); }); }
 
   function profileForm(isNew) {
     var m = membre || { pays: LANG === 'de' ? 'DE' : 'FR', langue: LANG, disciplines: [] };
@@ -196,7 +200,7 @@
       var q = membre ? sb.from('membres').update(row).eq('id', user.id).select().single() : sb.from('membres').insert(row).select().single();
       q.then(function (r) {
         if (r.error) { msg(pm, r.error.code === '23505' ? L.pseudo_taken : L.err + errText(r.error)); return; }
-        var wasNew = !membre; membre = r.data; msg(pm, L.saved, true); if (wasNew && after) after();
+        var wasNew = !membre; membre = r.data; status(); msg(pm, L.saved, true); if (wasNew && after) after();
       });
     });
   }
@@ -243,7 +247,7 @@
       if (!confirm(L.del_c)) return;
       sb.rpc('supprimer_mon_compte').then(function (r) {
         if (r.error) { msg($('#sqg-dm'), L.err + errText(r.error)); return; }
-        sb.auth.signOut().then(function () { membre = null; user = null; render('<div class="sqg-card"><p class="sqg-msg ok">' + esc(L.del_ok) + '</p></div>'); });
+        sb.auth.signOut().then(function () { membre = null; user = null; try { localStorage.removeItem('mts-sqg-pseudo'); } catch (e) {} render('<div class="sqg-card"><p class="sqg-msg ok">' + esc(L.del_ok) + '</p></div>'); });
       });
     });
   }
