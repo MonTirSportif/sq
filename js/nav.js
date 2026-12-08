@@ -50,6 +50,8 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'annonce.html': ['Mon annonce', 'index.html'],
     'plan-du-site.html': ['Plan du site', 'index.html'],
     'groupe-utilisateurs.html': ['Le groupe des utilisateurs', 'index.html'],
+    'gerer-compte.html': ["Gérer votre compte", 'groupe-utilisateurs.html'],
+    'enregistrer-match.html': ["Enregistrer votre match", 'groupe-utilisateurs.html'],
     'a-propos.html': ['À propos', 'index.html']
   };
   if (EN) T = {
@@ -66,6 +68,8 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'annonce.html': ['Shot calling', 'index.html'],
     'plan-du-site.html': ['Site map', 'index.html'],
     'groupe-utilisateurs.html': ['The users group', 'index.html'],
+    'gerer-compte.html': ["Manage your account", 'groupe-utilisateurs.html'],
+    'enregistrer-match.html': ["Log your match", 'groupe-utilisateurs.html'],
     'a-propos.html': ['About', 'index.html']
   };
   if (window.MTS_ES && window.MTS_ESD) for (var _k in T) if (T[_k] && T[_k][0]) T[_k][0] = window.MTS_ESD(T[_k][0]);
