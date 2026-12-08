@@ -120,6 +120,34 @@
     pt: { txt: 'Descarregar os meus dados (texto)', json: 'Descarregar os meus dados (JSON)', h: 'OS MEUS DADOS – GRUPO DE UTILIZADORES SQ AIR', made: 'Ficheiro criado em', acc: 'Conta', mail: 'Endereço de e-mail', created: 'Conta criada em', prof: 'Perfil', res: 'Resultados', sug: 'Sugestões', tir: 'Sorteios', none: 'nenhum', yes: 'sim', no: 'não', coups: 'tiros', pub: 'nas classificações' }
   }[LANG] || null;
   if (!X) X = { txt: 'Télécharger mes données (texte)', json: 'Télécharger mes données (JSON)', h: 'MES DONNÉES – GROUPE DES UTILISATEURS SQ AIR', made: 'Fichier créé le', acc: 'Compte', mail: 'Adresse mail', created: 'Compte créé le', prof: 'Profil', res: 'Résultats', sug: 'Suggestions', tir: 'Tirages au sort', none: 'aucun', yes: 'oui', no: 'non', coups: 'coups', pub: 'dans les classements' };
+  /* ---------- présentation de la page compte ---------- */
+  var U = {
+    fr: { since: 'Membre depuis le', member: 'Membre du groupe', todo: 'Profil à compléter', id_t: 'Identité', club_t: 'Club et pays', disc_t: 'Disciplines', pref_t: 'Préférences', req: '* champ obligatoire',
+      dl_t: 'Télécharger vos données', dl_p: 'Un fichier texte facile à lire, ou un fichier JSON pour un autre logiciel.', dz_t: 'Supprimer votre compte', dz_p: 'Votre compte, votre profil et tous vos résultats seront effacés définitivement.',
+      next_t: 'Enregistrer vos résultats', next_p: 'Notez vos matchs et vos entraînements pour suivre vos moyennes et vos meilleurs scores.', next_b: 'Enregistrer un résultat',
+      steps: ['Indiquez votre adresse mail', 'Ouvrez le mail reçu', 'Touchez le lien : vous êtes connecté'] },
+    en: { since: 'Member since', member: 'Group member', todo: 'Profile to complete', id_t: 'Identity', club_t: 'Club and country', disc_t: 'Disciplines', pref_t: 'Preferences', req: '* required field',
+      dl_t: 'Download your data', dl_p: 'An easy-to-read text file, or a JSON file for other software.', dz_t: 'Delete your account', dz_p: 'Your account, your profile and all your results will be permanently erased.',
+      next_t: 'Record your results', next_p: 'Log your matches and training sessions to follow your averages and best scores.', next_b: 'Record a result',
+      steps: ['Enter your email address', 'Open the email you receive', 'Tap the link: you are signed in'] },
+    de: { since: 'Mitglied seit', member: 'Gruppenmitglied', todo: 'Profil vervollständigen', id_t: 'Identität', club_t: 'Verein und Land', disc_t: 'Disziplinen', pref_t: 'Einstellungen', req: '* Pflichtfeld',
+      dl_t: 'Deine Daten herunterladen', dl_p: 'Eine gut lesbare Textdatei oder eine JSON-Datei für andere Programme.', dz_t: 'Dein Konto löschen', dz_p: 'Dein Konto, dein Profil und alle deine Ergebnisse werden endgültig gelöscht.',
+      next_t: 'Ergebnisse eintragen', next_p: 'Trage deine Wettkämpfe und Trainings ein, um deine Durchschnitte und Bestwerte zu verfolgen.', next_b: 'Ergebnis eintragen',
+      steps: ['Gib deine E-Mail-Adresse ein', 'Öffne die erhaltene E-Mail', 'Tippe auf den Link: Du bist angemeldet'] },
+    es: { since: 'Miembro desde el', member: 'Miembro del grupo', todo: 'Perfil por completar', id_t: 'Identidad', club_t: 'Club y país', disc_t: 'Disciplinas', pref_t: 'Preferencias', req: '* campo obligatorio',
+      dl_t: 'Descargar sus datos', dl_p: 'Un archivo de texto fácil de leer, o un archivo JSON para otro programa.', dz_t: 'Eliminar su cuenta', dz_p: 'Su cuenta, su perfil y todos sus resultados se borrarán definitivamente.',
+      next_t: 'Registrar sus resultados', next_p: 'Anote sus competiciones y entrenamientos para seguir sus medias y sus mejores puntuaciones.', next_b: 'Registrar un resultado',
+      steps: ['Indique su correo electrónico', 'Abra el correo recibido', 'Toque el enlace: ya está conectado'] },
+    it: { since: 'Membro dal', member: 'Membro del gruppo', todo: 'Profilo da completare', id_t: 'Identità', club_t: 'Club e paese', disc_t: 'Discipline', pref_t: 'Preferenze', req: '* campo obbligatorio',
+      dl_t: 'Scarica i tuoi dati', dl_p: 'Un file di testo facile da leggere, oppure un file JSON per un altro programma.', dz_t: 'Elimina il tuo account', dz_p: 'Il tuo account, il tuo profilo e tutti i tuoi risultati saranno cancellati definitivamente.',
+      next_t: 'Registra i tuoi risultati', next_p: 'Annota le tue gare e i tuoi allenamenti per seguire le medie e i migliori punteggi.', next_b: 'Registra un risultato',
+      steps: ['Inserisci il tuo indirizzo e-mail', 'Apri l’e-mail ricevuta', 'Tocca il link: sei connesso'] },
+    pt: { since: 'Membro desde', member: 'Membro do grupo', todo: 'Perfil por completar', id_t: 'Identidade', club_t: 'Clube e país', disc_t: 'Disciplinas', pref_t: 'Preferências', req: '* campo obrigatório',
+      dl_t: 'Descarregar os seus dados', dl_p: 'Um ficheiro de texto fácil de ler, ou um ficheiro JSON para outro programa.', dz_t: 'Apagar a sua conta', dz_p: 'A sua conta, o seu perfil e todos os seus resultados serão apagados definitivamente.',
+      next_t: 'Registar os seus resultados', next_p: 'Registe as suas provas e treinos para acompanhar as suas médias e melhores pontuações.', next_b: 'Registar um resultado',
+      steps: ['Indique o seu e-mail', 'Abra o e-mail recebido', 'Toque no link: está ligado'] }
+  };
+  U = U[LANG] || U.fr;
   var DISC = ['pistolet_10m', 'carabine_10m', 'pistolet_vitesse_10m', 'pistolet_standard_10m', 'autre'];
   var DLAB = { pistolet_10m: L.p10, carabine_10m: L.c10, pistolet_vitesse_10m: L.pv, pistolet_standard_10m: L.ps, autre: L.autre };
   var PAYS = ['FR', 'DE', 'BE', 'CH', 'LU', 'ES', 'IT', 'PT', 'GB', 'NL', 'AT', 'US', 'CA'];
@@ -149,6 +177,23 @@
     '.sqg-x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:1rem}.sqg-x:hover{color:#c62828}.sqg-note{font-size:.85rem;color:var(--mut);margin-top:.8rem}@media(max-width:600px){.sqg-tbl .hide-s{display:none}}';
   document.head.appendChild(st);
 
+  var st2 = document.createElement('style');
+  st2.textContent = '#sqg-app{max-width:1100px;margin:1.2rem auto 0;padding:0 1rem;box-sizing:border-box}.sqg-f{align-items:end}.sqg-chk input,.sqg-prefs input{accent-color:var(--acc)}.sqg-acct{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--card));border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1rem}' +
+    '.sqg-av{width:3.2rem;height:3.2rem;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:700;flex:none;text-transform:uppercase}' +
+    '.sqg-acct-t{flex:1;min-width:12rem}.sqg-acct-t b{display:block;font-size:1.15rem;line-height:1.25}.sqg-acct-t small{display:block;color:var(--mut);font-size:.85rem;overflow-wrap:anywhere}' +
+    '.sqg-badge{display:inline-block;margin-top:.3rem;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.15rem .55rem;border-radius:99px;background:#e6f4ea;color:#2e7d32}.sqg-badge.todo{background:#fff4e5;color:#a15c00}' +
+    '.sqg-card h2{display:flex;align-items:center;gap:.5rem}.sqg-sec{grid-column:1/-1;margin:.6rem 0 -.2rem;padding-top:.7rem;border-top:1px solid var(--line);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}.sqg-sec.first{border-top:0;padding-top:0;margin-top:0}' +
+    '.sqg-pills{display:flex;flex-wrap:wrap;gap:.5rem}.sqg-pill{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:.4rem!important;padding:.45rem .85rem;border:1px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer;font-weight:600!important;color:var(--txt)!important;font-size:.92rem!important}' +
+    '.sqg-pill input{width:1rem;height:1rem;margin:0;accent-color:var(--acc)}.sqg-pill:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}' +
+    '.sqg-prefs{grid-column:1/-1;display:grid;gap:.6rem;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem}.sqg-req{font-size:.8rem;color:var(--mut);margin:.6rem 0 0}' +
+    '.sqg-cta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.sqg-cta-i{font-size:1.8rem;flex:none}.sqg-cta-t{flex:1;min-width:14rem}.sqg-cta-t h2{margin:0 0 .2rem}.sqg-cta-t p{margin:0;color:var(--mut)}a.sqg-btn{text-decoration:none;display:inline-block}' +
+    '.sqg-sub{border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;margin-top:.8rem}.sqg-sub h3{margin:0 0 .25rem;font-size:1rem}.sqg-sub p{margin:0;color:var(--mut);font-size:.92rem}.sqg-sub .sqg-row{margin-top:.7rem}' +
+    '.sqg-sub.dz{border-color:#f1c4c4;background:#fdf3f3}.sqg-sub.dz h3{color:#c62828}' +
+    '.sqg-login{max-width:36rem}.sqg-steps{list-style:none;padding:0;margin:.8rem 0 1rem;display:grid;gap:.5rem;counter-reset:s}.sqg-steps li{counter-increment:s;display:flex;align-items:center;gap:.6rem}' +
+    '.sqg-steps li:before{content:counter(s);width:1.7rem;height:1.7rem;border-radius:50%;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);font-weight:700;display:grid;place-items:center;flex:none;font-size:.9rem}' +
+    '.sqg-inline{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end}.sqg-inline label{flex:1;min-width:14rem}';
+  document.head.appendChild(st2);
+
   /* ---------- état ---------- */
   var user = null, membre = null;
   function render(html) { root.innerHTML = html + '<p class="sqg-note">🔒 ' + esc(L.priv) + '</p>'; status(); }
@@ -158,10 +203,11 @@
   }
 
   function viewLogin() {
-    render('<div class="sqg-card"><h2>' + esc(L.login_t) + '</h2><p>' + esc(L.login_p) + '</p><form id="sqg-login" class="sqg-f"><label>' + esc(L.email) +
-      '<input type="email" id="sqg-email" required autocomplete="email" inputmode="email"></label></form><div class="sqg-row"><button class="sqg-btn" form="sqg-login">' + esc(L.send) + '</button><span id="sqg-m" class="sqg-msg"></span></div></div>');
+    render('<div class="sqg-card sqg-login"><h2>✉️ ' + esc(L.login_t) + '</h2><p>' + esc(L.login_p) + '</p><ol class="sqg-steps">' + U.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+      '<form id="sqg-login" class="sqg-f sqg-inline"><label>' + esc(L.email) + '<input type="email" id="sqg-email" required autocomplete="email" inputmode="email"></label><button class="sqg-btn">' + esc(L.send) + '</button></form>' +
+      '<div class="sqg-row"><span id="sqg-m" class="sqg-msg"></span></div></div>');
     $('#sqg-login').addEventListener('submit', function (e) {
-      e.preventDefault(); var m = $('#sqg-m'), b = root.querySelector('button[form]'); b.disabled = true; m.textContent = '…'; m.className = 'sqg-msg';
+      e.preventDefault(); var m = $('#sqg-m'), b = root.querySelector('#sqg-login button'); b.disabled = true; m.textContent = '…'; m.className = 'sqg-msg';
       sb.auth.signInWithOtp({ email: $('#sqg-email').value.trim(), options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } }).then(function (r) {
         b.disabled = false; if (r.error) msg(m, L.err + errText(r.error)); else msg(m, L.sent, true);
       });
@@ -169,26 +215,33 @@
   }
 
   function header() {
-    return '<div class="sqg-row" style="margin:0 0 .8rem"><span class="sqg-who">' + esc(L.hello) + '<b>' + esc(user.email) + '</b></span><span class="sqg-sp"></span><button type="button" class="sqg-btn sec" id="sqg-out">' + esc(L.logout) + '</button></div>';
+    var nm = (membre && membre.pseudo) || user.email, since = '';
+    try { since = new Date(user.created_at).toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+    return '<div class="sqg-acct"><span class="sqg-av" aria-hidden="true">' + esc(nm.charAt(0)) + '</span><div class="sqg-acct-t"><b>' + esc(nm) + '</b><small>' + esc(user.email) + (since ? ' · ' + esc(U.since) + ' ' + esc(since) : '') + '</small>' +
+      '<span class="sqg-badge' + (membre ? '' : ' todo') + '">' + esc(membre ? U.member : U.todo) + '</span></div><button type="button" class="sqg-btn sec" id="sqg-out">' + esc(L.logout) + '</button></div>';
   }
   function bindHeader() { $('#sqg-out').addEventListener('click', function () { sb.auth.signOut().then(function () { user = null; membre = null; try { localStorage.removeItem('mts-sqg-pseudo'); } catch (e) {} start(); }); }); }
 
   function profileForm(isNew) {
     var m = membre || { pays: LANG === 'de' ? 'DE' : 'FR', langue: LANG, disciplines: [] };
     var pays = PAYS.indexOf(m.pays) < 0 && m.pays ? PAYS.concat([m.pays]) : PAYS;
-    return '<div class="sqg-card"><h2>' + esc(L.prof_t) + '</h2>' + (isNew ? '<p>' + esc(L.prof_new) + '</p>' : '') + '<form id="sqg-prof" class="sqg-f">' +
+    return '<div class="sqg-card"><h2>👤 ' + esc(L.prof_t) + '</h2>' + (isNew ? '<p>' + esc(L.prof_new) + '</p>' : '') + '<form id="sqg-prof" class="sqg-f">' +
+      '<div class="sqg-sec first">' + esc(U.id_t) + '</div>' +
       '<label>' + esc(L.pseudo) + ' *<input id="f-pseudo" required minlength="2" maxlength="30" value="' + esc(m.pseudo) + '"></label>' +
       '<label>' + esc(L.prenom) + '<input id="f-prenom" maxlength="60" autocomplete="given-name" value="' + esc(m.prenom) + '"></label>' +
       '<label>' + esc(L.nom) + '<input id="f-nom" maxlength="60" autocomplete="family-name" value="' + esc(m.nom) + '"></label>' +
+      '<div class="sqg-sec">' + esc(U.club_t) + '</div>' +
       '<label>' + esc(L.club) + '<input id="f-club" maxlength="120" value="' + esc(m.club) + '"></label>' +
       '<label>' + esc(L.pays) + '<select id="f-pays">' + pays.map(function (c) { return '<option value="' + c + '"' + (c === m.pays ? ' selected' : '') + '>' + esc(paysName(c)) + '</option>'; }).join('') + '</select></label>' +
       '<label>' + esc(L.langue) + '<select id="f-langue">' + Object.keys(LANGS).map(function (c) { return '<option value="' + c + '"' + (c === m.langue ? ' selected' : '') + '>' + LANGS[c] + '</option>'; }).join('') + '</select></label>' +
-      '<div class="full"><div style="font-size:.85rem;font-weight:600;color:var(--mut);margin-bottom:.3rem">' + esc(L.disc) + '</div><div class="sqg-discs">' +
-      DISC.map(function (d) { return '<label class="sqg-chk"><input type="checkbox" name="disc" value="' + d + '"' + ((m.disciplines || []).indexOf(d) >= 0 ? ' checked' : '') + '>' + esc(DLAB[d]) + '</label>'; }).join('') + '</div></div>' +
-      '<label class="sqg-chk full"><input type="checkbox" id="f-age"' + (m.age_ok ? ' checked' : '') + '>' + esc(L.age) + ' *</label>' +
-      '<label class="sqg-chk full"><input type="checkbox" id="f-mails"' + (m.accepte_mails ? ' checked' : '') + '>' + esc(L.mails) + '</label>' +
-      '<label class="sqg-chk full"><input type="checkbox" id="f-classt"' + (m.classement_public ? ' checked' : '') + '>' + esc(L.classt) + '</label>' +
-      '</form><div class="sqg-row"><button class="sqg-btn" form="sqg-prof">' + esc(L.save) + '</button><span id="sqg-pm" class="sqg-msg"></span></div></div>';
+      '<div class="sqg-sec">' + esc(U.disc_t) + '</div>' +
+      '<div class="full" role="group" aria-label="' + esc(L.disc) + '"><div class="sqg-pills">' +
+      DISC.map(function (d) { return '<label class="sqg-pill"><input type="checkbox" name="disc" value="' + d + '"' + ((m.disciplines || []).indexOf(d) >= 0 ? ' checked' : '') + '>' + esc(DLAB[d]) + '</label>'; }).join('') + '</div></div>' +
+      '<div class="sqg-sec">' + esc(U.pref_t) + '</div><div class="sqg-prefs">' +
+      '<label class="sqg-chk"><input type="checkbox" id="f-age"' + (m.age_ok ? ' checked' : '') + '>' + esc(L.age) + ' *</label>' +
+      '<label class="sqg-chk"><input type="checkbox" id="f-mails"' + (m.accepte_mails ? ' checked' : '') + '>' + esc(L.mails) + '</label>' +
+      '<label class="sqg-chk"><input type="checkbox" id="f-classt"' + (m.classement_public ? ' checked' : '') + '>' + esc(L.classt) + '</label></div>' +
+      '</form><p class="sqg-req">' + esc(U.req) + '</p><div class="sqg-row"><button class="sqg-btn" form="sqg-prof">' + esc(L.save) + '</button><span id="sqg-pm" class="sqg-msg"></span></div></div>';
   }
   function bindProfile(after) {
     $('#sqg-prof').addEventListener('submit', function (e) {
@@ -206,8 +259,11 @@
   }
 
   function viewCompte() {
-    render(header() + profileForm(!membre) + (membre ? '<div class="sqg-card"><h2>' + esc(L.data_t) + '</h2><p>' + esc(L.data_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-txt">⬇ ' + esc(X.txt) + '</button><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(X.json) +
-      '</button><button type="button" class="sqg-btn danger" id="sqg-del">' + esc(L.del) + '</button><span id="sqg-dm" class="sqg-msg"></span></div></div><p><a href="' + BASE + 'enregistrer-match.html">' + esc(L.go_match) + '</a></p>' : ''));
+    render(header() + profileForm(!membre) + (membre ?
+      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a></div>' +
+      '<div class="sqg-card"><h2>🗂️ ' + esc(L.data_t) + '</h2><p>' + esc(L.data_p) + '</p>' +
+      '<div class="sqg-sub"><h3>' + esc(U.dl_t) + '</h3><p>' + esc(U.dl_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-txt">⬇ ' + esc(X.txt) + '</button><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(X.json) + '</button></div></div>' +
+      '<div class="sqg-sub dz"><h3>' + esc(U.dz_t) + '</h3><p>' + esc(U.dz_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn danger" id="sqg-del">' + esc(L.del) + '</button><span id="sqg-dm" class="sqg-msg"></span></div></div></div>' : ''));
     bindHeader(); bindProfile(viewCompte);
     if (!membre) return;
     function getAll() {
