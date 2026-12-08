@@ -49,6 +49,46 @@ function show(scroll) {
   msg(`${match.length} coups de match lus depuis ${last.src}${ess ? ` (et ${ess} coup${ess > 1 ? 's' : ''} d’essai)` : ''} · ${D.label} · ${n} série${n > 1 ? 's' : ''} de 10.`);
   $('se-disc-row').hidden = false;
   if (scroll) $('an').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  save({ jour: iso, disc, n: match.length, shots: A.shots, dec: D.dec });
+}
+
+/* ---------- Enregistrement dans le compte du groupe SQ Air (si le tireur est connecté) ---------- */
+const SB_URL = 'https://usubspvspiuqirugdurj.supabase.co', SB_KEY = 'sb_publishable_7ebnCy3RhxWwxb75Jo8YBw_7hDN-Fkw';
+let sb = null, saveT = 0;
+function acct(html, cls) { const a = $('se-acct'); a.innerHTML = html; a.className = 'se-acct' + (cls ? ' ' + cls : ''); a.hidden = !html; }
+function client() {
+  if (sb) return sb;
+  if (!window.supabase) return null;
+  sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+  return sb;
+}
+function save(d) {
+  clearTimeout(saveT);
+  if (!last || !last.link) { acct(''); return; }
+  saveT = setTimeout(() => doSave(d), 400);
+}
+async function doSave(d) {
+  const c = client();
+  if (!c) { acct(''); return; }
+  if (!navigator.onLine) { acct('Hors connexion : la séance n’a pas pu être enregistrée dans votre compte.', 'bad'); return; }
+  try {
+    const ses = (await c.auth.getSession()).data.session, user = ses && ses.user;
+    if (!user) { acct('💡 <a href="gerer-compte.html">Connectez-vous au groupe SQ Air</a> pour garder vos séances : chaque séance lue ici sera enregistrée dans votre compte.'); return; }
+    const m = await c.from('membres').select('id').eq('id', user.id).maybeSingle();
+    if (!m.data) { acct('💡 <a href="gerer-compte.html">Complétez votre profil</a> dans le groupe SQ Air pour que vos séances soient enregistrées dans votre compte.'); return; }
+    const nb = Math.min(d.n, 120), sum = d.shots.slice(0, nb).reduce((x, y) => x + y.v, 0);
+    const row = { jour: d.jour, type: 'entrainement', discipline: d.disc === 'c10' ? 'carabine_10m' : 'pistolet_10m', nb_coups: nb,
+      score: d.dec ? Math.round(sum * 10) / 10 : Math.round(sum), decimal: d.dec, lien_sq: last.link };
+    const ex = await c.from('resultats').select('id').eq('membre_id', user.id).eq('lien_sq', last.link).limit(1);
+    if (ex.error) throw ex.error;
+    let r;
+    if (ex.data && ex.data.length) r = await c.from('resultats').update(row).eq('id', ex.data[0].id);
+    else r = await c.from('resultats').insert(Object.assign({ public: false }, row));
+    if (r.error) throw r.error;
+    acct(`✅ Séance ${ex.data && ex.data.length ? 'déjà dans votre compte : mise à jour' : 'enregistrée dans votre compte'} (${user.email}). Retrouvez-la dans <a href="enregistrer-match.html">votre historique</a>.`, 'ok');
+  } catch (e) {
+    acct('La séance n’a pas pu être enregistrée dans votre compte : ' + (e && e.message ? e.message : 'erreur inconnue') + '.', 'bad');
+  }
 }
 
 /* ---------- Lien de partage SQ (sqm.app) : données compressées (brotli) dans le paramètre s ---------- */
@@ -60,6 +100,7 @@ function loadBrotli() {
 }
 async function fromLink(link) {
   let s = ''; try { const u = new URL(link.trim()); s = u.searchParams.get('s') || ''; } catch (e) { const m = /[?&]s=([^&\s]+)/.exec(link); if (m) s = decodeURIComponent(m[1]); }
+  const raw = s;
   if (!s) { msg('Lien non reconnu : collez le lien de partage complet de la SQ (https://sqm.app/s?s=…).', true); return; }
   s = s.replace(/-/g, '+').replace(/_/g, '/').replace(/ /g, '+'); while (s.length % 4) s += '=';
   const bin = atob(s), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
@@ -76,7 +117,7 @@ async function fromLink(link) {
     t += b[o + 1] | (b[o + 2] << 8) | (b[o + 3] << 16);
     all.push({ e: (b[o] & 0x10) !== 0, s: b[o + 5], o: b[o + 4], sd: b[o + 6] / 10, x: s24(o + 7) / 1000, y: s24(o + 10) / 1000, ts: t });
   }
-  last = { all, card: '', start, src: 'le lien SQ' };
+  last = { all, card: '', start, src: 'le lien SQ', link: 'https://sqm.app/s?s=' + raw };
   show(true);
 }
 

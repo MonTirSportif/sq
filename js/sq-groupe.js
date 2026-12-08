@@ -338,10 +338,15 @@
     });
     var rows = [];
     $('#sqg-csv').addEventListener('click', function () {
-      var h = ['date', 'type', 'discipline', 'coups', 'score', 'decimal', 'competition', 'notes'];
-      var c = [h.join(';')].concat(rows.map(function (x) { return [x.jour, x.type, x.discipline, x.nb_coups, String(x.score).replace('.', ','), x.decimal ? 'oui' : 'non', x.competition || '', (x.notes || '').replace(/[\r\n;]+/g, ' ')].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }));
+      var h = ['date', 'type', 'discipline', 'coups', 'score', 'decimal', 'competition', 'notes', 'lien_sq'];
+      var c = [h.join(';')].concat(rows.map(function (x) { return [x.jour, x.type, x.discipline, x.nb_coups, String(x.score).replace('.', ','), x.decimal ? 'oui' : 'non', x.competition || '', (x.notes || '').replace(/[\r\n;]+/g, ' '), x.lien_sq || ''].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }));
       download('mes-resultats-sq-air.csv', '﻿' + c.join('\r\n'), 'text/csv;charset=utf-8');
     });
+    function anaLink(x) {
+      if (!x.lien_sq) return '';
+      var q = ''; try { q = new URL(x.lien_sq).searchParams.get('s') || ''; } catch (e) {}
+      return q ? ' <a class="sqg-ana" href="' + BASE + 'analyser-seance.html?s=' + encodeURIComponent(q) + '" title="Voir l’analyse de la séance" aria-label="Voir l’analyse de la séance" style="text-decoration:none">📊</a>' : '';
+    }
     function loadHist() {
       sb.from('resultats').select('*').eq('membre_id', user.id).order('jour', { ascending: false }).order('id', { ascending: false }).limit(500).then(function (r) {
         if (r.error) { $('#sqg-hist').textContent = L.err + errText(r.error); return; }
@@ -354,7 +359,7 @@
         }).join('') + '</div>';
         $('#sqg-hist').innerHTML = '<table class="sqg-tbl"><thead><tr><th>' + esc(L.jour) + '</th><th>' + esc(L.type) + '</th><th>' + esc(L.discipline) + '</th><th class="hide-s">' + esc(L.coups) + '</th><th>' + esc(L.score) + '</th><th class="hide-s">' + esc(L.compet).replace(/\s*\(.*\)/, '') + '</th><th></th></tr></thead><tbody>' +
           rows.map(function (x) {
-            return '<tr><td>' + esc(fmtDate(x.jour)) + '</td><td>' + esc(x.type === 'match' ? L.match : L.entr) + '</td><td>' + esc(DLAB[x.discipline] || x.discipline) + '</td><td class="hide-s">' + x.nb_coups + '</td><td class="n">' + (+x.score).toFixed(x.decimal ? 1 : 0) +
+            return '<tr><td>' + esc(fmtDate(x.jour)) + '</td><td>' + esc(x.type === 'match' ? L.match : L.entr) + '</td><td>' + esc(DLAB[x.discipline] || x.discipline) + '</td><td class="hide-s">' + x.nb_coups + '</td><td class="n">' + (+x.score).toFixed(x.decimal ? 1 : 0) + anaLink(x) +
               '</td><td class="hide-s">' + esc(x.competition || '') + '</td><td><button type="button" class="sqg-x" data-id="' + x.id + '" title="' + esc(L.delr) + '" aria-label="' + esc(L.delr) + '">✕</button></td></tr>';
           }).join('') + '</tbody></table>';
       });
