@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-08-analyse-6-langues';
+var VERSION = 'mts-sq-2026-12-08-clics';
 var PRECACHE = [
   "./",
   "a-propos.html",
@@ -26,6 +26,13 @@ var PRECACHE = [
   "navigation.html",
   "outils-entrainement.html",
   "analyser-seance.html",
+  "reglage-clics.html",
+  "en/reglage-clics.html",
+  "de/reglage-clics.html",
+  "es/reglage-clics.html",
+  "it/reglage-clics.html",
+  "pt/reglage-clics.html",
+  "js/reglage-clics.js?v=20261208rc",
   "js/analyse-i18n.js?v=20261208i18n",
   "js/analyse-seance.js?v=20261208hist",
   "js/analyse-match.js?v=20261208i18n",
