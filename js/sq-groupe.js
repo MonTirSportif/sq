@@ -1,0 +1,289 @@
+/* MonTirSportif – Groupe des utilisateurs SQ Air : compte, profil, matchs et entraînements.
+   Base Supabase (Europe). Le site ne voit que les données du membre connecté (règles d'accès côté base). */
+(function () {
+  var root = document.getElementById('sqg-app');
+  if (!root || !window.supabase) return;
+  var SB_URL = 'https://usubspvspiuqirugdurj.supabase.co';
+  var SB_KEY = 'sb_publishable_7ebnCy3RhxWwxb75Jo8YBw_7hDN-Fkw';
+  var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  var PAGE = root.getAttribute('data-page'); /* compte | match */
+  var LANG = (document.documentElement.lang || 'fr').slice(0, 2);
+  var BASE = root.getAttribute('data-base') || '';
+
+  /* ---------- textes ---------- */
+  var T = {
+    fr: {
+      login_t: 'Rejoindre le groupe ou se connecter', login_p: 'Indiquez votre adresse mail : vous recevrez un lien de connexion. Pas de mot de passe à retenir.',
+      email: 'Adresse mail', send: 'Recevoir le lien', sent: 'C’est envoyé ! Ouvrez le mail « Groupe SQ Air – MonTirSportif » et touchez le lien. Pensez à regarder dans les indésirables.',
+      err: 'Une erreur est survenue : ', loading: 'Chargement…', logout: 'Se déconnecter', hello: 'Connecté avec ',
+      prof_t: 'Votre profil', prof_new: 'Bienvenue ! Complétez votre profil pour rejoindre le groupe.', pseudo: 'Pseudo (affiché dans les classements)', prenom: 'Prénom', nom: 'Nom', club: 'Club', pays: 'Pays',
+      langue: 'Langue des messages', disc: 'Vos disciplines sur SQ Air', p10: 'Pistolet 10 m', c10: 'Carabine 10 m', pv: 'Pistolet vitesse 10 m', ps: 'Pistolet standard 10 m', autre: 'Autre',
+      age: 'J’ai 15 ans ou plus, ou l’un de mes parents est d’accord pour cette inscription.', mails: 'Je veux recevoir par mail les informations du groupe (calendrier, lots, nouveautés).', classt: 'J’accepte d’apparaître dans les classements du groupe, sous mon pseudo.',
+      save: 'Enregistrer', saved: 'Enregistré.', req: 'Champ obligatoire', age_req: 'Cette case est obligatoire pour s’inscrire.', pseudo_taken: 'Ce pseudo est déjà pris : choisissez-en un autre.',
+      data_t: 'Vos données', data_p: 'Vous pouvez à tout moment télécharger tout ce que le groupe garde sur vous, ou supprimer votre compte et toutes vos données.', export: 'Télécharger mes données', del: 'Supprimer mon compte',
+      del_c: 'Supprimer définitivement votre compte, votre profil et tous vos résultats ? Cette action ne peut pas être annulée.', del_ok: 'Votre compte et vos données ont été supprimés.',
+      res_t: 'Enregistrer un match ou un entraînement', jour: 'Date', type: 'Type', match: 'Match', entr: 'Entraînement', discipline: 'Discipline', coups: 'Nombre de coups', score: 'Score', decimal: 'Score en dixièmes (décimal)',
+      compet: 'Compétition ou lieu (facultatif)', notes: 'Notes (facultatif)', pub: 'Compter ce résultat dans les classements du groupe', add: 'Ajouter', added: 'Résultat ajouté.', score_max: 'Score trop élevé pour ce nombre de coups.',
+      hist_t: 'Vos résultats', none: 'Aucun résultat pour l’instant.', best: 'Meilleur', avg: 'Moyenne', count: 'Résultats', per: 'par coup', delr: 'Supprimer', delr_c: 'Supprimer ce résultat ?', csv: 'Exporter en tableur (CSV)',
+      need_prof: 'Complétez d’abord votre profil.', go_prof: 'Gérer votre compte →', go_match: 'Enregistrer un match ou un entraînement →', priv: 'Vos données sont hébergées en Europe (Supabase) et ne sont visibles que par vous et l’administrateur du groupe. Le groupe est indépendant de Sport Quantum.',
+      offline: 'Pas de connexion : le compte n’est disponible qu’en ligne.'
+    },
+    en: {
+      login_t: 'Join the group or sign in', login_p: 'Enter your email address: you will receive a sign-in link. No password to remember.',
+      email: 'Email address', send: 'Send me the link', sent: 'Sent! Open the email “Groupe SQ Air – MonTirSportif” and tap the link. Check your spam folder too.',
+      err: 'An error occurred: ', loading: 'Loading…', logout: 'Sign out', hello: 'Signed in as ',
+      prof_t: 'Your profile', prof_new: 'Welcome! Complete your profile to join the group.', pseudo: 'Nickname (shown in rankings)', prenom: 'First name', nom: 'Last name', club: 'Club', pays: 'Country',
+      langue: 'Language for messages', disc: 'Your disciplines on SQ Air', p10: '10 m air pistol', c10: '10 m air rifle', pv: '10 m rapid-fire pistol', ps: '10 m standard pistol', autre: 'Other',
+      age: 'I am 15 or older, or one of my parents agrees to this registration.', mails: 'I want to receive the group’s news by email (calendar, prizes, updates).', classt: 'I agree to appear in the group’s rankings under my nickname.',
+      save: 'Save', saved: 'Saved.', req: 'Required field', age_req: 'This box is required to register.', pseudo_taken: 'This nickname is already taken: please choose another one.',
+      data_t: 'Your data', data_p: 'You can download everything the group keeps about you at any time, or delete your account and all your data.', export: 'Download my data', del: 'Delete my account',
+      del_c: 'Permanently delete your account, profile and all your results? This cannot be undone.', del_ok: 'Your account and data have been deleted.',
+      res_t: 'Record a match or a training session', jour: 'Date', type: 'Type', match: 'Match', entr: 'Training', discipline: 'Discipline', coups: 'Number of shots', score: 'Score', decimal: 'Decimal score (tenths)',
+      compet: 'Competition or place (optional)', notes: 'Notes (optional)', pub: 'Count this result in the group’s rankings', add: 'Add', added: 'Result added.', score_max: 'Score too high for this number of shots.',
+      hist_t: 'Your results', none: 'No results yet.', best: 'Best', avg: 'Average', count: 'Results', per: 'per shot', delr: 'Delete', delr_c: 'Delete this result?', csv: 'Export to spreadsheet (CSV)',
+      need_prof: 'Please complete your profile first.', go_prof: 'Manage your account →', go_match: 'Record a match or training →', priv: 'Your data is hosted in Europe (Supabase) and is only visible to you and the group administrator. The group is independent of Sport Quantum.',
+      offline: 'No connection: your account is only available online.'
+    },
+    de: {
+      login_t: 'Der Gruppe beitreten oder anmelden', login_p: 'Gib deine E-Mail-Adresse ein: Du bekommst einen Anmeldelink. Kein Passwort nötig.',
+      email: 'E-Mail-Adresse', send: 'Link anfordern', sent: 'Gesendet! Öffne die E-Mail „Groupe SQ Air – MonTirSportif“ und tippe auf den Link. Schau auch im Spam-Ordner nach.',
+      err: 'Ein Fehler ist aufgetreten: ', loading: 'Wird geladen…', logout: 'Abmelden', hello: 'Angemeldet als ',
+      prof_t: 'Dein Profil', prof_new: 'Willkommen! Vervollständige dein Profil, um der Gruppe beizutreten.', pseudo: 'Spitzname (in den Ranglisten angezeigt)', prenom: 'Vorname', nom: 'Nachname', club: 'Verein', pays: 'Land',
+      langue: 'Sprache der Nachrichten', disc: 'Deine Disziplinen auf SQ Air', p10: 'Luftpistole 10 m', c10: 'Luftgewehr 10 m', pv: 'Schnellfeuerpistole 10 m', ps: 'Standardpistole 10 m', autre: 'Andere',
+      age: 'Ich bin mindestens 15 Jahre alt, oder ein Elternteil ist mit dieser Anmeldung einverstanden.', mails: 'Ich möchte die Informationen der Gruppe per E-Mail erhalten (Kalender, Preise, Neuigkeiten).', classt: 'Ich bin einverstanden, unter meinem Spitznamen in den Ranglisten der Gruppe zu erscheinen.',
+      save: 'Speichern', saved: 'Gespeichert.', req: 'Pflichtfeld', age_req: 'Dieses Kästchen ist für die Anmeldung erforderlich.', pseudo_taken: 'Dieser Spitzname ist schon vergeben: bitte wähle einen anderen.',
+      data_t: 'Deine Daten', data_p: 'Du kannst jederzeit alles herunterladen, was die Gruppe über dich speichert, oder dein Konto mit allen Daten löschen.', export: 'Meine Daten herunterladen', del: 'Mein Konto löschen',
+      del_c: 'Konto, Profil und alle Ergebnisse endgültig löschen? Das kann nicht rückgängig gemacht werden.', del_ok: 'Dein Konto und deine Daten wurden gelöscht.',
+      res_t: 'Wettkampf oder Training eintragen', jour: 'Datum', type: 'Art', match: 'Wettkampf', entr: 'Training', discipline: 'Disziplin', coups: 'Anzahl der Schüsse', score: 'Ergebnis', decimal: 'Zehntelwertung',
+      compet: 'Wettkampf oder Ort (optional)', notes: 'Notizen (optional)', pub: 'Dieses Ergebnis in den Ranglisten der Gruppe zählen', add: 'Hinzufügen', added: 'Ergebnis hinzugefügt.', score_max: 'Ergebnis zu hoch für diese Schusszahl.',
+      hist_t: 'Deine Ergebnisse', none: 'Noch keine Ergebnisse.', best: 'Bestes', avg: 'Durchschnitt', count: 'Ergebnisse', per: 'pro Schuss', delr: 'Löschen', delr_c: 'Dieses Ergebnis löschen?', csv: 'Als Tabelle exportieren (CSV)',
+      need_prof: 'Bitte vervollständige zuerst dein Profil.', go_prof: 'Dein Konto verwalten →', go_match: 'Wettkampf oder Training eintragen →', priv: 'Deine Daten werden in Europa gespeichert (Supabase) und sind nur für dich und den Administrator der Gruppe sichtbar. Die Gruppe ist unabhängig von Sport Quantum.',
+      offline: 'Keine Verbindung: Dein Konto ist nur online verfügbar.'
+    },
+    es: {
+      login_t: 'Unirse al grupo o iniciar sesión', login_p: 'Indique su correo electrónico: recibirá un enlace de conexión. Sin contraseña que recordar.',
+      email: 'Correo electrónico', send: 'Recibir el enlace', sent: '¡Enviado! Abra el correo «Groupe SQ Air – MonTirSportif» y pulse el enlace. Revise también la carpeta de spam.',
+      err: 'Se ha producido un error: ', loading: 'Cargando…', logout: 'Cerrar sesión', hello: 'Conectado como ',
+      prof_t: 'Su perfil', prof_new: '¡Bienvenido! Complete su perfil para unirse al grupo.', pseudo: 'Apodo (visible en las clasificaciones)', prenom: 'Nombre', nom: 'Apellido', club: 'Club', pays: 'País',
+      langue: 'Idioma de los mensajes', disc: 'Sus disciplinas en SQ Air', p10: 'Pistola de aire 10 m', c10: 'Carabina de aire 10 m', pv: 'Pistola velocidad 10 m', ps: 'Pistola estándar 10 m', autre: 'Otra',
+      age: 'Tengo 15 años o más, o uno de mis padres está de acuerdo con esta inscripción.', mails: 'Quiero recibir por correo la información del grupo (calendario, premios, novedades).', classt: 'Acepto aparecer en las clasificaciones del grupo con mi apodo.',
+      save: 'Guardar', saved: 'Guardado.', req: 'Campo obligatorio', age_req: 'Esta casilla es obligatoria para inscribirse.', pseudo_taken: 'Este apodo ya existe: elija otro.',
+      data_t: 'Sus datos', data_p: 'Puede descargar en cualquier momento todo lo que el grupo guarda sobre usted, o eliminar su cuenta y todos sus datos.', export: 'Descargar mis datos', del: 'Eliminar mi cuenta',
+      del_c: '¿Eliminar definitivamente su cuenta, su perfil y todos sus resultados? No se puede deshacer.', del_ok: 'Su cuenta y sus datos han sido eliminados.',
+      res_t: 'Registrar una competición o un entrenamiento', jour: 'Fecha', type: 'Tipo', match: 'Competición', entr: 'Entrenamiento', discipline: 'Disciplina', coups: 'Número de disparos', score: 'Puntuación', decimal: 'Puntuación decimal',
+      compet: 'Competición o lugar (opcional)', notes: 'Notas (opcional)', pub: 'Contar este resultado en las clasificaciones del grupo', add: 'Añadir', added: 'Resultado añadido.', score_max: 'Puntuación demasiado alta para este número de disparos.',
+      hist_t: 'Sus resultados', none: 'Todavía no hay resultados.', best: 'Mejor', avg: 'Media', count: 'Resultados', per: 'por disparo', delr: 'Eliminar', delr_c: '¿Eliminar este resultado?', csv: 'Exportar a hoja de cálculo (CSV)',
+      need_prof: 'Complete primero su perfil.', go_prof: 'Gestionar su cuenta →', go_match: 'Registrar una competición o un entrenamiento →', priv: 'Sus datos se alojan en Europa (Supabase) y solo los ven usted y el administrador del grupo. El grupo es independiente de Sport Quantum.',
+      offline: 'Sin conexión: su cuenta solo está disponible en línea.'
+    },
+    it: {
+      login_t: 'Unisciti al gruppo o accedi', login_p: 'Inserisci il tuo indirizzo e-mail: riceverai un link di accesso. Nessuna password da ricordare.',
+      email: 'Indirizzo e-mail', send: 'Ricevi il link', sent: 'Inviato! Apri l’e-mail «Groupe SQ Air – MonTirSportif» e tocca il link. Controlla anche lo spam.',
+      err: 'Si è verificato un errore: ', loading: 'Caricamento…', logout: 'Esci', hello: 'Connesso come ',
+      prof_t: 'Il tuo profilo', prof_new: 'Benvenuto! Completa il profilo per unirti al gruppo.', pseudo: 'Soprannome (visibile nelle classifiche)', prenom: 'Nome', nom: 'Cognome', club: 'Società', pays: 'Paese',
+      langue: 'Lingua dei messaggi', disc: 'Le tue discipline su SQ Air', p10: 'Pistola ad aria 10 m', c10: 'Carabina ad aria 10 m', pv: 'Pistola celerità 10 m', ps: 'Pistola standard 10 m', autre: 'Altro',
+      age: 'Ho almeno 15 anni, oppure uno dei miei genitori è d’accordo con questa iscrizione.', mails: 'Voglio ricevere per e-mail le informazioni del gruppo (calendario, premi, novità).', classt: 'Accetto di comparire nelle classifiche del gruppo con il mio soprannome.',
+      save: 'Salva', saved: 'Salvato.', req: 'Campo obbligatorio', age_req: 'Questa casella è obbligatoria per iscriversi.', pseudo_taken: 'Questo soprannome è già in uso: scegline un altro.',
+      data_t: 'I tuoi dati', data_p: 'Puoi scaricare in qualsiasi momento tutto ciò che il gruppo conserva su di te, oppure eliminare il tuo account e tutti i tuoi dati.', export: 'Scarica i miei dati', del: 'Elimina il mio account',
+      del_c: 'Eliminare definitivamente account, profilo e tutti i risultati? L’operazione non può essere annullata.', del_ok: 'Il tuo account e i tuoi dati sono stati eliminati.',
+      res_t: 'Registra una gara o un allenamento', jour: 'Data', type: 'Tipo', match: 'Gara', entr: 'Allenamento', discipline: 'Disciplina', coups: 'Numero di colpi', score: 'Punteggio', decimal: 'Punteggio decimale',
+      compet: 'Gara o luogo (facoltativo)', notes: 'Note (facoltativo)', pub: 'Conta questo risultato nelle classifiche del gruppo', add: 'Aggiungi', added: 'Risultato aggiunto.', score_max: 'Punteggio troppo alto per questo numero di colpi.',
+      hist_t: 'I tuoi risultati', none: 'Ancora nessun risultato.', best: 'Migliore', avg: 'Media', count: 'Risultati', per: 'per colpo', delr: 'Elimina', delr_c: 'Eliminare questo risultato?', csv: 'Esporta in foglio di calcolo (CSV)',
+      need_prof: 'Completa prima il tuo profilo.', go_prof: 'Gestisci il tuo account →', go_match: 'Registra una gara o un allenamento →', priv: 'I tuoi dati sono ospitati in Europa (Supabase) e sono visibili solo a te e all’amministratore del gruppo. Il gruppo è indipendente da Sport Quantum.',
+      offline: 'Nessuna connessione: l’account è disponibile solo online.'
+    },
+    pt: {
+      login_t: 'Entrar no grupo ou iniciar sessão', login_p: 'Indique o seu e-mail: receberá um link de acesso. Sem palavra-passe para memorizar.',
+      email: 'Endereço de e-mail', send: 'Receber o link', sent: 'Enviado! Abra o e-mail «Groupe SQ Air – MonTirSportif» e toque no link. Verifique também o spam.',
+      err: 'Ocorreu um erro: ', loading: 'A carregar…', logout: 'Terminar sessão', hello: 'Ligado como ',
+      prof_t: 'O seu perfil', prof_new: 'Bem-vindo! Complete o seu perfil para entrar no grupo.', pseudo: 'Alcunha (mostrada nas classificações)', prenom: 'Nome próprio', nom: 'Apelido', club: 'Clube', pays: 'País',
+      langue: 'Idioma das mensagens', disc: 'As suas disciplinas no SQ Air', p10: 'Pistola de ar 10 m', c10: 'Carabina de ar 10 m', pv: 'Pistola de tiro rápido 10 m', ps: 'Pistola standard 10 m', autre: 'Outra',
+      age: 'Tenho 15 anos ou mais, ou um dos meus pais concorda com esta inscrição.', mails: 'Quero receber por e-mail as informações do grupo (calendário, prémios, novidades).', classt: 'Aceito aparecer nas classificações do grupo com a minha alcunha.',
+      save: 'Guardar', saved: 'Guardado.', req: 'Campo obrigatório', age_req: 'Esta caixa é obrigatória para a inscrição.', pseudo_taken: 'Esta alcunha já existe: escolha outra.',
+      data_t: 'Os seus dados', data_p: 'Pode descarregar a qualquer momento tudo o que o grupo guarda sobre si, ou apagar a sua conta e todos os seus dados.', export: 'Descarregar os meus dados', del: 'Apagar a minha conta',
+      del_c: 'Apagar definitivamente a conta, o perfil e todos os resultados? Não é possível anular.', del_ok: 'A sua conta e os seus dados foram apagados.',
+      res_t: 'Registar uma prova ou um treino', jour: 'Data', type: 'Tipo', match: 'Prova', entr: 'Treino', discipline: 'Disciplina', coups: 'Número de tiros', score: 'Pontuação', decimal: 'Pontuação decimal',
+      compet: 'Prova ou local (opcional)', notes: 'Notas (opcional)', pub: 'Contar este resultado nas classificações do grupo', add: 'Adicionar', added: 'Resultado adicionado.', score_max: 'Pontuação demasiado alta para este número de tiros.',
+      hist_t: 'Os seus resultados', none: 'Ainda não há resultados.', best: 'Melhor', avg: 'Média', count: 'Resultados', per: 'por tiro', delr: 'Apagar', delr_c: 'Apagar este resultado?', csv: 'Exportar para folha de cálculo (CSV)',
+      need_prof: 'Complete primeiro o seu perfil.', go_prof: 'Gerir a sua conta →', go_match: 'Registar uma prova ou um treino →', priv: 'Os seus dados estão alojados na Europa (Supabase) e só são visíveis para si e para o administrador do grupo. O grupo é independente da Sport Quantum.',
+      offline: 'Sem ligação: a conta só está disponível online.'
+    }
+  };
+  var L = T[LANG] || T.fr;
+  var DISC = ['pistolet_10m', 'carabine_10m', 'pistolet_vitesse_10m', 'pistolet_standard_10m', 'autre'];
+  var DLAB = { pistolet_10m: L.p10, carabine_10m: L.c10, pistolet_vitesse_10m: L.pv, pistolet_standard_10m: L.ps, autre: L.autre };
+  var PAYS = ['FR', 'DE', 'BE', 'CH', 'LU', 'ES', 'IT', 'PT', 'GB', 'NL', 'AT', 'US', 'CA'];
+  var LANGS = { fr: 'Français', en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano', pt: 'Português' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s) { return root.querySelector(s); }
+  function msg(el, text, ok) { el.textContent = text; el.className = 'sqg-msg ' + (ok ? 'ok' : 'ko'); }
+  function errText(e) { return (e && (e.message || e.error_description)) || String(e); }
+  function paysName(c) { try { return new Intl.DisplayNames([LANG], { type: 'region' }).of(c); } catch (e) { return c; } }
+  function fmtDate(d) { try { return new Date(d + 'T12:00:00').toLocaleDateString(LANG); } catch (e) { return d; } }
+  function download(name, text, type) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  /* ---------- styles ---------- */
+  var st = document.createElement('style');
+  st.textContent = '#sqg-app{margin-top:1.2rem}.sqg-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1rem;box-shadow:0 1px 2px rgba(27,36,48,.06)}' +
+    '.sqg-card h2{margin:.1rem 0 .6rem;font-size:1.25rem}.sqg-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}.sqg-f label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:600;color:var(--mut)}' +
+    '.sqg-f input,.sqg-f select,.sqg-f textarea{font:inherit;font-size:1rem;font-weight:400;color:var(--txt);padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.sqg-f .full{grid-column:1/-1}' +
+    '.sqg-chk{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:.55rem!important;font-weight:400!important;color:var(--txt)!important;font-size:.95rem!important}.sqg-chk input{margin-top:.25rem;width:1.1rem;height:1.1rem;flex:none}' +
+    '.sqg-discs{display:flex;flex-wrap:wrap;gap:.4rem .9rem}.sqg-btn{font:inherit;font-weight:600;border:0;border-radius:99px;padding:.6rem 1.2rem;background:var(--acc);color:#fff;cursor:pointer}.sqg-btn.sec{background:var(--card);color:var(--txt);border:1px solid var(--line)}.sqg-btn.danger{background:#c62828}' +
+    '.sqg-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}.sqg-msg{font-weight:600}.sqg-msg.ok{color:#2e7d32}.sqg-msg.ko{color:#c62828}.sqg-who{color:var(--mut);font-size:.9rem}.sqg-sp{flex:1}' +
+    '.sqg-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin:.4rem 0 1rem}.sqg-stat{border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;background:var(--bg)}.sqg-stat small{display:block;color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}.sqg-stat b{font-size:1.15rem}' +
+    '.sqg-tbl{width:100%;border-collapse:collapse;font-size:.92rem}.sqg-tbl th,.sqg-tbl td{border-bottom:1px solid var(--line);padding:.45rem .4rem;text-align:left}.sqg-tbl th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}.sqg-tbl td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}' +
+    '.sqg-x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:1rem}.sqg-x:hover{color:#c62828}.sqg-note{font-size:.85rem;color:var(--mut);margin-top:.8rem}@media(max-width:600px){.sqg-tbl .hide-s{display:none}}';
+  document.head.appendChild(st);
+
+  /* ---------- état ---------- */
+  var user = null, membre = null;
+  function render(html) { root.innerHTML = html + '<p class="sqg-note">🔒 ' + esc(L.priv) + '</p>'; }
+
+  function viewLogin() {
+    render('<div class="sqg-card"><h2>' + esc(L.login_t) + '</h2><p>' + esc(L.login_p) + '</p><form id="sqg-login" class="sqg-f"><label>' + esc(L.email) +
+      '<input type="email" id="sqg-email" required autocomplete="email" inputmode="email"></label></form><div class="sqg-row"><button class="sqg-btn" form="sqg-login">' + esc(L.send) + '</button><span id="sqg-m" class="sqg-msg"></span></div></div>');
+    $('#sqg-login').addEventListener('submit', function (e) {
+      e.preventDefault(); var m = $('#sqg-m'), b = root.querySelector('button[form]'); b.disabled = true; m.textContent = '…'; m.className = 'sqg-msg';
+      sb.auth.signInWithOtp({ email: $('#sqg-email').value.trim(), options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } }).then(function (r) {
+        b.disabled = false; if (r.error) msg(m, L.err + errText(r.error)); else msg(m, L.sent, true);
+      });
+    });
+  }
+
+  function header() {
+    return '<div class="sqg-row" style="margin:0 0 .8rem"><span class="sqg-who">' + esc(L.hello) + '<b>' + esc(user.email) + '</b></span><span class="sqg-sp"></span><button type="button" class="sqg-btn sec" id="sqg-out">' + esc(L.logout) + '</button></div>';
+  }
+  function bindHeader() { $('#sqg-out').addEventListener('click', function () { sb.auth.signOut().then(start); }); }
+
+  function profileForm(isNew) {
+    var m = membre || { pays: LANG === 'de' ? 'DE' : 'FR', langue: LANG, disciplines: [] };
+    var pays = PAYS.indexOf(m.pays) < 0 && m.pays ? PAYS.concat([m.pays]) : PAYS;
+    return '<div class="sqg-card"><h2>' + esc(L.prof_t) + '</h2>' + (isNew ? '<p>' + esc(L.prof_new) + '</p>' : '') + '<form id="sqg-prof" class="sqg-f">' +
+      '<label>' + esc(L.pseudo) + ' *<input id="f-pseudo" required minlength="2" maxlength="30" value="' + esc(m.pseudo) + '"></label>' +
+      '<label>' + esc(L.prenom) + '<input id="f-prenom" maxlength="60" autocomplete="given-name" value="' + esc(m.prenom) + '"></label>' +
+      '<label>' + esc(L.nom) + '<input id="f-nom" maxlength="60" autocomplete="family-name" value="' + esc(m.nom) + '"></label>' +
+      '<label>' + esc(L.club) + '<input id="f-club" maxlength="120" value="' + esc(m.club) + '"></label>' +
+      '<label>' + esc(L.pays) + '<select id="f-pays">' + pays.map(function (c) { return '<option value="' + c + '"' + (c === m.pays ? ' selected' : '') + '>' + esc(paysName(c)) + '</option>'; }).join('') + '</select></label>' +
+      '<label>' + esc(L.langue) + '<select id="f-langue">' + Object.keys(LANGS).map(function (c) { return '<option value="' + c + '"' + (c === m.langue ? ' selected' : '') + '>' + LANGS[c] + '</option>'; }).join('') + '</select></label>' +
+      '<div class="full"><div style="font-size:.85rem;font-weight:600;color:var(--mut);margin-bottom:.3rem">' + esc(L.disc) + '</div><div class="sqg-discs">' +
+      DISC.map(function (d) { return '<label class="sqg-chk"><input type="checkbox" name="disc" value="' + d + '"' + ((m.disciplines || []).indexOf(d) >= 0 ? ' checked' : '') + '>' + esc(DLAB[d]) + '</label>'; }).join('') + '</div></div>' +
+      '<label class="sqg-chk full"><input type="checkbox" id="f-age"' + (m.age_ok ? ' checked' : '') + '>' + esc(L.age) + ' *</label>' +
+      '<label class="sqg-chk full"><input type="checkbox" id="f-mails"' + (m.accepte_mails ? ' checked' : '') + '>' + esc(L.mails) + '</label>' +
+      '<label class="sqg-chk full"><input type="checkbox" id="f-classt"' + (m.classement_public ? ' checked' : '') + '>' + esc(L.classt) + '</label>' +
+      '</form><div class="sqg-row"><button class="sqg-btn" form="sqg-prof">' + esc(L.save) + '</button><span id="sqg-pm" class="sqg-msg"></span></div></div>';
+  }
+  function bindProfile(after) {
+    $('#sqg-prof').addEventListener('submit', function (e) {
+      e.preventDefault(); var pm = $('#sqg-pm');
+      if (!$('#f-age').checked) { msg(pm, L.age_req); return; }
+      var row = { id: user.id, pseudo: $('#f-pseudo').value.trim(), prenom: $('#f-prenom').value.trim() || null, nom: $('#f-nom').value.trim() || null, club: $('#f-club').value.trim() || null,
+        pays: $('#f-pays').value, langue: $('#f-langue').value, disciplines: Array.prototype.map.call(root.querySelectorAll('input[name=disc]:checked'), function (x) { return x.value; }),
+        age_ok: true, accepte_mails: $('#f-mails').checked, classement_public: $('#f-classt').checked };
+      var q = membre ? sb.from('membres').update(row).eq('id', user.id).select().single() : sb.from('membres').insert(row).select().single();
+      q.then(function (r) {
+        if (r.error) { msg(pm, r.error.code === '23505' ? L.pseudo_taken : L.err + errText(r.error)); return; }
+        var wasNew = !membre; membre = r.data; msg(pm, L.saved, true); if (wasNew && after) after();
+      });
+    });
+  }
+
+  function viewCompte() {
+    render(header() + profileForm(!membre) + (membre ? '<div class="sqg-card"><h2>' + esc(L.data_t) + '</h2><p>' + esc(L.data_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(L.export) +
+      '</button><button type="button" class="sqg-btn danger" id="sqg-del">' + esc(L.del) + '</button><span id="sqg-dm" class="sqg-msg"></span></div></div><p><a href="' + BASE + 'enregistrer-match.html">' + esc(L.go_match) + '</a></p>' : ''));
+    bindHeader(); bindProfile(viewCompte);
+    if (!membre) return;
+    $('#sqg-exp').addEventListener('click', function () {
+      Promise.all([sb.from('membres').select('*').eq('id', user.id), sb.from('resultats').select('*').order('jour'), sb.from('suggestions').select('*').eq('membre_id', user.id), sb.from('tirages').select('*')]).then(function (r) {
+        download('mes-donnees-groupe-sq-air.json', JSON.stringify({ compte: { email: user.email, cree_le: user.created_at }, membre: r[0].data, resultats: r[1].data, suggestions: r[2].data, tirages: r[3].data }, null, 2), 'application/json');
+      });
+    });
+    $('#sqg-del').addEventListener('click', function () {
+      if (!confirm(L.del_c)) return;
+      sb.rpc('supprimer_mon_compte').then(function (r) {
+        if (r.error) { msg($('#sqg-dm'), L.err + errText(r.error)); return; }
+        sb.auth.signOut().then(function () { membre = null; user = null; render('<div class="sqg-card"><p class="sqg-msg ok">' + esc(L.del_ok) + '</p></div>'); });
+      });
+    });
+  }
+
+  function viewMatch() {
+    if (!membre) { render(header() + '<div class="sqg-card"><p>' + esc(L.need_prof) + '</p></div>' + profileForm(true)); bindHeader(); bindProfile(viewMatch); return; }
+    var today = new Date(); var iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    var d0 = (membre.disciplines && membre.disciplines[0]) || 'pistolet_10m';
+    render(header() + '<div class="sqg-card"><h2>' + esc(L.res_t) + '</h2><form id="sqg-res" class="sqg-f">' +
+      '<label>' + esc(L.jour) + '<input type="date" id="r-jour" required value="' + iso + '" max="' + iso + '"></label>' +
+      '<label>' + esc(L.type) + '<select id="r-type"><option value="entrainement">' + esc(L.entr) + '</option><option value="match">' + esc(L.match) + '</option></select></label>' +
+      '<label>' + esc(L.discipline) + '<select id="r-disc">' + DISC.map(function (d) { return '<option value="' + d + '"' + (d === d0 ? ' selected' : '') + '>' + esc(DLAB[d]) + '</option>'; }).join('') + '</select></label>' +
+      '<label>' + esc(L.coups) + '<input type="number" id="r-coups" required min="1" max="120" value="60" inputmode="numeric"></label>' +
+      '<label>' + esc(L.score) + '<input type="number" id="r-score" required min="0" step="0.1" inputmode="decimal"></label>' +
+      '<label class="sqg-chk" style="align-self:end"><input type="checkbox" id="r-dec" checked>' + esc(L.decimal) + '</label>' +
+      '<label class="full">' + esc(L.compet) + '<input id="r-comp" maxlength="150"></label>' +
+      '<label class="full">' + esc(L.notes) + '<textarea id="r-notes" rows="2" maxlength="1000"></textarea></label>' +
+      (membre.classement_public ? '<label class="sqg-chk full"><input type="checkbox" id="r-pub" checked>' + esc(L.pub) + '</label>' : '') +
+      '</form><div class="sqg-row"><button class="sqg-btn" form="sqg-res">' + esc(L.add) + '</button><span id="sqg-rm" class="sqg-msg"></span></div></div>' +
+      '<div class="sqg-card"><div class="sqg-row" style="margin:0"><h2 style="margin:0">' + esc(L.hist_t) + '</h2><span class="sqg-sp"></span><button type="button" class="sqg-btn sec" id="sqg-csv">⬇ ' + esc(L.csv) + '</button></div><div id="sqg-stats"></div><div id="sqg-hist">' + esc(L.loading) + '</div></div>' +
+      '<p><a href="' + BASE + 'gerer-compte.html">' + esc(L.go_prof) + '</a></p>');
+    bindHeader();
+    $('#r-dec').addEventListener('change', function () { $('#r-score').step = this.checked ? '0.1' : '1'; });
+    $('#sqg-res').addEventListener('submit', function (e) {
+      e.preventDefault(); var rm = $('#sqg-rm'), n = +$('#r-coups').value, s = +$('#r-score').value, dec = $('#r-dec').checked;
+      if (s > n * (dec ? 10.9 : 10)) { msg(rm, L.score_max); return; }
+      sb.from('resultats').insert({ jour: $('#r-jour').value, type: $('#r-type').value, discipline: $('#r-disc').value, nb_coups: n, score: s, decimal: dec,
+        competition: $('#r-comp').value.trim() || null, notes: $('#r-notes').value.trim() || null, public: !!($('#r-pub') && $('#r-pub').checked) }).then(function (r) {
+        if (r.error) { msg(rm, L.err + errText(r.error)); return; }
+        msg(rm, L.added, true); $('#r-score').value = ''; $('#r-comp').value = ''; $('#r-notes').value = ''; loadHist();
+      });
+    });
+    var rows = [];
+    $('#sqg-csv').addEventListener('click', function () {
+      var h = ['date', 'type', 'discipline', 'coups', 'score', 'decimal', 'competition', 'notes'];
+      var c = [h.join(';')].concat(rows.map(function (x) { return [x.jour, x.type, x.discipline, x.nb_coups, String(x.score).replace('.', ','), x.decimal ? 'oui' : 'non', x.competition || '', (x.notes || '').replace(/[\r\n;]+/g, ' ')].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }));
+      download('mes-resultats-sq-air.csv', '﻿' + c.join('\r\n'), 'text/csv;charset=utf-8');
+    });
+    function loadHist() {
+      sb.from('resultats').select('*').eq('membre_id', user.id).order('jour', { ascending: false }).order('id', { ascending: false }).limit(500).then(function (r) {
+        if (r.error) { $('#sqg-hist').textContent = L.err + errText(r.error); return; }
+        rows = r.data || [];
+        if (!rows.length) { $('#sqg-hist').innerHTML = '<p>' + esc(L.none) + '</p>'; $('#sqg-stats').innerHTML = ''; return; }
+        var by = {}; rows.forEach(function (x) { var k = x.discipline + '|' + x.nb_coups; (by[k] = by[k] || []).push(+x.score); });
+        $('#sqg-stats').innerHTML = '<div class="sqg-stats">' + Object.keys(by).map(function (k) {
+          var p = k.split('|'), a = by[k], best = Math.max.apply(null, a), avg = a.reduce(function (s, v) { return s + v; }, 0) / a.length;
+          return '<div class="sqg-stat"><small>' + esc(DLAB[p[0]]) + ' · ' + p[1] + '</small><b>' + esc(L.best) + ' ' + best.toFixed(1) + '</b><br>' + esc(L.avg) + ' ' + avg.toFixed(1) + ' · ' + (avg / +p[1]).toFixed(2) + ' ' + esc(L.per) + '<br><small>' + a.length + ' ' + esc(L.count).toLowerCase() + '</small></div>';
+        }).join('') + '</div>';
+        $('#sqg-hist').innerHTML = '<table class="sqg-tbl"><thead><tr><th>' + esc(L.jour) + '</th><th>' + esc(L.type) + '</th><th>' + esc(L.discipline) + '</th><th class="hide-s">' + esc(L.coups) + '</th><th>' + esc(L.score) + '</th><th class="hide-s">' + esc(L.compet).replace(/\s*\(.*\)/, '') + '</th><th></th></tr></thead><tbody>' +
+          rows.map(function (x) {
+            return '<tr><td>' + esc(fmtDate(x.jour)) + '</td><td>' + esc(x.type === 'match' ? L.match : L.entr) + '</td><td>' + esc(DLAB[x.discipline] || x.discipline) + '</td><td class="hide-s">' + x.nb_coups + '</td><td class="n">' + (+x.score).toFixed(x.decimal ? 1 : 0) +
+              '</td><td class="hide-s">' + esc(x.competition || '') + '</td><td><button type="button" class="sqg-x" data-id="' + x.id + '" title="' + esc(L.delr) + '" aria-label="' + esc(L.delr) + '">✕</button></td></tr>';
+          }).join('') + '</tbody></table>';
+      });
+    }
+    $('#sqg-hist').addEventListener('click', function (e) {
+      var b = e.target.closest('.sqg-x'); if (!b || !confirm(L.delr_c)) return;
+      sb.from('resultats').delete().eq('id', +b.dataset.id).then(function (r) { if (r.error) alert(L.err + errText(r.error)); else loadHist(); });
+    });
+    loadHist();
+  }
+
+  function start() {
+    if (!navigator.onLine) { render('<div class="sqg-card"><p>' + esc(L.offline) + '</p></div>'); return; }
+    root.innerHTML = '<p>' + esc(L.loading) + '</p>';
+    sb.auth.getSession().then(function (r) {
+      user = r.data.session && r.data.session.user;
+      if (!user) { membre = null; viewLogin(); return; }
+      sb.from('membres').select('*').eq('id', user.id).maybeSingle().then(function (m) {
+        if (m.error) { render(header() + '<div class="sqg-card"><p class="sqg-msg ko">' + esc(L.err + errText(m.error)) + '</p></div>'); bindHeader(); return; }
+        membre = m.data;
+        if (PAGE === 'match') viewMatch(); else viewCompte();
+      });
+    });
+  }
+  sb.auth.onAuthStateChange(function (ev) {
+    if (ev === 'SIGNED_IN' && location.hash.indexOf('access_token') >= 0) history.replaceState(null, '', location.pathname + location.search);
+    if (ev === 'SIGNED_IN' && !user) start();
+  });
+  start();
+})();

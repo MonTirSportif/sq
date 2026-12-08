@@ -31,7 +31,7 @@
 <style>.tile .soon{margin-top:.3rem;font-weight:700;color:var(--t);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}.nav-ext{margin-left:auto}</style>
 <style>#lib-btn{font:inherit;font-size:.9rem;color:var(--mut);background:none;border:0;padding:.35rem .65rem;border-radius:99px;cursor:pointer;white-space:nowrap}#lib-btn:hover,#lib-btn[aria-expanded="true"]{background:var(--card);color:var(--txt)}#lib-btn.on,#prep-btn.on{color:#fff;background:var(--navc)}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MonTirSportif – SQ","item":"https://sq.montirsportif.com/pt/"},{"@type":"ListItem","position":2,"name":"Registar a sua prova ou o seu treino","item":"https://sq.montirsportif.com/pt/enregistrer-match.html"}]}</script>
-<script src="../js/i18n-pt.js?v=20261207pt"></script>
+<script src="../js/i18n-pt.js?v=20261208sqg"></script>
 </head>
 <body>
 <header><div class="bar"><a aria-label="MonTirSportif SQ Air — início" class="logo" href="index.html"><img alt="Meu Tiro Desportivo – MonTirSportif" src="../img/logo-pt.png"/></a>
@@ -40,6 +40,7 @@
 <div class="theme-head"><a class="back" href="index.html">← Voltar</a><div class="kicker">O grupo SQ Air</div><h1>Registar a sua prova ou o seu treino</h1>
 <p class="lead">Registe aqui a sua prova ou o seu treino na SQ Air.</p>
 </div>
+<div id="sqg-app" data-no-i18n data-page="match"><noscript>JavaScript</noscript></div>
 </main>
 <footer> <img alt="MonTirSportif" class="footlogo" src="../img/logo-pt.png"/> <p><b>MonTirSportif</b> — Uma paixão pelo tiro e pela partilha. Escreva-nos: <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
 <p class="foot-links"><a href="c-est-nouveau.html">Novidades</a> · <a href="enregistrer-match.html">O grupo SQ Air</a> · <a href="plan-du-site.html">Mapa do site</a> · <a href="a-propos.html">Sobre</a> · <a href="https://pistol.montirsportif.com/pt/bensport.html" rel="noopener" target="_blank">bensport</a></p>
@@ -47,6 +48,8 @@
 <script defer="" src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
 </footer>
 <script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Vídeo";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
+<script src="../js/vendor/supabase-2.120.0.js" defer></script>
+<script src="../js/sq-groupe.js?v=20261208sqg" defer></script>
 <script src="../js/share.js?v=20261207pt"></script>
 <script defer="" src="../js/nav.js?v=20261207pt"></script>
 <script data-base="../" data-index="js/search-index-pt.js" src="../js/search.js?v=20261207pt"></script>

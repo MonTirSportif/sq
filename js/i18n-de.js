@@ -22,8 +22,8 @@
     if (e.tagName === 'INPUT' && /^(button|submit)$/i.test(e.type) && e.value) { var w = one(e.value); if (w !== e.value) e.value = w; }
   }
   function walk(n) {
-    if (n.nodeType === 3) { var p = n.parentNode; if (p && !/^(SCRIPT|STYLE)$/.test(p.nodeName)) { var t = one(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } return; }
-    if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.nodeName)) return;
+    if (n.nodeType === 3) { var p = n.parentNode; if (p && !/^(SCRIPT|STYLE)$/.test(p.nodeName) && !(p.closest && p.closest('[data-no-i18n]'))) { var t = one(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } return; }
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.nodeName) || (n.hasAttribute && n.hasAttribute('data-no-i18n'))) return;
     fixEl(n);
     for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
   }
