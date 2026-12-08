@@ -217,7 +217,7 @@
   function header() {
     var nm = (membre && membre.pseudo) || user.email, since = '';
     try { since = new Date(user.created_at).toLocaleDateString(LANG, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
-    return '<div class="sqg-acct"><span class="sqg-av" aria-hidden="true">' + esc(nm.charAt(0)) + '</span><div class="sqg-acct-t"><b>' + esc(nm) + '</b><small>' + esc(user.email) + (since ? ' · ' + esc(U.since) + ' ' + esc(since) : '') + '</small>' +
+    return '<div class="sqg-acct"><span class="sqg-av" aria-hidden="true">' + esc(nm.charAt(0)) + '</span><div class="sqg-acct-t"><b>' + esc(nm) + '</b><small>' + (nm !== user.email ? esc(user.email) + (since ? ' · ' : '') : '') + (since ? esc(U.since) + ' ' + esc(since) : '') + '</small>' +
       '<span class="sqg-badge' + (membre ? '' : ' todo') + '">' + esc(membre ? U.member : U.todo) + '</span></div><button type="button" class="sqg-btn sec" id="sqg-out">' + esc(L.logout) + '</button></div>';
   }
   function bindHeader() { $('#sqg-out').addEventListener('click', function () { sb.auth.signOut().then(function () { user = null; membre = null; try { localStorage.removeItem('mts-sqg-pseudo'); } catch (e) {} start(); }); }); }
