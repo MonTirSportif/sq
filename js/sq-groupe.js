@@ -110,6 +110,16 @@
     }
   };
   var L = T[LANG] || T.fr;
+  /* Libellés de l'export texte (.txt) et des deux boutons de téléchargement */
+  var X = {
+    fr: { txt: 'Télécharger mes données (texte)', json: 'Télécharger mes données (JSON)', h: 'MES DONNÉES – GROUPE DES UTILISATEURS SQ AIR', made: 'Fichier créé le', acc: 'Compte', mail: 'Adresse mail', created: 'Compte créé le', prof: 'Profil', res: 'Résultats', sug: 'Suggestions', tir: 'Tirages au sort', none: 'aucun', yes: 'oui', no: 'non', coups: 'coups', pub: 'dans les classements' },
+    en: { txt: 'Download my data (text)', json: 'Download my data (JSON)', h: 'MY DATA – SQ AIR USERS GROUP', made: 'File created on', acc: 'Account', mail: 'Email address', created: 'Account created on', prof: 'Profile', res: 'Results', sug: 'Suggestions', tir: 'Prize draws', none: 'none', yes: 'yes', no: 'no', coups: 'shots', pub: 'in the rankings' },
+    de: { txt: 'Meine Daten herunterladen (Text)', json: 'Meine Daten herunterladen (JSON)', h: 'MEINE DATEN – NUTZERGRUPPE SQ AIR', made: 'Datei erstellt am', acc: 'Konto', mail: 'E-Mail-Adresse', created: 'Konto erstellt am', prof: 'Profil', res: 'Ergebnisse', sug: 'Vorschläge', tir: 'Verlosungen', none: 'keine', yes: 'ja', no: 'nein', coups: 'Schuss', pub: 'in den Ranglisten' },
+    es: { txt: 'Descargar mis datos (texto)', json: 'Descargar mis datos (JSON)', h: 'MIS DATOS – GRUPO DE USUARIOS SQ AIR', made: 'Archivo creado el', acc: 'Cuenta', mail: 'Correo electrónico', created: 'Cuenta creada el', prof: 'Perfil', res: 'Resultados', sug: 'Sugerencias', tir: 'Sorteos', none: 'ninguno', yes: 'sí', no: 'no', coups: 'disparos', pub: 'en las clasificaciones' },
+    it: { txt: 'Scarica i miei dati (testo)', json: 'Scarica i miei dati (JSON)', h: 'I MIEI DATI – GRUPPO DEGLI UTENTI SQ AIR', made: 'File creato il', acc: 'Account', mail: 'Indirizzo e-mail', created: 'Account creato il', prof: 'Profilo', res: 'Risultati', sug: 'Suggerimenti', tir: 'Estrazioni', none: 'nessuno', yes: 'sì', no: 'no', coups: 'colpi', pub: 'nelle classifiche' },
+    pt: { txt: 'Descarregar os meus dados (texto)', json: 'Descarregar os meus dados (JSON)', h: 'OS MEUS DADOS – GRUPO DE UTILIZADORES SQ AIR', made: 'Ficheiro criado em', acc: 'Conta', mail: 'Endereço de e-mail', created: 'Conta criada em', prof: 'Perfil', res: 'Resultados', sug: 'Sugestões', tir: 'Sorteios', none: 'nenhum', yes: 'sim', no: 'não', coups: 'tiros', pub: 'nas classificações' }
+  }[LANG] || null;
+  if (!X) X = { txt: 'Télécharger mes données (texte)', json: 'Télécharger mes données (JSON)', h: 'MES DONNÉES – GROUPE DES UTILISATEURS SQ AIR', made: 'Fichier créé le', acc: 'Compte', mail: 'Adresse mail', created: 'Compte créé le', prof: 'Profil', res: 'Résultats', sug: 'Suggestions', tir: 'Tirages au sort', none: 'aucun', yes: 'oui', no: 'non', coups: 'coups', pub: 'dans les classements' };
   var DISC = ['pistolet_10m', 'carabine_10m', 'pistolet_vitesse_10m', 'pistolet_standard_10m', 'autre'];
   var DLAB = { pistolet_10m: L.p10, carabine_10m: L.c10, pistolet_vitesse_10m: L.pv, pistolet_standard_10m: L.ps, autre: L.autre };
   var PAYS = ['FR', 'DE', 'BE', 'CH', 'LU', 'ES', 'IT', 'PT', 'GB', 'NL', 'AT', 'US', 'CA'];
@@ -192,13 +202,41 @@
   }
 
   function viewCompte() {
-    render(header() + profileForm(!membre) + (membre ? '<div class="sqg-card"><h2>' + esc(L.data_t) + '</h2><p>' + esc(L.data_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(L.export) +
+    render(header() + profileForm(!membre) + (membre ? '<div class="sqg-card"><h2>' + esc(L.data_t) + '</h2><p>' + esc(L.data_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-txt">⬇ ' + esc(X.txt) + '</button><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(X.json) +
       '</button><button type="button" class="sqg-btn danger" id="sqg-del">' + esc(L.del) + '</button><span id="sqg-dm" class="sqg-msg"></span></div></div><p><a href="' + BASE + 'enregistrer-match.html">' + esc(L.go_match) + '</a></p>' : ''));
     bindHeader(); bindProfile(viewCompte);
     if (!membre) return;
+    function getAll() {
+      return Promise.all([sb.from('membres').select('*').eq('id', user.id), sb.from('resultats').select('*').eq('membre_id', user.id).order('jour'), sb.from('suggestions').select('*').eq('membre_id', user.id), sb.from('tirages').select('*')]);
+    }
     $('#sqg-exp').addEventListener('click', function () {
-      Promise.all([sb.from('membres').select('*').eq('id', user.id), sb.from('resultats').select('*').order('jour'), sb.from('suggestions').select('*').eq('membre_id', user.id), sb.from('tirages').select('*')]).then(function (r) {
+      getAll().then(function (r) {
         download('mes-donnees-groupe-sq-air.json', JSON.stringify({ compte: { email: user.email, cree_le: user.created_at }, membre: r[0].data, resultats: r[1].data, suggestions: r[2].data, tirages: r[3].data }, null, 2), 'application/json');
+      });
+    });
+    $('#sqg-txt').addEventListener('click', function () {
+      getAll().then(function (r) {
+        var m = (r[0].data && r[0].data[0]) || {}, res = r[1].data || [], sug = r[2].data || [], tir = r[3].data || [];
+        function yn(v) { return v ? X.yes : X.no; }
+        function dt(v) { try { return new Date(v).toLocaleDateString(LANG); } catch (e) { return v || ''; } }
+        function title(t) { return ['', t.toUpperCase(), new Array(t.length + 1).join('-')]; }
+        function generic(list) {
+          if (!list.length) return ['  ' + X.none];
+          return list.map(function (o) { return '  • ' + Object.keys(o).filter(function (k) { return o[k] != null && o[k] !== '' && !/^(id|membre_id)$/.test(k); }).map(function (k) { return k + ' : ' + (typeof o[k] === 'object' ? JSON.stringify(o[k]) : o[k]); }).join(' · '); });
+        }
+        var out = [X.h, new Array(X.h.length + 1).join('='), X.made + ' ' + new Date().toLocaleString(LANG)]
+          .concat(title(X.acc), ['  ' + X.mail + ' : ' + user.email, '  ' + X.created + ' ' + dt(user.created_at)])
+          .concat(title(X.prof), [
+            '  ' + L.pseudo + ' : ' + (m.pseudo || ''), '  ' + L.prenom + ' : ' + (m.prenom || ''), '  ' + L.nom + ' : ' + (m.nom || ''), '  ' + L.club + ' : ' + (m.club || ''),
+            '  ' + L.pays + ' : ' + (m.pays ? paysName(m.pays) : ''), '  ' + L.langue + ' : ' + (LANGS[m.langue] || m.langue || ''),
+            '  ' + L.disc + ' : ' + ((m.disciplines || []).map(function (d) { return DLAB[d] || d; }).join(', ') || X.none),
+            '  ' + L.mails + ' ' + yn(m.accepte_mails), '  ' + L.classt + ' ' + yn(m.classement_public)])
+          .concat(title(X.res + ' (' + res.length + ')'), res.length ? res.map(function (x) {
+            return '  ' + fmtDate(x.jour) + ' – ' + (x.type === 'match' ? L.match : L.entr) + ' – ' + (DLAB[x.discipline] || x.discipline) + ' – ' + x.nb_coups + ' ' + X.coups + ' – ' + (+x.score).toLocaleString(LANG, { minimumFractionDigits: x.decimal ? 1 : 0, maximumFractionDigits: x.decimal ? 1 : 0 }) +
+              (x.competition ? ' – ' + x.competition : '') + (x.public ? ' – ' + X.pub : '') + (x.notes ? '\r\n      ' + String(x.notes).replace(/[\r\n]+/g, ' ') : '');
+          }) : ['  ' + X.none])
+          .concat(title(X.sug), generic(sug)).concat(title(X.tir), generic(tir));
+        download('mes-donnees-groupe-sq-air.txt', '﻿' + out.join('\r\n') + '\r\n', 'text/plain;charset=utf-8');
       });
     });
     $('#sqg-del').addEventListener('click', function () {
