@@ -15,7 +15,7 @@
 
   var st = document.createElement('style');
   st.textContent = '.sqg-status{display:inline-flex;align-items:center;gap:.4rem;flex:none;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:99px;padding:.4rem .8rem;font-size:.88rem;text-decoration:none;margin-right:.4rem;white-space:nowrap;max-width:14rem}' +
-    '.sqg-status:hover{border-color:var(--acc,#e0601f)}.sqg-status svg{width:20px;height:20px;flex:none;color:#7a8594}.sqg-status.on svg{color:#2e7d32}.sqg-status.on{border-color:#2e7d32}.sqg-status i{position:absolute;right:-1px;bottom:-1px;width:.55rem;height:.55rem;border-radius:50%;background:#9aa4b1;border:2px solid var(--card)}.sqg-status.on i{background:#2e7d32}.sqg-status .ico{position:relative;display:inline-flex}' +
+    '.sqg-status{border-color:#c62828;color:#b71c1c;background:color-mix(in srgb,#c62828 8%,var(--card))}.sqg-status.on{border-color:#2e7d32;color:#1b5e20;background:color-mix(in srgb,#2e7d32 9%,var(--card))}.sqg-status:hover{border-color:currentColor}.sqg-status svg{width:20px;height:20px;flex:none;color:#c62828}.sqg-status.on svg{color:#2e7d32}.sqg-status i{position:absolute;right:-1px;bottom:-1px;width:.55rem;height:.55rem;border-radius:50%;background:#c62828;border:2px solid var(--card)}.sqg-status.on i{background:#2e7d32}.sqg-status .ico{position:relative;display:inline-flex}' +
     '.sqg-status b{font-weight:600;overflow:hidden;text-overflow:ellipsis}@media(max-width:1320px){.sqg-status{padding:.4rem .55rem}.sqg-status span:not(.ico){display:none}}@media print{.sqg-status{display:none}}';
   document.head.appendChild(st);
 
