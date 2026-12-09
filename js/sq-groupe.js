@@ -24,7 +24,7 @@
       login_t: 'Rejoindre le groupe ou se connecter', login_p: 'Indiquez votre adresse mail : vous recevrez un lien de connexion. Pas de mot de passe à retenir.',
       email: 'Adresse mail', send: 'Recevoir le lien', sent: 'C’est envoyé ! Ouvrez le mail « Groupe SQ Air – MonTirSportif » et touchez le lien. Pensez à regarder dans les indésirables.',
       err: 'Une erreur est survenue : ', loading: 'Chargement…', logout: 'Se déconnecter', hello: 'Connecté avec ',
-      prof_t: 'Votre profil', prof_new: 'Bienvenue ! Complétez votre profil pour rejoindre le groupe.', pseudo: 'Pseudo (affiché dans les classements)', prenom: 'Prénom', nom: 'Nom', club: 'Club', pays: 'Pays',
+      prof_t: 'Votre profil', prof_new: 'Bienvenue ! Complétez votre profil pour rejoindre le groupe.', pseudo: 'Pseudo (affiché dans les classements)', prenom: 'Prénom', nom: 'Nom', club: 'Club', clubmail: 'E-mail du club', pays: 'Pays',
       langue: 'Langue des messages', disc: 'Vos disciplines sur SQ Air', p10: 'Pistolet 10 m', c10: 'Carabine 10 m', pv: 'Pistolet vitesse 10 m', ps: 'Pistolet standard 10 m', autre: 'Autre',
       age: 'J’ai 15 ans ou plus, ou l’un de mes parents est d’accord pour cette inscription.', mails: 'Je veux recevoir par mail les informations du groupe (calendrier, lots, nouveautés).', classt: 'J’accepte d’apparaître dans les classements du groupe, sous mon pseudo.',
       save: 'Enregistrer', saved: 'Enregistré.', req: 'Champ obligatoire', age_req: 'Cette case est obligatoire pour s’inscrire.', pseudo_taken: 'Ce pseudo est déjà pris : choisissez-en un autre.',
@@ -40,7 +40,7 @@
       login_t: 'Join the group or sign in', login_p: 'Enter your email address: you will receive a sign-in link. No password to remember.',
       email: 'Email address', send: 'Send me the link', sent: 'Sent! Open the email “Groupe SQ Air – MonTirSportif” and tap the link. Check your spam folder too.',
       err: 'An error occurred: ', loading: 'Loading…', logout: 'Sign out', hello: 'Signed in as ',
-      prof_t: 'Your profile', prof_new: 'Welcome! Complete your profile to join the group.', pseudo: 'Nickname (shown in rankings)', prenom: 'First name', nom: 'Last name', club: 'Club', pays: 'Country',
+      prof_t: 'Your profile', prof_new: 'Welcome! Complete your profile to join the group.', pseudo: 'Nickname (shown in rankings)', prenom: 'First name', nom: 'Last name', club: 'Club', clubmail: 'Club email', pays: 'Country',
       langue: 'Language for messages', disc: 'Your disciplines on SQ Air', p10: '10 m air pistol', c10: '10 m air rifle', pv: '10 m rapid-fire pistol', ps: '10 m standard pistol', autre: 'Other',
       age: 'I am 15 or older, or one of my parents agrees to this registration.', mails: 'I want to receive the group’s news by email (calendar, prizes, updates).', classt: 'I agree to appear in the group’s rankings under my nickname.',
       save: 'Save', saved: 'Saved.', req: 'Required field', age_req: 'This box is required to register.', pseudo_taken: 'This nickname is already taken: please choose another one.',
@@ -56,7 +56,7 @@
       login_t: 'Der Gruppe beitreten oder anmelden', login_p: 'Gib deine E-Mail-Adresse ein: Du bekommst einen Anmeldelink. Kein Passwort nötig.',
       email: 'E-Mail-Adresse', send: 'Link anfordern', sent: 'Gesendet! Öffne die E-Mail „Groupe SQ Air – MonTirSportif“ und tippe auf den Link. Schau auch im Spam-Ordner nach.',
       err: 'Ein Fehler ist aufgetreten: ', loading: 'Wird geladen…', logout: 'Abmelden', hello: 'Angemeldet als ',
-      prof_t: 'Dein Profil', prof_new: 'Willkommen! Vervollständige dein Profil, um der Gruppe beizutreten.', pseudo: 'Spitzname (in den Ranglisten angezeigt)', prenom: 'Vorname', nom: 'Nachname', club: 'Verein', pays: 'Land',
+      prof_t: 'Dein Profil', prof_new: 'Willkommen! Vervollständige dein Profil, um der Gruppe beizutreten.', pseudo: 'Spitzname (in den Ranglisten angezeigt)', prenom: 'Vorname', nom: 'Nachname', club: 'Verein', clubmail: 'E-Mail des Vereins', pays: 'Land',
       langue: 'Sprache der Nachrichten', disc: 'Deine Disziplinen auf SQ Air', p10: 'Luftpistole 10 m', c10: 'Luftgewehr 10 m', pv: 'Schnellfeuerpistole 10 m', ps: 'Standardpistole 10 m', autre: 'Andere',
       age: 'Ich bin mindestens 15 Jahre alt, oder ein Elternteil ist mit dieser Anmeldung einverstanden.', mails: 'Ich möchte die Informationen der Gruppe per E-Mail erhalten (Kalender, Preise, Neuigkeiten).', classt: 'Ich bin einverstanden, unter meinem Spitznamen in den Ranglisten der Gruppe zu erscheinen.',
       save: 'Speichern', saved: 'Gespeichert.', req: 'Pflichtfeld', age_req: 'Dieses Kästchen ist für die Anmeldung erforderlich.', pseudo_taken: 'Dieser Spitzname ist schon vergeben: bitte wähle einen anderen.',
@@ -72,7 +72,7 @@
       login_t: 'Unirse al grupo o iniciar sesión', login_p: 'Indique su correo electrónico: recibirá un enlace de conexión. Sin contraseña que recordar.',
       email: 'Correo electrónico', send: 'Recibir el enlace', sent: '¡Enviado! Abra el correo «Groupe SQ Air – MonTirSportif» y pulse el enlace. Revise también la carpeta de spam.',
       err: 'Se ha producido un error: ', loading: 'Cargando…', logout: 'Cerrar sesión', hello: 'Conectado como ',
-      prof_t: 'Su perfil', prof_new: '¡Bienvenido! Complete su perfil para unirse al grupo.', pseudo: 'Apodo (visible en las clasificaciones)', prenom: 'Nombre', nom: 'Apellido', club: 'Club', pays: 'País',
+      prof_t: 'Su perfil', prof_new: '¡Bienvenido! Complete su perfil para unirse al grupo.', pseudo: 'Apodo (visible en las clasificaciones)', prenom: 'Nombre', nom: 'Apellido', club: 'Club', clubmail: 'Correo del club', pays: 'País',
       langue: 'Idioma de los mensajes', disc: 'Sus disciplinas en SQ Air', p10: 'Pistola de aire 10 m', c10: 'Carabina de aire 10 m', pv: 'Pistola velocidad 10 m', ps: 'Pistola estándar 10 m', autre: 'Otra',
       age: 'Tengo 15 años o más, o uno de mis padres está de acuerdo con esta inscripción.', mails: 'Quiero recibir por correo la información del grupo (calendario, premios, novedades).', classt: 'Acepto aparecer en las clasificaciones del grupo con mi apodo.',
       save: 'Guardar', saved: 'Guardado.', req: 'Campo obligatorio', age_req: 'Esta casilla es obligatoria para inscribirse.', pseudo_taken: 'Este apodo ya existe: elija otro.',
@@ -88,7 +88,7 @@
       login_t: 'Unisciti al gruppo o accedi', login_p: 'Inserisci il tuo indirizzo e-mail: riceverai un link di accesso. Nessuna password da ricordare.',
       email: 'Indirizzo e-mail', send: 'Ricevi il link', sent: 'Inviato! Apri l’e-mail «Groupe SQ Air – MonTirSportif» e tocca il link. Controlla anche lo spam.',
       err: 'Si è verificato un errore: ', loading: 'Caricamento…', logout: 'Esci', hello: 'Connesso come ',
-      prof_t: 'Il tuo profilo', prof_new: 'Benvenuto! Completa il profilo per unirti al gruppo.', pseudo: 'Soprannome (visibile nelle classifiche)', prenom: 'Nome', nom: 'Cognome', club: 'Società', pays: 'Paese',
+      prof_t: 'Il tuo profilo', prof_new: 'Benvenuto! Completa il profilo per unirti al gruppo.', pseudo: 'Soprannome (visibile nelle classifiche)', prenom: 'Nome', nom: 'Cognome', club: 'Società', clubmail: 'E-mail del club', pays: 'Paese',
       langue: 'Lingua dei messaggi', disc: 'Le tue discipline su SQ Air', p10: 'Pistola ad aria 10 m', c10: 'Carabina ad aria 10 m', pv: 'Pistola celerità 10 m', ps: 'Pistola standard 10 m', autre: 'Altro',
       age: 'Ho almeno 15 anni, oppure uno dei miei genitori è d’accordo con questa iscrizione.', mails: 'Voglio ricevere per e-mail le informazioni del gruppo (calendario, premi, novità).', classt: 'Accetto di comparire nelle classifiche del gruppo con il mio soprannome.',
       save: 'Salva', saved: 'Salvato.', req: 'Campo obbligatorio', age_req: 'Questa casella è obbligatoria per iscriversi.', pseudo_taken: 'Questo soprannome è già in uso: scegline un altro.',
@@ -104,7 +104,7 @@
       login_t: 'Entrar no grupo ou iniciar sessão', login_p: 'Indique o seu e-mail: receberá um link de acesso. Sem palavra-passe para memorizar.',
       email: 'Endereço de e-mail', send: 'Receber o link', sent: 'Enviado! Abra o e-mail «Groupe SQ Air – MonTirSportif» e toque no link. Verifique também o spam.',
       err: 'Ocorreu um erro: ', loading: 'A carregar…', logout: 'Terminar sessão', hello: 'Ligado como ',
-      prof_t: 'O seu perfil', prof_new: 'Bem-vindo! Complete o seu perfil para entrar no grupo.', pseudo: 'Alcunha (mostrada nas classificações)', prenom: 'Nome próprio', nom: 'Apelido', club: 'Clube', pays: 'País',
+      prof_t: 'O seu perfil', prof_new: 'Bem-vindo! Complete o seu perfil para entrar no grupo.', pseudo: 'Alcunha (mostrada nas classificações)', prenom: 'Nome próprio', nom: 'Apelido', club: 'Clube', clubmail: 'E-mail do clube', pays: 'País',
       langue: 'Idioma das mensagens', disc: 'As suas disciplinas no SQ Air', p10: 'Pistola de ar 10 m', c10: 'Carabina de ar 10 m', pv: 'Pistola de tiro rápido 10 m', ps: 'Pistola standard 10 m', autre: 'Outra',
       age: 'Tenho 15 anos ou mais, ou um dos meus pais concorda com esta inscrição.', mails: 'Quero receber por e-mail as informações do grupo (calendário, prémios, novidades).', classt: 'Aceito aparecer nas classificações do grupo com a minha alcunha.',
       save: 'Guardar', saved: 'Guardado.', req: 'Campo obrigatório', age_req: 'Esta caixa é obrigatória para a inscrição.', pseudo_taken: 'Esta alcunha já existe: escolha outra.',
@@ -256,6 +256,7 @@
       '<label>' + esc(L.nom) + '<input id="f-nom" maxlength="60" autocomplete="family-name" value="' + esc(m.nom) + '"></label>' +
       '<div class="sqg-sec">' + esc(U.club_t) + '</div>' +
       '<label>' + esc(L.club) + '<input id="f-club" maxlength="120" value="' + esc(m.club) + '"></label>' +
+      '<label class="sqg-clubmail">' + esc(L.clubmail) + '<input id="f-clubmail" type="email" maxlength="120" autocomplete="off" inputmode="email" placeholder="contact@club.fr" value="' + esc(m.club_email) + '"></label>' +
       '<label>' + esc(L.pays) + '<select id="f-pays">' + pays.map(function (c) { return '<option value="' + c + '"' + (c === m.pays ? ' selected' : '') + '>' + esc(paysName(c)) + '</option>'; }).join('') + '</select></label>' +
       '<label>' + esc(L.langue) + '<select id="f-langue">' + Object.keys(LANGS).map(function (c) { return '<option value="' + c + '"' + (c === m.langue ? ' selected' : '') + '>' + LANGS[c] + '</option>'; }).join('') + '</select></label>' +
       '<div class="sqg-sec">' + esc(U.disc_t) + '</div>' +
@@ -274,7 +275,14 @@
       var row = { id: user.id, pseudo: $('#f-pseudo').value.trim(), prenom: $('#f-prenom').value.trim() || null, nom: $('#f-nom').value.trim() || null, club: $('#f-club').value.trim() || null,
         pays: $('#f-pays').value, langue: $('#f-langue').value, disciplines: Array.prototype.map.call(root.querySelectorAll('input[name=disc]:checked'), function (x) { return x.value; }),
         age_ok: true, accepte_mails: $('#f-mails').checked, classement_public: $('#f-classt').checked };
-      var q = membre ? sb.from('membres').update(row).eq('id', user.id).select().single() : sb.from('membres').insert(row).select().single();
+      var cm = $('#f-clubmail'); if (cm && !cm.checkValidity()) { msg(pm, cm.validationMessage); cm.focus(); return; }
+      if (cm) row.club_email = cm.value.trim() || null;
+      function save(rw) { return membre ? sb.from('membres').update(rw).eq('id', user.id).select().single() : sb.from('membres').insert(rw).select().single(); }
+      var q = save(row).then(function (r) {
+        /* colonne club_email absente de la base : on enregistre le reste du profil */
+        if (r.error && 'club_email' in row && /club_email/.test((r.error.message || '') + (r.error.details || ''))) { delete row.club_email; return save(row); }
+        return r;
+      });
       q.then(function (r) {
         if (r.error) { msg(pm, r.error.code === '23505' ? L.pseudo_taken : L.err + errText(r.error)); return; }
         var wasNew = !membre; membre = r.data; ls(MK, membre); status(); msg(pm, L.saved, true); if (wasNew && after) after();
@@ -312,7 +320,7 @@
         var out = [X.h, new Array(X.h.length + 1).join('='), X.made + ' ' + new Date().toLocaleString(LANG)]
           .concat(title(X.acc), ['  ' + X.mail + ' : ' + user.email, '  ' + X.created + ' ' + dt(user.created_at)])
           .concat(title(X.prof), [
-            '  ' + L.pseudo + ' : ' + (m.pseudo || ''), '  ' + L.prenom + ' : ' + (m.prenom || ''), '  ' + L.nom + ' : ' + (m.nom || ''), '  ' + L.club + ' : ' + (m.club || ''),
+            '  ' + L.pseudo + ' : ' + (m.pseudo || ''), '  ' + L.prenom + ' : ' + (m.prenom || ''), '  ' + L.nom + ' : ' + (m.nom || ''), '  ' + L.club + ' : ' + (m.club || ''), '  ' + L.clubmail + ' : ' + (m.club_email || ''),
             '  ' + L.pays + ' : ' + (m.pays ? paysName(m.pays) : ''), '  ' + L.langue + ' : ' + (LANGS[m.langue] || m.langue || ''),
             '  ' + L.disc + ' : ' + ((m.disciplines || []).map(function (d) { return DLAB[d] || d; }).join(', ') || X.none),
             '  ' + L.mails + ' ' + yn(m.accepte_mails), '  ' + L.classt + ' ' + yn(m.classement_public)])
