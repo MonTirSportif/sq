@@ -461,5 +461,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 nav a.on{background:#14E5BF!important;color:#0B2B26!important}
 .sqg-btn:not(.sec):not(.danger),.btn1,#fm .btn1,.tabs button.on,.disc12 span.on{background:#14E5BF!important;border-color:#14E5BF!important;color:#0B2B26!important}
 #fm{--accent:#08705F!important}
-#fm .act.ana{background:#14E5BF!important;border-color:#14E5BF!important;color:#0B2B26!important}
+#fm .act.ana,#fm #shareM{background:#14E5BF!important;border-color:#14E5BF!important;color:#0B2B26!important}#fm #shareM .ic,#fm .act.ana .ic{color:#0B2B26!important;stroke:currentColor}
 .somm.sp li a.on,.sp-bar a.on{background:color-mix(in srgb,#14E5BF 22%,var(--card,#fff))!important;border-color:#14E5BF!important}
