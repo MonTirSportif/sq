@@ -327,6 +327,7 @@
     d.addEventListener('click', function (e) { if (e.target === d && d.close) d.close(); });
   }
 
+  function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=decodeURIComponent(m[1].replace(/\+/g,'%2B')).replace(/ /g,'+');return 'https://sqm.app/s?s='+encodeURIComponent(r)}catch(e){return u}}
   function QRL() {
     return ({ fr: { qr: 'Lien du QR code SQ', ana: 'Analyse de la séance' }, en: { qr: 'SQ QR code link', ana: 'Session analysis' }, es: { qr: 'Enlace del código QR SQ', ana: 'Análisis de la sesión' },
       de: { qr: 'Link des SQ-QR-Codes', ana: 'Auswertung der Einheit' }, it: { qr: 'Link del codice QR SQ', ana: 'Analisi della sessione' }, pt: { qr: 'Ligação do código QR SQ', ana: 'Análise da sessão' } })[LANG] || { qr: 'Lien du QR code SQ', ana: 'Analyse de la séance' };
@@ -370,7 +371,7 @@
           .concat(title(X.res + ' (' + res.length + ')'), res.length ? res.map(function (x) {
             return '  ' + fmtDate(x.jour) + ' – ' + (x.type === 'match' ? L.match : L.entr) + ' – ' + (DLAB[x.discipline] || x.discipline) + ' – ' + x.nb_coups + ' ' + X.coups + ' – ' + (+x.score).toLocaleString(LANG, { minimumFractionDigits: x.decimal ? 1 : 0, maximumFractionDigits: x.decimal ? 1 : 0 }) +
               (x.competition ? ' – ' + x.competition : '') + (x.public ? ' – ' + X.pub : '') + (x.notes ? '\r\n      ' + String(x.notes).replace(/[\r\n]+/g, ' ') : '') +
-              (x.lien_sq ? '\r\n      ' + QRL().qr + ' : ' + x.lien_sq + (function () { var q = ''; try { q = new URL(x.lien_sq).searchParams.get('s') || ''; } catch (e) {} return q ? '\r\n      ' + QRL().ana + ' : https://sq.montirsportif.com/' + (LANG === 'fr' ? '' : LANG + '/') + 'analyser-seance.html?s=' + encodeURIComponent(q) : ''; })() : '');
+              (x.lien_sq ? '\r\n      ' + QRL().qr + ' : ' + fixSq(x.lien_sq) + (function () { var q = ''; try { q = (new URL(x.lien_sq).searchParams.get('s') || '').replace(/ /g, '+'); } catch (e) {} return q ? '\r\n      ' + QRL().ana + ' : https://sq.montirsportif.com/' + (LANG === 'fr' ? '' : LANG + '/') + 'analyser-seance.html?s=' + encodeURIComponent(q) : ''; })() : '');
           }) : ['  ' + X.none])
           .concat(title(X.sug), generic(sug)).concat(title(X.tir), generic(tir));
         download('mes-donnees-groupe-sq-air.txt', '﻿' + out.join('\r\n') + '\r\n', 'text/plain;charset=utf-8');
@@ -415,12 +416,12 @@
     var rows = [];
     if ($('#sqg-csv')) $('#sqg-csv').addEventListener('click', function () {
       var h = ['date', 'type', 'discipline', 'coups', 'score', 'decimal', 'competition', 'notes', 'lien_sq'];
-      var c = [h.join(';')].concat(rows.map(function (x) { return [x.jour, x.type, x.discipline, x.nb_coups, String(x.score).replace('.', ','), x.decimal ? 'oui' : 'non', x.competition || '', (x.notes || '').replace(/[\r\n;]+/g, ' '), x.lien_sq || ''].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }));
+      var c = [h.join(';')].concat(rows.map(function (x) { return [x.jour, x.type, x.discipline, x.nb_coups, String(x.score).replace('.', ','), x.decimal ? 'oui' : 'non', x.competition || '', (x.notes || '').replace(/[\r\n;]+/g, ' '), fixSq(x.lien_sq || '')].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }));
       download('mes-resultats-sq-air.csv', '﻿' + c.join('\r\n'), 'text/csv;charset=utf-8');
     });
     function anaLink(x) {
       if (!x.lien_sq) return '';
-      var q = ''; try { q = new URL(x.lien_sq).searchParams.get('s') || ''; } catch (e) {}
+      var q = ''; try { q = (new URL(x.lien_sq).searchParams.get('s') || '').replace(/ /g, '+'); } catch (e) {}
       return q ? ' <a class="sqg-ana" href="' + BASE + 'analyser-seance.html?s=' + encodeURIComponent(q) + '" title="Voir l’analyse de la séance" aria-label="Voir l’analyse de la séance" style="text-decoration:none">📊</a>' : '';
     }
     function showHist(data) {

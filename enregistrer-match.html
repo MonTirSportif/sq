@@ -728,7 +728,7 @@ function stats(m){
 }
 
 /* ---------- Rendu ---------- */
-function render(){{const p=$('#sqLinkP'),a=$('#sqLinkA'),u=M.sqv&&M.sqv.link;if(p){p.hidden=!u;if(u){a.href=u;a.textContent=u}}}
+function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=decodeURIComponent(m[1].replace(/\+/g,'%2B')).replace(/ /g,'+');return 'https://sqm.app/s?s='+encodeURIComponent(r)}catch(e){return u}}function render(){{const p=$('#sqLinkP'),a=$('#sqLinkA'),u=M.sqv&&M.sqv.link&&fixSq(M.sqv.link);if(p){p.hidden=!u;if(u){a.href=u;a.textContent=u}}}
   ensurePad();
   const D=d(),S=stats(M),per=D.shots,n=M.shots.length;
   // série en cours
@@ -979,7 +979,7 @@ let brP=null;function loadBrotli(){if(window.BrotliDecode)return Promise.resolve
 async function sqLinkImport(link){sqLastLink='';
   let s='';try{const u=new URL(link.trim());s=u.searchParams.get('s')||''}catch(e){const m=/[?&]s=([^&\s]+)/.exec(link);if(m)s=decodeURIComponent(m[1])}
   if(!s){flash('Lien non reconnu : collez le lien de partage complet de la SQ (https://sqm.app/s?s=…).');return}
-  sqLastLink='https://sqm.app/s?s='+s.replace(/ /g,'+');
+  sqLastLink='https://sqm.app/s?s='+encodeURIComponent(s.replace(/ /g,'+'));
   s=s.replace(/-/g,'+').replace(/_/g,'/').replace(/ /g,'+');while(s.length%4)s+='=';
   const bin=atob(s),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
   await loadBrotli();const b=window.BrotliDecode(u8);
@@ -1329,7 +1329,7 @@ syncMeta();buildPad();render();
 })();
 </script>
 <script src="js/vendor/supabase-2.120.0.js" defer></script>
-<script src="js/sq-groupe.js?v=20261209qrl" defer></script>
+<script src="js/sq-groupe.js?v=20261209lnk" defer></script>
 <script src="js/share.js?v=20261207pt"></script>
 <script src="js/sq-statut.js?v=20261208off" defer></script>
 <script src="js/nav.js?v=20261208rc" defer></script>

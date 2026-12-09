@@ -128,7 +128,7 @@ async function fromLink(link) {
     t += b[o + 1] | (b[o + 2] << 8) | (b[o + 3] << 16);
     all.push({ e: (b[o] & 0x10) !== 0, s: b[o + 5], o: b[o + 4], sd: b[o + 6] / 10, x: s24(o + 7) / 1000, y: s24(o + 10) / 1000, ts: t });
   }
-  last = { all, card: '', start, src: 'le lien SQ', link: 'https://sqm.app/s?s=' + raw };
+  last = { all, card: '', start, src: 'le lien SQ', link: 'https://sqm.app/s?s=' + encodeURIComponent(raw.replace(/ /g, '+')) };
   show(true);
 }
 
@@ -236,7 +236,7 @@ async function qrInto(box, link) {
   box.dataset.link = link; box.hidden = false; box.textContent = T('Chargement…');
   try { await loadQR(); } catch (e) { box.textContent = T('Générateur de QR code indisponible.'); return; }
   let svg; try { const qr = qrcode(0, 'L'); qr.addData(link); qr.make(); svg = qr.createSvgTag({ cellSize: 3, margin: 4, scalable: true }); } catch (e) { svg = '<p>' + esc(T('Lien trop long pour un QR code.')) + '</p>'; }
-  let sp = ''; try { sp = new URL(link).searchParams.get('s') || ''; } catch (e) {}
+  let sp = ''; try { sp = (new URL(link).searchParams.get('s') || '').replace(/ /g, '+'); } catch (e) {}
   box.innerHTML = '<div class="se-qr-img">' + svg + '</div><p class="se-qr-l"><a href="' + ROOT + 'analyser-seance.html?s=' + encodeURIComponent(sp) + '">' + esc(T('Lien de l’analyse')) + '</a> · <a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(T('Lien SQ d’origine')) + '</a> · <button type="button" class="se-copy">' + esc(T('Copier le lien SQ')) + '</button></p>';
   box.querySelector('.se-copy').addEventListener('click', async ev => { try { await navigator.clipboard.writeText(link); ev.target.textContent = T('Copié ✓'); } catch (e) { prompt(T('Copiez le lien :'), link); } });
 }
