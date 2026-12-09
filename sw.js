@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-09-images-qr-cta';
+var VERSION = 'mts-sq-2026-12-09-clubs';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -11,6 +11,8 @@ var PRECACHE = [
   "gerer-compte.html",
   "js/vendor/supabase-2.120.0.js",
   "js/sq-groupe.js?v=20261208off",
+  "js/sq-clubs.js?v=20261209",
+  "js/clubs-fftir.js?v=20261209",
   "en/gerer-compte.html",
   "en/enregistrer-match.html",
   "de/gerer-compte.html",
