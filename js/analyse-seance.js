@@ -10,7 +10,8 @@ const T = (fr, ...a) => (window.MTS_AT ? window.MTS_AT(fr, ...a) : fr.replace(/\
 const esc = x => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const DISC = {
   p10: { label: T('Pistolet 10 m'), code: '100', max: 10, dec: false, mouche: true, kind: 'int' },
-  c10: { label: T('Carabine 10 m'), code: '104', max: 10.9, dec: true, mouche: false, kind: 'dec' }
+  c10: { label: T('Carabine 10 m'), code: '104', max: 10.9, dec: true, mouche: false, kind: 'dec' },
+  std10: { label: T('Pistolet standard 10 m'), code: '103', max: 10, dec: false, mouche: true, kind: 'int', per: 5 }
 };
 let last = null; // dernière séance lue : { all, card, start, src }
 
@@ -30,18 +31,21 @@ function show(scroll) {
   const match = all.filter(p => !p.e).sort((a, b) => (a.o - b.o) || (a.ts - b.ts));
   if (!match.length) { msg(T('Aucun coup de match dans cette séance (seulement des coups d’essai ?).'), true); return; }
   let disc = $('se-disc').value;
-  if (disc === 'auto') disc = sqDisc(last.card) || pref() || 'p10';
-  const D = DISC[disc];
-  const per = 10, n = Math.ceil(match.length / per);
+  /* taille des séries d'après le numéro de série enregistré par la cible (5 en pistolet standard, 10 sinon) */
+  const cnt = {}; match.forEach(p => { cnt[p.s] = (cnt[p.s] || 0) + 1; });
+  const fq = {}; Object.values(cnt).forEach(v => { fq[v] = (fq[v] || 0) + 1; }); const perAuto = Object.keys(cnt).length > 1 ? +Object.keys(fq).sort((x, y) => fq[y] - fq[x])[0] : 0;
+  if (disc === 'auto') disc = sqDisc(last.card) || (perAuto === 5 ? 'std10' : '') || pref() || 'p10';
+  const D = DISC[disc] || DISC.p10;
+  const per = D.per || 10, n = Math.ceil(match.length / per);
   const shots = match.map(r => {
     if (D.kind === 'dec') return { v: Math.round(r.sd * 10) / 10, x: 0 };
     const si = Math.floor(r.sd + 1e-9);
-    return { v: Math.min(si, D.max), x: disc === 'p10' && si === 10 && Math.hypot(r.x, r.y) <= 4.75 ? 1 : 0 };
+    return { v: Math.min(si, D.max), x: (disc === 'p10' || disc === 'std10') && si === 10 && Math.hypot(r.x, r.y) <= 4.75 ? 1 : 0 };
   });
   const start = last.start || (match[0].ts || Date.now());
   const dt = new Date(start);
   const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-  const xr = disc === 'p10' ? 4.75 : -1;
+  const xr = (disc === 'p10' || disc === 'std10') ? 4.75 : -1;
   const sqv = { disc, card: last.card || D.label, start,
     shots: all.map(p => ({ e: !!p.e, s: p.e ? 0 : p.s, o: p.o, sd: p.sd, x: p.x, y: p.y, t: p.ts, x10: Math.floor(p.sd + 1e-9) === 10 && Math.hypot(p.x, p.y) <= xr })) };
   const A = { v: 1, name: T('Séance SQ') + (last.card ? ' · ' + last.card : ''), date: iso, place: '', cat: '', code: D.code, label: D.label,
@@ -49,7 +53,7 @@ function show(scroll) {
   try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {}
   window.dispatchEvent(new StorageEvent('storage', { key: KEY }));
   const ess = all.length - match.length;
-  msg(T('{0} coups de match lus depuis {1}', match.length, T(last.src)) + (ess ? ' ' + T(ess > 1 ? '(et {0} coups d’essai)' : '(et {0} coup d’essai)', ess) : '') + ` · ${D.label} · ` + T(n > 1 ? '{0} séries de 10.' : '{0} série de 10.', n));
+  msg(T('{0} coups de match lus depuis {1}', match.length, T(last.src)) + (ess ? ' ' + T(ess > 1 ? '(et {0} coups d’essai)' : '(et {0} coup d’essai)', ess) : '') + ` · ${D.label} · ` + T(n > 1 ? '{0} séries de {1}.' : '{0} série de {1}.', n, per));
   remember(match, D, n);
   $('se-disc-row').hidden = false;
   if (scroll) $('an').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -81,7 +85,7 @@ async function doSave(d) {
     const m = await c.from('membres').select('id').eq('id', user.id).maybeSingle();
     if (!m.data) { acct('💡 ' + T('<a href="gerer-compte.html">Complétez votre profil</a> dans le groupe SQ Air pour que vos séances soient enregistrées dans votre compte.')); return; }
     const nb = Math.min(d.n, 120), sum = d.shots.slice(0, nb).reduce((x, y) => x + y.v, 0);
-    const row = { jour: d.jour, type: 'entrainement', discipline: d.disc === 'c10' ? 'carabine_10m' : 'pistolet_10m', nb_coups: nb,
+    const row = { jour: d.jour, type: 'entrainement', discipline: d.disc === 'c10' ? 'carabine_10m' : d.disc === 'std10' ? 'pistolet_standard_10m' : 'pistolet_10m', nb_coups: nb,
       score: d.dec ? Math.round(sum * 10) / 10 : Math.round(sum), decimal: d.dec, lien_sq: last.link };
     /* la base n'accepte que les liens https://sqm.app/… de 6 000 caractères au plus : au-delà, la séance est gardée sans son lien */
     if (!row.lien_sq || row.lien_sq.length > 6000 || row.lien_sq.indexOf('https://sqm.app/') !== 0) row.lien_sq = null;
@@ -115,10 +119,9 @@ async function fromLink(link) {
   await loadBrotli(); const b = window.BrotliDecode(u8);
   const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
   /* Impacts de 13 octets, suivis de 3 octets de plus quand le bit 0x01 du drapeau est mis ; sinon impacts fixes de 16 octets. */
-  const offs = []; { let o = 22; while (o + 13 <= b.length) { offs.push(o); o += 13 + ((b[o] & 1) ? 3 : 0); }
-    if (o !== b.length) { offs.length = 0; if ((b.length - 22) % 16 === 0) for (let q = 22; q + 16 <= b.length; q += 16) offs.push(q); } }
-  if (b.length < 22 + 13 || !offs.length) { msg(T('Lien SQ illisible ou incomplet : vérifiez que tout le lien a été copié.'), true); return; }
-  const start = dv.getUint32(6, true) * 1000; let t = start;
+  const sqParse=b=>{/* Format des liens SQ : l'en-tête n'a pas toujours la même longueur (22 octets dans les anciens liens, 27 dans les nouveaux). On essaie chaque longueur et chaque découpage (13 + 3 octets, ou 16 fixes) et on garde le plus vraisemblable. */const s24=o=>{let v=b[o]|(b[o+1]<<8)|(b[o+2]<<16);if(v&0x800000)v-=0x1000000;return v};let best=null;for(let H=16;H<=48&&H<b.length;H++)for(const m of [13,16]){const offs=[];let o=H;if(m===13){while(o+13<=b.length){offs.push(o);o+=13+((b[o]&1)?3:0)}if(o!==b.length)continue}else{if((b.length-H)%16)continue;for(;o+16<=b.length;o+=16)offs.push(o)}if(!offs.length)continue;let ok=0;for(const q of offs){if(b[q+6]<=109&&Math.abs(s24(q+7))<=100000&&Math.abs(s24(q+10))<=100000)ok++}const sc=ok/offs.length;if(!best||sc>best.sc+1e-9||(Math.abs(sc-best.sc)<1e-9&&offs.length>best.offs.length))best={sc,offs,H}}if(!best||best.sc<0.9)return null;const now=Date.now()/1000+172800,u32=k=>(b[k]|(b[k+1]<<8)|(b[k+2]<<16))+b[k+3]*16777216,okT=v=>v>1577836800&&v<now;let ts=0;if(best.H===22&&okT(u32(6)))ts=u32(6);else for(let k=0;k+4<=best.H;k++){const v=u32(k);if(okT(v)&&v>ts)ts=v}return {offs:best.offs,ts:(ts||now-172800)*1000}};
+  const P = sqParse(b); if (!P) { msg(T('Lien SQ illisible ou incomplet : vérifiez que tout le lien a été copié.'), true); return; } const offs = P.offs;
+  const start = P.ts; let t = start;
   const s24 = o => { let v = b[o] | (b[o + 1] << 8) | (b[o + 2] << 16); if (v & 0x800000) v -= 0x1000000; return v; };
   const all = [];
   for (const o of offs) {
@@ -287,7 +290,7 @@ async function accList() {
   box.addEventListener('click', async e => {
     const b = e.target.closest('button[data-a]'); if (!b) return;
     const li = b.closest('li'), x = accRows[li.dataset.id]; if (!x) return;
-    if (b.dataset.a === 'voir') { if ($('se-disc')) $('se-disc').value = x.discipline === 'carabine_10m' ? 'c10' : 'p10'; fromLink(x.lien_sq).catch(() => msg(T('Lien SQ illisible.'), true)); return; }
+    if (b.dataset.a === 'voir') { if ($('se-disc')) $('se-disc').value = x.discipline === 'carabine_10m' ? 'c10' : x.discipline === 'pistolet_standard_10m' ? 'std10' : 'p10'; fromLink(x.lien_sq).catch(() => msg(T('Lien SQ illisible.'), true)); return; }
     if (b.dataset.a === 'qr') { qrInto(li.querySelector('.se-qr'), x.lien_sq); return; }
     if (b.dataset.a === 'del') {
       if (!confirm(T('Supprimer cette séance de votre compte (score et lien SQ) ? Cette action ne peut pas être annulée.'))) return;

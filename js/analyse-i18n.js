@@ -4,6 +4,8 @@
 (function () {
   var I = { en: 1, de: 2, es: 3, it: 4, pt: 5 }[(document.documentElement.lang || 'fr').slice(0, 2)] || 0;
   var R = [
+['{0} séries de {1}.', '{0} series of {1}.', '{0} Serien zu {1}.', '{0} series de {1}.', '{0} serie da {1}.', '{0} séries de {1}.'],
+['{0} série de {1}.', '{0} series of {1}.', '{0} Serie zu {1}.', '{0} serie de {1}.', '{0} serie da {1}.', '{0} série de {1}.'],
 ['Chargement…', 'Loading…', 'Wird geladen…', 'Cargando…', 'Caricamento…', 'A carregar…'],
 ['Générateur de QR code indisponible.', 'QR code generator unavailable.', 'QR-Code-Generator nicht verfügbar.', 'Generador de códigos QR no disponible.', 'Generatore di codici QR non disponibile.', 'Gerador de códigos QR indisponível.'],
 ['Lien trop long pour un QR code.', 'Link too long for a QR code.', 'Link zu lang für einen QR-Code.', 'Enlace demasiado largo para un código QR.', 'Link troppo lungo per un codice QR.', 'Link demasiado longo para um código QR.'],
