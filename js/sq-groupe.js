@@ -296,11 +296,12 @@
 
   function viewCompte() {
     render(header() + (membre ?
-      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a></div>' : '') + profileForm(!membre) + (membre ?
+      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a><div class="sqg-cta-h" style="flex-basis:100%;width:100%"><div id="sqg-stats"></div><div id="sqg-hist">' + esc(L.loading) + '</div></div></div>' : '') + profileForm(!membre) + (membre ?
       '<div class="sqg-card"><h2>🗂️ ' + esc(L.data_t) + '</h2><p>' + esc(L.data_p) + '</p>' +
       '<div class="sqg-sub"><h3>' + esc(U.dl_t) + '</h3><p>' + esc(U.dl_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-txt">⬇ ' + esc(X.txt) + '</button><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(X.json) + '</button></div></div>' +
       '<div class="sqg-sub dz"><h3>' + esc(U.dz_t) + '</h3><p>' + esc(U.dz_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn danger" id="sqg-del">' + esc(L.del) + '</button><span id="sqg-dm" class="sqg-msg"></span></div></div></div>' : ''));
     bindHeader(); bindProfile(viewCompte);
+    if (membre && $('#sqg-hist')) mountHist();
     if (OFF) { Array.prototype.forEach.call(root.querySelectorAll('#sqg-prof input,#sqg-prof select,#sqg-prof button,button[form=sqg-prof],#sqg-txt,#sqg-exp,#sqg-del'), function (x) { x.disabled = true; }); var pf = $('#sqg-prof'); if (pf) pf.insertAdjacentHTML('beforebegin', '<p class="sqg-msg ko">' + esc(K.off_prof) + '</p>'); }
     if (!membre) return;
     function getAll() {
@@ -368,8 +369,12 @@
         msg(rm, L.added, true); $('#r-score').value = ''; $('#r-comp').value = ''; $('#r-notes').value = ''; loadHist();
       });
     });
+    mountHist();
+  }
+
+  function mountHist() {
     var rows = [];
-    $('#sqg-csv').addEventListener('click', function () {
+    if ($('#sqg-csv')) $('#sqg-csv').addEventListener('click', function () {
       var h = ['date', 'type', 'discipline', 'coups', 'score', 'decimal', 'competition', 'notes', 'lien_sq'];
       var c = [h.join(';')].concat(rows.map(function (x) { return [x.jour, x.type, x.discipline, x.nb_coups, String(x.score).replace('.', ','), x.decimal ? 'oui' : 'non', x.competition || '', (x.notes || '').replace(/[\r\n;]+/g, ' '), x.lien_sq || ''].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }));
       download('mes-resultats-sq-air.csv', '﻿' + c.join('\r\n'), 'text/csv;charset=utf-8');
