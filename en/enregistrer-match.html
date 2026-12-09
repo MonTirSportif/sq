@@ -509,7 +509,7 @@ const DISC={
 const today=()=>new Date().toISOString().slice(0,10);
 const SAMPLE=[10,9,9,8,10, 9,{v:10,x:1},8,9,9, 10,9,8,9,7, 9,9,10,8,9, {v:10,x:1},9,9,10,8, 8,9,9,9,10, 9,8,10,9,9, 9,10,9,8].map(s=>typeof s==='number'?{v:s,x:0}:s);
 let M=store.get('mts-solo-cur',null);
-if(!M)M={cat:'S1',disc:'std10',date:today(),name:'Training (example)',place:'',shots:SAMPLE,sample:true};
+if(!M||M.sample)M={cat:store.get('mts-solo-cat','S1'),disc:'std10',date:today(),name:'',place:'',shots:[],sample:false};
 let H=store.get('mts-solo-hist',[]);
 let sel=null,pendingInt=null,wantDisc=null;
 const DCODE={t830:'830',t831:'831',t832:'832',t810:'810',t811:'811',t812:'812',t813:'813',t815:'815',t816:'816',t820:'820',t821:'821',t822:'822',t823:'823',c3x20:'3x20',cm10:'CM',v37:'3/7',p10:'100',c10:'104',vit10:'102',std10:'103',p25:'252',pc25:'251',vo25:'253',std25:'250',p50:'500'};
