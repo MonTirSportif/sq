@@ -53,7 +53,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'plan-du-site.html': ['Plan du site', 'index.html'],
     'groupe-utilisateurs.html': ['Le groupe des utilisateurs', 'index.html'],
     'gerer-compte.html': ["Gérer votre compte", 'groupe-utilisateurs.html'],
-    'enregistrer-match.html': ["Feuille de match SQ", 'groupe-utilisateurs.html'],
+    'enregistrer-match.html': ["Les matchs SQ", 'groupe-utilisateurs.html'],
     'analyse-match.html': ["L’analyse du match", 'enregistrer-match.html'],
     'a-propos.html': ['À propos', 'index.html']
   };
@@ -74,7 +74,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'plan-du-site.html': ['Site map', 'index.html'],
     'groupe-utilisateurs.html': ['The users group', 'index.html'],
     'gerer-compte.html': ["Manage your account", 'groupe-utilisateurs.html'],
-    'enregistrer-match.html': ["SQ score sheet", 'groupe-utilisateurs.html'],
+    'enregistrer-match.html': ["SQ matches", 'groupe-utilisateurs.html'],
     'analyse-match.html': ["Match analysis", 'enregistrer-match.html'],
     'a-propos.html': ['About', 'index.html']
   };
