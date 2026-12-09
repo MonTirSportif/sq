@@ -56,7 +56,6 @@
     function ligName(c) { for (var i = 0; i < LIG.length; i++) if (LIG[i][0] === c) return LIG[i][1]; return ''; }
     function drawLig() {
       var v = sel.value;
-      lab.hidden = !v && !inp.value.trim();
       if (v === 'x') { lp.hidden = true; lp.innerHTML = ''; return; }
       lp.hidden = false;
       if (v && !gridOpen) {
