@@ -90,6 +90,7 @@ async function doSave(d) {
     else r = await c.from('resultats').insert(Object.assign({ public: false }, row));
     if (r.error) throw r.error;
     acct('✅ ' + T(ex.data && ex.data.length ? 'Séance déjà dans votre compte : mise à jour ({0}).' : 'Séance enregistrée dans votre compte ({0}).', esc(user.email)) + ' ' + T('Retrouvez-la dans <a href="enregistrer-match.html">votre historique</a>.'), 'ok');
+    if ($('se-acc') && !$('se-acc').hidden) accList();
   } catch (e) {
     acct(T('La séance n’a pas pu être enregistrée dans votre compte : {0}.', esc(e && e.message ? e.message : T('erreur inconnue'))), 'bad');
   }
@@ -215,6 +216,83 @@ document.addEventListener('click', e => {
     '.se-hopen:hover{border-color:var(--acc,#12938a)}.se-hopen b{font-size:1.05rem;min-width:3.2rem}.se-hopen span{font-size:.88rem}.se-hopen small{color:var(--mut,#5b6876);font-size:.78rem}.se-hdel{border:0;background:none;color:var(--mut,#5b6876);cursor:pointer;padding:0 .4rem}.se-hdel:hover{color:#c62828}@media(max-width:560px){.se-hopen{grid-template-columns:auto 1fr}.se-hopen small{grid-column:1/-1}}@media print{.se-hist{display:none}}';
   document.head.appendChild(st);
   histDraw();
+})();
+
+/* ---------- QR code d'une séance (lien SQ) ---------- */
+let qrP = null;
+function loadQR() {
+  if (window.qrcode) return Promise.resolve(); if (qrP) return qrP;
+  qrP = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = ROOT + 'js/vendor/qrcode-generator-1.4.4.js'; sc.onload = () => ok(); sc.onerror = () => { qrP = null; ko(new Error('qr')); }; document.head.appendChild(sc); });
+  return qrP;
+}
+async function qrInto(box, link) {
+  if (!box.hidden && box.dataset.link === link) { box.hidden = true; return; }
+  box.dataset.link = link; box.hidden = false; box.textContent = T('Chargement…');
+  try { await loadQR(); } catch (e) { box.textContent = T('Générateur de QR code indisponible.'); return; }
+  let svg; try { const qr = qrcode(0, 'L'); qr.addData(link); qr.make(); svg = qr.createSvgTag({ cellSize: 3, margin: 4, scalable: true }); } catch (e) { svg = '<p>' + esc(T('Lien trop long pour un QR code.')) + '</p>'; }
+  let sp = ''; try { sp = new URL(link).searchParams.get('s') || ''; } catch (e) {}
+  box.innerHTML = '<div class="se-qr-img">' + svg + '</div><p class="se-qr-l"><a href="' + ROOT + 'analyser-seance.html?s=' + encodeURIComponent(sp) + '">' + esc(T('Lien de l’analyse')) + '</a> · <a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(T('Lien SQ d’origine')) + '</a> · <button type="button" class="se-copy">' + esc(T('Copier le lien SQ')) + '</button></p>';
+  box.querySelector('.se-copy').addEventListener('click', async ev => { try { await navigator.clipboard.writeText(link); ev.target.textContent = T('Copié ✓'); } catch (e) { prompt(T('Copiez le lien :'), link); } });
+}
+/* bouton QR dans « Mes séances récentes » */
+document.addEventListener('click', e => {
+  const q = e.target.closest('.se-hqr'); if (!q) return;
+  const x = histAll()[+q.dataset.i]; if (!x) return;
+  let box = q.closest('li').nextElementSibling;
+  if (!box || !box.classList.contains('se-qr')) { box = document.createElement('li'); box.className = 'se-qr'; box.hidden = true; q.closest('li').after(box); }
+  qrInto(box, x.link);
+});
+(function () { /* ajoute le bouton ▦ à chaque séance récente, à chaque affichage de la liste */
+  const box = $('se-hist'); if (!box) return;
+  const add = () => box.querySelectorAll('.se-hdel').forEach(d => { if (d.previousElementSibling && d.previousElementSibling.classList.contains('se-hqr')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'se-hqr'; b.dataset.i = d.dataset.i; b.title = T('Afficher le QR code'); b.setAttribute('aria-label', T('Afficher le QR code')); b.textContent = '▦'; d.before(b); });
+  new MutationObserver(add).observe(box, { childList: true }); add();
+})();
+
+/* ---------- Mes séances dans mon compte (groupe SQ Air) : lister, voir, QR code, supprimer ---------- */
+const DLAB = { pistolet_10m: T('Pistolet 10 m'), carabine_10m: T('Carabine 10 m'), pistolet_vitesse_10m: T('Pistolet vitesse 10 m'), pistolet_standard_10m: T('Pistolet standard 10 m'), autre: T('Autre') };
+let accRows = {};
+async function accList() {
+  const box = $('se-acc'); box.hidden = false; box.innerHTML = '<p>' + esc(T('Chargement…')) + '</p>';
+  const c = client();
+  if (!c) { box.innerHTML = '<p>' + esc(T('Le compte du groupe est indisponible pour l’instant.')) + '</p>'; return; }
+  if (!navigator.onLine) { box.innerHTML = '<p>' + esc(T('Hors connexion : la liste des séances de votre compte n’est pas disponible.')) + '</p>'; return; }
+  const ses = (await c.auth.getSession()).data.session, user = ses && ses.user;
+  if (!user) { box.innerHTML = '<p>💡 <a href="' + ROOT + 'gerer-compte.html">' + esc(T('Connectez-vous au groupe SQ Air')) + '</a> ' + esc(T('pour retrouver ici, sur tous vos appareils, les séances lues par QR code ou par lien.')) + '</p>'; return; }
+  const r = await c.from('resultats').select('id,jour,discipline,nb_coups,score,decimal,lien_sq').eq('membre_id', user.id).not('lien_sq', 'is', null).order('jour', { ascending: false }).order('id', { ascending: false }).limit(300);
+  if (r.error) { box.innerHTML = '<p class="se-acct bad">' + esc(T('Erreur : {0}', r.error.message)) + '</p>'; return; }
+  const rows = r.data || []; accRows = Object.fromEntries(rows.map(x => [x.id, x]));
+  if (!rows.length) { box.innerHTML = '<p>' + esc(T('Aucune séance dans votre compte pour l’instant : scannez le QR code de la SQ ou collez son lien, elle s’ajoutera ici.')) + '</p>'; return; }
+  const loc = document.documentElement.lang || 'fr';
+  box.innerHTML = '<p class="se-acc-h">' + esc(T(rows.length > 1 ? '{0} séances dans votre compte ({1})' : '{0} séance dans votre compte ({1})', rows.length, user.email)) + '</p><ul class="se-ses">' +
+    rows.map(x => '<li data-id="' + x.id + '"><div><b>' + esc(new Date(x.jour + 'T12:00').toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' })) + '</b> · ' + esc(DLAB[x.discipline] || x.discipline) + ' · ' + esc(T('{0} coups', x.nb_coups)) + ' · <b>' + esc((+x.score).toFixed(x.decimal ? 1 : 0)) + '</b></div>' +
+      '<div class="se-ses-a"><button type="button" data-a="voir">📊 ' + esc(T('Voir l’analyse')) + '</button><button type="button" data-a="qr">▦ ' + esc(T('QR code')) + '</button><button type="button" data-a="del" class="del">🗑 ' + esc(T('Supprimer')) + '</button></div><div class="se-qr" hidden></div></li>').join('') + '</ul>';
+}
+(function () {
+  const anchor = $('se-hist') || $('se-acct'); if (!anchor || $('se-acc-btn')) return;
+  const p = document.createElement('p'); p.className = 'se-mine';
+  p.innerHTML = '<button type="button" id="se-acc-btn" aria-expanded="false" aria-controls="se-acc">📋 ' + esc(T('Mes séances dans mon compte')) + ' <small>' + esc(T('liens et QR codes enregistrés')) + '</small></button>';
+  const box = document.createElement('div'); box.id = 'se-acc'; box.className = 'se-acc'; box.hidden = true;
+  anchor.after(p); p.after(box);
+  const st = document.createElement('style');
+  st.textContent = '.se-mine{margin:.8rem 0 0}.se-mine button{border:1px solid var(--line,#d5dbe3);background:var(--card,#fff);border-radius:12px;padding:.6rem 1rem;font:inherit;font-weight:600;cursor:pointer;color:var(--txt,#1b2430)}.se-mine small{font-weight:400;color:var(--mut,#5b6876)}' +
+    '.se-acc{margin:.6rem 0 0;border:1px solid var(--line,#d5dbe3);border-radius:14px;padding:.8rem 1rem;background:var(--card,#fff)}.se-acc-h{margin:0 0 .4rem;font-weight:600}.se-ses{list-style:none;margin:0;padding:0;max-height:30rem;overflow:auto}.se-ses li{border-top:1px solid var(--line,#e3e7ec);padding:.55rem 0}.se-ses li:first-child{border-top:0}' +
+    '.se-ses-a{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem}.se-ses-a button,.se-qr-l button{border:1px solid var(--line,#d5dbe3);background:transparent;border-radius:99px;padding:.25rem .75rem;font:inherit;font-size:.86rem;cursor:pointer;color:var(--txt,#1b2430)}.se-ses-a button.del{color:#9b2c22;border-color:#f0c4bf}' +
+    '.se-hqr{border:0;background:none;color:var(--mut,#5b6876);cursor:pointer;padding:0 .4rem;font-size:1.05rem}.se-hqr:hover{color:var(--acc,#12938a)}.se-qr{margin:.5rem 0;text-align:center;list-style:none}.se-hl li.se-qr{display:block}.se-hl{max-height:none}.se-qr-img svg{width:min(300px,100%);height:auto;background:#fff;border-radius:8px}.se-qr-l{font-size:.86rem;margin:.35rem 0 0}@media print{.se-mine,.se-acc{display:none}}';
+  document.head.appendChild(st);
+  $('se-acc-btn').addEventListener('click', () => { const b = $('se-acc'), open = b.hidden; b.hidden = !open; $('se-acc-btn').setAttribute('aria-expanded', String(open)); if (open) accList(); });
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    const li = b.closest('li'), x = accRows[li.dataset.id]; if (!x) return;
+    if (b.dataset.a === 'voir') { if ($('se-disc')) $('se-disc').value = x.discipline === 'carabine_10m' ? 'c10' : 'p10'; fromLink(x.lien_sq).catch(() => msg(T('Lien SQ illisible.'), true)); return; }
+    if (b.dataset.a === 'qr') { qrInto(li.querySelector('.se-qr'), x.lien_sq); return; }
+    if (b.dataset.a === 'del') {
+      if (!confirm(T('Supprimer cette séance de votre compte (score et lien SQ) ? Cette action ne peut pas être annulée.'))) return;
+      const r = await client().from('resultats').delete().eq('id', x.id);
+      if (r.error) { alert(T('Erreur : {0}', r.error.message)); return; }
+      accList();
+    }
+  });
 })();
 
 /* ---------- Commandes ---------- */
