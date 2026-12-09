@@ -140,27 +140,27 @@
   /* ---------- présentation de la page compte ---------- */
   var U = {
     fr: { since: 'Membre depuis le', member: 'Membre du groupe', todo: 'Profil à compléter', id_t: 'Identité', club_t: 'Club et pays', disc_t: 'Disciplines', pref_t: 'Préférences', req: '* champ obligatoire',
-      dl_t: 'Télécharger vos données', dl_p: 'Un fichier texte facile à lire, ou un fichier JSON pour un autre logiciel.', dz_t: 'Supprimer votre compte', dz_p: 'Votre compte, votre profil et tous vos résultats seront effacés définitivement.',
+      dl_t: 'Télécharger vos données', dl_p: 'Un fichier texte facile à lire, avec les liens QR code SQ de vos séances et de leur analyse, ou un fichier JSON pour un autre logiciel.', dz_t: 'Supprimer votre compte', dz_p: 'Votre compte, votre profil et tous vos résultats seront effacés définitivement.',
       next_t: 'Enregistrer vos résultats', next_p: 'Notez vos matchs et vos entraînements pour suivre vos moyennes et vos meilleurs scores.', next_b: 'Enregistrer un résultat',
       steps: ['Indiquez votre adresse mail', 'Ouvrez le mail reçu', 'Touchez le lien : vous êtes connecté'] },
     en: { since: 'Member since', member: 'Group member', todo: 'Profile to complete', id_t: 'Identity', club_t: 'Club and country', disc_t: 'Disciplines', pref_t: 'Preferences', req: '* required field',
-      dl_t: 'Download your data', dl_p: 'An easy-to-read text file, or a JSON file for other software.', dz_t: 'Delete your account', dz_p: 'Your account, your profile and all your results will be permanently erased.',
+      dl_t: 'Download your data', dl_p: 'An easy-to-read text file, with the SQ QR code links of your sessions and their analysis, or a JSON file for other software.', dz_t: 'Delete your account', dz_p: 'Your account, your profile and all your results will be permanently erased.',
       next_t: 'Record your results', next_p: 'Log your matches and training sessions to follow your averages and best scores.', next_b: 'Record a result',
       steps: ['Enter your email address', 'Open the email you receive', 'Tap the link: you are signed in'] },
     de: { since: 'Mitglied seit', member: 'Gruppenmitglied', todo: 'Profil vervollständigen', id_t: 'Identität', club_t: 'Verein und Land', disc_t: 'Disziplinen', pref_t: 'Einstellungen', req: '* Pflichtfeld',
-      dl_t: 'Deine Daten herunterladen', dl_p: 'Eine gut lesbare Textdatei oder eine JSON-Datei für andere Programme.', dz_t: 'Dein Konto löschen', dz_p: 'Dein Konto, dein Profil und alle deine Ergebnisse werden endgültig gelöscht.',
+      dl_t: 'Deine Daten herunterladen', dl_p: 'Eine gut lesbare Textdatei mit den SQ-QR-Code-Links Ihrer Einheiten und ihrer Auswertung oder eine JSON-Datei für andere Programme.', dz_t: 'Dein Konto löschen', dz_p: 'Dein Konto, dein Profil und alle deine Ergebnisse werden endgültig gelöscht.',
       next_t: 'Ergebnisse eintragen', next_p: 'Trage deine Wettkämpfe und Trainings ein, um deine Durchschnitte und Bestwerte zu verfolgen.', next_b: 'Ergebnis eintragen',
       steps: ['Gib deine E-Mail-Adresse ein', 'Öffne die erhaltene E-Mail', 'Tippe auf den Link: Du bist angemeldet'] },
     es: { since: 'Miembro desde el', member: 'Miembro del grupo', todo: 'Perfil por completar', id_t: 'Identidad', club_t: 'Club y país', disc_t: 'Disciplinas', pref_t: 'Preferencias', req: '* campo obligatorio',
-      dl_t: 'Descargar sus datos', dl_p: 'Un archivo de texto fácil de leer, o un archivo JSON para otro programa.', dz_t: 'Eliminar su cuenta', dz_p: 'Su cuenta, su perfil y todos sus resultados se borrarán definitivamente.',
+      dl_t: 'Descargar sus datos', dl_p: 'Un archivo de texto fácil de leer, con los enlaces del código QR SQ de sus sesiones y de su análisis, o un archivo JSON para otro programa.', dz_t: 'Eliminar su cuenta', dz_p: 'Su cuenta, su perfil y todos sus resultados se borrarán definitivamente.',
       next_t: 'Registrar sus resultados', next_p: 'Anote sus competiciones y entrenamientos para seguir sus medias y sus mejores puntuaciones.', next_b: 'Registrar un resultado',
       steps: ['Indique su correo electrónico', 'Abra el correo recibido', 'Toque el enlace: ya está conectado'] },
     it: { since: 'Membro dal', member: 'Membro del gruppo', todo: 'Profilo da completare', id_t: 'Identità', club_t: 'Club e paese', disc_t: 'Discipline', pref_t: 'Preferenze', req: '* campo obbligatorio',
-      dl_t: 'Scarica i tuoi dati', dl_p: 'Un file di testo facile da leggere, oppure un file JSON per un altro programma.', dz_t: 'Elimina il tuo account', dz_p: 'Il tuo account, il tuo profilo e tutti i tuoi risultati saranno cancellati definitivamente.',
+      dl_t: 'Scarica i tuoi dati', dl_p: 'Un file di testo facile da leggere, con i link del codice QR SQ delle tue sessioni e della loro analisi, oppure un file JSON per un altro programma.', dz_t: 'Elimina il tuo account', dz_p: 'Il tuo account, il tuo profilo e tutti i tuoi risultati saranno cancellati definitivamente.',
       next_t: 'Registra i tuoi risultati', next_p: 'Annota le tue gare e i tuoi allenamenti per seguire le medie e i migliori punteggi.', next_b: 'Registra un risultato',
       steps: ['Inserisci il tuo indirizzo e-mail', 'Apri l’e-mail ricevuta', 'Tocca il link: sei connesso'] },
     pt: { since: 'Membro desde', member: 'Membro do grupo', todo: 'Perfil por completar', id_t: 'Identidade', club_t: 'Clube e país', disc_t: 'Disciplinas', pref_t: 'Preferências', req: '* campo obrigatório',
-      dl_t: 'Descarregar os seus dados', dl_p: 'Um ficheiro de texto fácil de ler, ou um ficheiro JSON para outro programa.', dz_t: 'Apagar a sua conta', dz_p: 'A sua conta, o seu perfil e todos os seus resultados serão apagados definitivamente.',
+      dl_t: 'Descarregar os seus dados', dl_p: 'Um ficheiro de texto fácil de ler, com as ligações do código QR SQ das suas sessões e da sua análise, ou um ficheiro JSON para outro programa.', dz_t: 'Apagar a sua conta', dz_p: 'A sua conta, o seu perfil e todos os seus resultados serão apagados definitivamente.',
       next_t: 'Registar os seus resultados', next_p: 'Registe as suas provas e treinos para acompanhar as suas médias e melhores pontuações.', next_b: 'Registar um resultado',
       steps: ['Indique o seu e-mail', 'Abra o e-mail recebido', 'Toque no link: está ligado'] }
   };
@@ -327,6 +327,11 @@
     d.addEventListener('click', function (e) { if (e.target === d && d.close) d.close(); });
   }
 
+  function QRL() {
+    return ({ fr: { qr: 'Lien du QR code SQ', ana: 'Analyse de la séance' }, en: { qr: 'SQ QR code link', ana: 'Session analysis' }, es: { qr: 'Enlace del código QR SQ', ana: 'Análisis de la sesión' },
+      de: { qr: 'Link des SQ-QR-Codes', ana: 'Auswertung der Einheit' }, it: { qr: 'Link del codice QR SQ', ana: 'Analisi della sessione' }, pt: { qr: 'Ligação do código QR SQ', ana: 'Análise da sessão' } })[LANG] || { qr: 'Lien du QR code SQ', ana: 'Analyse de la séance' };
+  }
+
   function viewCompte() {
     render(header() + (membre ?
       '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a><div class="sqg-cta-h" style="flex-basis:100%;width:100%"><div id="sqg-stats"></div><div id="sqg-hist">' + esc(L.loading) + '</div></div></div>' : '') + (membre ? profileView() + '<dialog id="sqg-pdlg" class="sqg-dlg" aria-label="' + esc(L.prof_t) + '"><button type="button" class="sqg-btn sec sqg-dlg-x" id="sqg-pclose">✕ ' + esc(PV().close) + '</button>' + profileForm(false) + '</dialog>' : profileForm(true)) + (membre ?
@@ -364,7 +369,8 @@
             '  ' + L.mails + ' ' + yn(m.accepte_mails), '  ' + L.classt + ' ' + yn(m.classement_public)])
           .concat(title(X.res + ' (' + res.length + ')'), res.length ? res.map(function (x) {
             return '  ' + fmtDate(x.jour) + ' – ' + (x.type === 'match' ? L.match : L.entr) + ' – ' + (DLAB[x.discipline] || x.discipline) + ' – ' + x.nb_coups + ' ' + X.coups + ' – ' + (+x.score).toLocaleString(LANG, { minimumFractionDigits: x.decimal ? 1 : 0, maximumFractionDigits: x.decimal ? 1 : 0 }) +
-              (x.competition ? ' – ' + x.competition : '') + (x.public ? ' – ' + X.pub : '') + (x.notes ? '\r\n      ' + String(x.notes).replace(/[\r\n]+/g, ' ') : '');
+              (x.competition ? ' – ' + x.competition : '') + (x.public ? ' – ' + X.pub : '') + (x.notes ? '\r\n      ' + String(x.notes).replace(/[\r\n]+/g, ' ') : '') +
+              (x.lien_sq ? '\r\n      ' + QRL().qr + ' : ' + x.lien_sq + (function () { var q = ''; try { q = new URL(x.lien_sq).searchParams.get('s') || ''; } catch (e) {} return q ? '\r\n      ' + QRL().ana + ' : https://sq.montirsportif.com/' + (LANG === 'fr' ? '' : LANG + '/') + 'analyser-seance.html?s=' + encodeURIComponent(q) : ''; })() : '');
           }) : ['  ' + X.none])
           .concat(title(X.sug), generic(sug)).concat(title(X.tir), generic(tir));
         download('mes-donnees-groupe-sq-air.txt', '﻿' + out.join('\r\n') + '\r\n', 'text/plain;charset=utf-8');
