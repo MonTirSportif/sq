@@ -452,3 +452,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 
 /* Dimensions déclarées des images (audit 2026-12-09) : garde les proportions quand le style fixe seulement la largeur */
 :where(img[width][height]){height:auto}
+
+/* ===== Couleur unique du site SQ : SPORT QUANTUM Green (#14E5BF, PMS 333C) =====
+   Le vert vif sert aux aplats (bouton actif, boutons principaux, illustrations) avec un texte foncé ;
+   pour les textes et liens, une teinte foncée du même vert garde une bonne lisibilité. */
+:root,body,.view,[style*="--acc"]{--sq:#14E5BF;--sq-ink:#0B2B26;--acc:#08705F!important;--navc:#14E5BF!important}
+[style*="--t:"]{--t:#08705F!important}
+nav a.on{background:#14E5BF!important;color:#0B2B26!important}
+.sqg-btn:not(.sec):not(.danger),.btn1,#fm .btn1,.tabs button.on,.disc12 span.on{background:#14E5BF!important;border-color:#14E5BF!important;color:#0B2B26!important}
+#fm{--accent:#08705F!important}
+#fm .act.ana{background:#14E5BF!important;border-color:#14E5BF!important;color:#0B2B26!important}
+.somm.sp li a.on,.sp-bar a.on{background:color-mix(in srgb,#14E5BF 22%,var(--card,#fff))!important;border-color:#14E5BF!important}
