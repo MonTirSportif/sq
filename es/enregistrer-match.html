@@ -41,10 +41,10 @@
 <nav id="nav"><a href="index.html">Inicio</a><a href="outils-entrainement.html">Herramientas de entrenamiento</a><a href="tir-de-precision.html">Tiro de precisión</a><a href="jeux.html">Juegos</a><a href="suivi.html">Seguimiento</a><a href="annonce.html">Anuncio del disparo</a><a href="groupe-utilisateurs.html">Grupo de usuarios</a><a href="gerer-compte.html">Mi cuenta</a><a href="enregistrer-match.html" class="on" style="--navc:#e0601f">Registrar</a><a href="a-propos.html">Acerca de</a></nav><button aria-label="Buscar en el sitio" class="srch-btn" id="srch-btn" title="Buscar (tecla /)" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" stroke-width="2.2"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.4" x1="15.5" x2="21" y1="15.5" y2="21"></line></svg><span>Buscar</span></button></div></header>
 <main class="view on" id="enregistrer-match" style="--acc:#e0601f">
 <div class="theme-head"><img class="th-illus" src="../img/illus/calendar-e0601f.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← Volver</a><div class="kicker">El grupo SQ Air</div><h1 id="fmTitle">Hoja de match SQ</h1>
-<p class="lead">Anota tus puntuaciones disparo a disparo, a 10 m, 25 m o 50 m, en la galería o después del match: totales, medias, estadísticas por disparo o por blanco y un registro de tus matches, directamente en tu navegador. Una página PDF se crea en un clic, para compartir o imprimir.</p><nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#importar-las-puntuaciones">Importar las puntuaciones</a></li><li><a href="#mi-hoja">Mi hoja</a></li><li><a href="#estadisticas">Estadísticas</a></li><li><a href="#series">Series</a></li><li><a href="#distTitle">Reparto de las puntuaciones</a></li><li><a href="#mis-matches">Mis matches</a></li><li><a href="#enregistrer">Guardar en mi cuenta SQ Air</a></li></ul></nav></div>
+<p class="lead">Anota tus puntuaciones disparo a disparo, a 10 m, 25 m o 50 m, en la galería o después del match: totales, medias, estadísticas por disparo o por blanco y un registro de tus matches, directamente en tu navegador. Una página PDF se crea en un clic, para compartir o imprimir.</p><nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#importar-las-puntuaciones">Importar las puntuaciones</a></li><li><a href="#mi-hoja">Mi hoja</a></li><li><a href="#mis-matches">Mis matches</a></li><li><a href="#enregistrer">Guardar en mi cuenta SQ Air</a></li></ul></nav></div>
 
 <section class="first" id="feuille">
-<div id="fm">
+<style>#fm #blkStats{display:none!important}</style><div id="fm">
 <!-- 1. Récupérer les scores -->
 <div class="card blk" id="blkGet">
 <div class="blkhead"><h2 id="importar-las-puntuaciones"><span class="num">1</span>Importar las puntuaciones</h2><button class="btn2" id="newM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span class="lbl">Nuevo match</span></button></div>
@@ -204,13 +204,14 @@
 <p class="muted sqa-hint" id="sqaHint" style="margin:0">Importa un match desde un blanco SQ (bloque 1): las pestañas Blancos, Series, Posición de los impactos y Tiempo se añaden aquí.</p>
 </div>
 <div class="sqa-pane" hidden="" id="stSq"></div>
-<div class="blkhead" style="margin-top:8px"><h2 id="mis-matches">Mis matches</h2><a class="btn2 btnlink" href="https://pistol.montirsportif.com/es/ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>Mi progresión</span></a></div>
+</div>
+  <div class="card blk" id="blkHist"><div class="blkhead" style="margin-top:8px"><h2 id="mis-matches">Mis matches</h2><a class="btn2 btnlink" href="https://pistol.montirsportif.com/es/ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>Mi progresión</span></a></div>
 <svg aria-label="Progresión de los totales" class="chart" id="prog" role="img" viewbox="0 0 420 130"></svg>
 <div class="hist" id="hist"></div>
 </div>
 <div aria-live="polite" class="msg" id="msg"></div>
 </div>
-</section><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://pistol.montirsportif.com/es/feuille-de-match.html</p>
+</section><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://sq.montirsportif.com/es/enregistrer-match.html</p>
 <section id="enregistrer"><h2>Guardar en mi cuenta SQ Air</h2>
 <div id="sqg-app" data-no-i18n data-page="match"><noscript>JavaScript</noscript></div>
 </section>
