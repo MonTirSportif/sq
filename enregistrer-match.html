@@ -368,6 +368,7 @@
   <!-- 2. Afficher les scores -->
   <div class="card blk" id="blkShow" aria-label="Saisie">
     <div class="blkhead"><h2 id="ma-feuille"><span class="num">2</span>Ma feuille</h2></div>
+      <p id="sqLinkP" hidden style="margin:.2rem 0 .6rem;font-size:.9rem;overflow-wrap:anywhere">🔗 Lien du QR code SQ : <a id="sqLinkA" href="#" target="_blank" rel="noopener" style="color:#08705F;font-weight:600"></a></p>
       <div class="serhead"><div><b id="serTitle">Série 1</b> <span class="muted" id="serInfo"></span></div>
         <button id="loupe" class="loupebtn" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg> Loupe</button></div>
       <div class="lpnav"><button id="lpPrev">◀ Série précédente</button><b id="lpTitle"></b><button id="lpNext">Série suivante ▶</button></div>
@@ -727,7 +728,7 @@ function stats(m){
 }
 
 /* ---------- Rendu ---------- */
-function render(){
+function render(){{const p=$('#sqLinkP'),a=$('#sqLinkA'),u=M.sqv&&M.sqv.link;if(p){p.hidden=!u;if(u){a.href=u;a.textContent=u}}}
   ensurePad();
   const D=d(),S=stats(M),per=D.shots,n=M.shots.length;
   // série en cours
@@ -947,7 +948,7 @@ function sqApply(shots,card,src,all,start){
   if(all&&all.length){const xr=disc==='p10'?4.75:-1;
     const view={disc:disc,card:card||D.label,start:start||(isNaN(shots[0].ts)?Date.now():shots[0].ts),
       shots:all.map(p=>({e:!!p.e,s:p.e?0:p.s,o:p.o,sd:p.sd,x:p.x,y:p.y,t:p.ts,x10:Math.floor(p.sd+1e-9)===10&&Math.hypot(p.x,p.y)<=xr}))};
-    M.sqv=view;save();try{localStorage.setItem('mts-sq-view',JSON.stringify(view))}catch(e){}
+    view.link=sqLastLink||(M.sqv&&M.sqv.start===view.start&&M.sqv.link)||null;M.sqv=view;save();try{localStorage.setItem('mts-sq-view',JSON.stringify(view))}catch(e){}
     stTab='cibles';sqaRender();}
   /* Enregistrement automatique dans « Mes matchs ». Si la même séance SQ (même épreuve, même heure de début)
      est déjà enregistrée, on met à jour ce match au lieu d'en créer un doublon. */
