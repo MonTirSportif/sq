@@ -30,7 +30,7 @@
       '.sqc-list{position:absolute;left:0;right:0;top:100%;z-index:20;margin:.25rem 0 0;padding:.3rem;list-style:none;max-height:18rem;overflow:auto;background:var(--card,#fff);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(27,36,48,.14)}' +
       '.sqc-list[hidden]{display:none}.sqc-list li{padding:.45rem .6rem;border-radius:8px;cursor:pointer;font-weight:400;color:var(--txt);font-size:.92rem;line-height:1.3}' +
       '.sqc-list li small{display:block;color:var(--mut);font-size:.78rem}.sqc-list li[aria-selected="true"],.sqc-list li:hover{background:color-mix(in srgb,var(--acc,#e0601f) 12%,var(--card,#fff))}' +
-      '.sqc-lig{grid-column:1/-1}.sqc-lig[hidden]{display:none}.sqc-pick{margin:0 0 .4rem;font-size:.85rem;font-weight:600;color:var(--mut)}' +
+      '.sqc-club{grid-column:1/-1}.sqc-club[hidden]{display:none}.sqc-club input{width:100%;box-sizing:border-box;font-size:1.05rem!important;padding:.75rem .9rem!important}.sqc-lig{grid-column:1/-1}.sqc-lig[hidden]{display:none}.sqc-pick{margin:0 0 .4rem;font-size:.85rem;font-weight:600;color:var(--mut)}' +
       '.sqc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:.45rem}.sqc-grid button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.45rem .3rem;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:var(--txt);cursor:pointer;font-size:.72rem;line-height:1.15;text-align:center}' +
       '.sqc-grid button:hover,.sqc-grid button:focus-visible{border-color:var(--acc,#e0601f)}.sqc-grid img{width:58px;height:58px;object-fit:contain}' +
       '.sqc-cur{display:flex;align-items:center;gap:.8rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--acc,#e0601f) 6%,var(--card,#fff))}.sqc-cur img{width:64px;height:64px;object-fit:contain;flex:none}.sqc-cur b{flex:1;font-size:1rem;color:var(--txt)}' +
@@ -45,6 +45,7 @@
   function enhance(inp) {
     if (inp.dataset.sqc) return; inp.dataset.sqc = '1'; css();
     var lab = inp.closest('label') || inp.parentNode;
+    lab.classList.add('sqc-club');
     var ll = document.createElement('label');
     ll.innerHTML = esc(T.lig) + '<select id="f-ligue"><option value="">' + esc(T.none) + '</option>' + LIG.map(function (l) { return '<option value="' + l[0] + '">' + esc(l[1]) + '</option>'; }).join('') + '<option value="x">' + esc(T.out) + '</option></select>';
     lab.parentNode.insertBefore(ll, lab);
@@ -55,6 +56,7 @@
     function ligName(c) { for (var i = 0; i < LIG.length; i++) if (LIG[i][0] === c) return LIG[i][1]; return ''; }
     function drawLig() {
       var v = sel.value;
+      lab.hidden = !v && !inp.value.trim();
       if (v === 'x') { lp.hidden = true; lp.innerHTML = ''; return; }
       lp.hidden = false;
       if (v && !gridOpen) {
