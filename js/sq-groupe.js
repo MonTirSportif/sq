@@ -337,22 +337,12 @@
     if (!membre) { render(header() + '<div class="sqg-card"><p>' + esc(L.need_prof) + '</p></div>' + profileForm(true)); bindHeader(); bindProfile(viewMatch); return; }
     var today = new Date(); var iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     var d0 = (membre.disciplines && membre.disciplines[0]) || 'pistolet_10m';
-    render(header() + '<div class="sqg-card"><h2>' + esc(L.res_t) + '</h2><form id="sqg-res" class="sqg-f">' +
-      '<label>' + esc(L.jour) + '<input type="date" id="r-jour" required value="' + iso + '" max="' + iso + '"></label>' +
-      '<label>' + esc(L.type) + '<select id="r-type"><option value="entrainement">' + esc(L.entr) + '</option><option value="match">' + esc(L.match) + '</option></select></label>' +
-      '<label>' + esc(L.discipline) + '<select id="r-disc">' + DISC.map(function (d) { return '<option value="' + d + '"' + (d === d0 ? ' selected' : '') + '>' + esc(DLAB[d]) + '</option>'; }).join('') + '</select></label>' +
-      '<label>' + esc(L.coups) + '<input type="number" id="r-coups" required min="1" max="120" value="60" inputmode="numeric"></label>' +
-      '<label>' + esc(L.score) + '<input type="number" id="r-score" required min="0" step="0.1" inputmode="decimal"></label>' +
-      '<label class="sqg-chk" style="align-self:end"><input type="checkbox" id="r-dec" checked>' + esc(L.decimal) + '</label>' +
-      '<label class="full">' + esc(L.compet) + '<input id="r-comp" maxlength="150"></label>' +
-      '<label class="full">' + esc(L.notes) + '<textarea id="r-notes" rows="2" maxlength="1000"></textarea></label>' +
-      (membre.classement_public ? '<label class="sqg-chk full"><input type="checkbox" id="r-pub" checked>' + esc(L.pub) + '</label>' : '') +
-      '</form><div class="sqg-row"><button class="sqg-btn" form="sqg-res">' + esc(L.add) + '</button><span id="sqg-rm" class="sqg-msg"></span></div></div>' +
+    render(header() +
       '<div class="sqg-card"><div class="sqg-row" style="margin:0"><h2 style="margin:0">' + esc(L.hist_t) + '</h2><span class="sqg-sp"></span><button type="button" class="sqg-btn sec" id="sqg-csv">⬇ ' + esc(L.csv) + '</button></div><div id="sqg-stats"></div><div id="sqg-hist">' + esc(L.loading) + '</div></div>' +
       '<p><a href="' + BASE + 'gerer-compte.html">' + esc(L.go_prof) + '</a></p>');
     bindHeader();
-    $('#r-dec').addEventListener('change', function () { $('#r-score').step = this.checked ? '0.1' : '1'; });
-    $('#sqg-res').addEventListener('submit', function (e) {
+    if ($('#r-dec')) $('#r-dec').addEventListener('change', function () { $('#r-score').step = this.checked ? '0.1' : '1'; });
+    if ($('#sqg-res')) $('#sqg-res').addEventListener('submit', function (e) {
       e.preventDefault(); var rm = $('#sqg-rm'), n = +$('#r-coups').value, s = +$('#r-score').value, dec = $('#r-dec').checked;
       if (s > n * (dec ? 10.9 : 10)) { msg(rm, L.score_max); return; }
       var row = { jour: $('#r-jour').value, type: $('#r-type').value, discipline: $('#r-disc').value, nb_coups: n, score: s, decimal: dec,
@@ -425,6 +415,43 @@
     flush().then(function (n) { if (n) { window.dispatchEvent(new Event('mts-sqg-synced')); var m = $('#sqg-rm') || $('#sqg-pm'); if (m) msg(m, n + ' ' + K.sent_n, true); } start(); });
   });
   window.addEventListener('offline', function () { if (user && membre) { OFF = true; start(); } });
+  /* Feuille de match SQ : enregistrement automatique dans le compte après un import depuis la cible SQ */
+  var AUTO = {
+    fr: { ok: 'Match enregistré dans votre compte SQ Air.', dup: 'Ce match est déjà dans votre compte SQ Air.', login: 'Connectez-vous en bas de la page pour enregistrer vos matchs dans votre compte SQ Air.', prof: 'Complétez votre profil en bas de la page pour enregistrer vos matchs dans votre compte SQ Air.' },
+    en: { ok: 'Match saved to your SQ Air account.', dup: 'This match is already in your SQ Air account.', login: 'Log in at the bottom of the page to save your matches to your SQ Air account.', prof: 'Complete your profile at the bottom of the page to save your matches to your SQ Air account.' },
+    es: { ok: 'Match guardado en su cuenta SQ Air.', dup: 'Este match ya está en su cuenta SQ Air.', login: 'Inicie sesión al final de la página para guardar sus matches en su cuenta SQ Air.', prof: 'Complete su perfil al final de la página para guardar sus matches en su cuenta SQ Air.' },
+    de: { ok: 'Wettkampf in Ihrem SQ-Air-Konto gespeichert.', dup: 'Dieser Wettkampf ist bereits in Ihrem SQ-Air-Konto.', login: 'Melden Sie sich unten auf der Seite an, um Ihre Wettkämpfe in Ihrem SQ-Air-Konto zu speichern.', prof: 'Vervollständigen Sie Ihr Profil unten auf der Seite, um Ihre Wettkämpfe in Ihrem SQ-Air-Konto zu speichern.' },
+    it: { ok: 'Gara salvata nel tuo account SQ Air.', dup: 'Questa gara è già nel tuo account SQ Air.', login: 'Accedi in fondo alla pagina per salvare le tue gare nel tuo account SQ Air.', prof: 'Completa il tuo profilo in fondo alla pagina per salvare le tue gare nel tuo account SQ Air.' },
+    pt: { ok: 'Prova guardada na sua conta SQ Air.', dup: 'Esta prova já está na sua conta SQ Air.', login: 'Inicie sessão no fundo da página para guardar as suas provas na sua conta SQ Air.', prof: 'Complete o seu perfil no fundo da página para guardar as suas provas na sua conta SQ Air.' }
+  };
+  var DMAP = { p10: 'pistolet_10m', c10: 'carabine_10m', vit10: 'pistolet_vitesse_10m', std10: 'pistolet_standard_10m' };
+  function autoTell(text, ok) {
+    var b = document.getElementById('sqg-auto');
+    if (!b) { b = document.createElement('p'); b.id = 'sqg-auto'; b.setAttribute('aria-live', 'polite'); root.parentNode.insertBefore(b, root); }
+    msg(b, text, ok);
+    window.dispatchEvent(new CustomEvent('mts-sq-flash', { detail: text }));
+  }
+  if (PAGE === 'match') window.addEventListener('mts-sq-import', function (e) {
+    var d = e.detail || {}, A = AUTO[LANG] || AUTO.fr;
+    if (!user) { autoTell(A.login, false); return; }
+    if (!membre) { autoTell(A.prof, false); return; }
+    var row = { jour: d.jour, type: 'entrainement', discipline: DMAP[d.disc] || 'autre', nb_coups: d.n, score: d.score, decimal: true,
+      competition: null, notes: null, public: !!membre.classement_public, lien_sq: d.lien || null };
+    if (OFF || !navigator.onLine) {
+      var q = ls(QK) || []; q.push(Object.assign({ _q: Date.now(), _u: user.id }, row)); ls(QK, q.slice(-200));
+      autoTell(K.queued, true); return;
+    }
+    (row.lien_sq ? sb.from('resultats').select('id').eq('membre_id', user.id).eq('lien_sq', row.lien_sq).limit(1)
+      : sb.from('resultats').select('id').eq('membre_id', user.id).eq('jour', row.jour).eq('discipline', row.discipline)
+      .eq('nb_coups', row.nb_coups).eq('score', row.score).limit(1)).then(function (r) {
+        if (r.data && r.data.length) { autoTell(A.dup, true); return; }
+        sb.from('resultats').insert(row).then(function (r2) {
+          if (r2.error) { autoTell(L.err + errText(r2.error), false); return; }
+          autoTell(A.ok, true); viewMatch();
+        });
+      });
+  });
+
   function start() {
     if (!navigator.onLine) {
       var sv = null; try { sv = JSON.parse(STORE.getItem(SKEY) || 'null'); } catch (e) {}

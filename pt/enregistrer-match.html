@@ -113,6 +113,7 @@
 <p aria-live="polite" class="muted" id="scanInfo" style="margin:0">Autorize a câmara e enquadre o código QR no quadrado.</p>
 </div>
 </div>
+  <style>#blkShow #pad,#blkShow #pending,#blkShow .row:has(> #undo),#saveM{display:none!important}#fBody [data-idx]{cursor:default}</style>
 <!-- 2. Afficher les scores -->
 <div aria-label="Introdução" class="card blk" id="blkShow">
 <div class="blkhead"><h2 id="a-minha-folha"><span class="num">2</span>A minha folha</h2></div>
@@ -126,7 +127,6 @@
 <button class="btn2" id="undo"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M9 14 4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg><span class="lbl">Apagar o último tiro</span></button>
 <button hidden="" id="clearSel">Cancelar a correção</button>
 </div>
-<p class="muted" style="margin:0">Toque numa casa da grelha para a preencher ou corrigir e depois num valor do teclado. Num computador, escreva os números no teclado.</p>
 <p class="note" hidden="" id="sampleNote">Exemplo de prova: toque em «Nova prova» para introduzir a sua.</p>
 <div class="actions">
 <button class="btn1 wide" id="saveM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4M8 20v-6h8v6"></path></svg><span>Guardar esta prova</span></button>
@@ -338,8 +338,9 @@ function put(s){
 $('#undo').addEventListener('click',()=>{if(sel!==null){sel=null;render();return}M.shots.pop();pendingInt=null;save();render()});
 $('#clearSel').addEventListener('click',()=>{sel=null;render()});
 function select(i){if(i>M.shots.length)return;sel=(i===M.shots.length||sel===i)?null:i;pendingInt=null;if(sel!==null)loupeSer=null;render()}
-$('#fBody').addEventListener('click',e=>{const c=e.target.closest('[data-idx]');if(c)select(+c.dataset.idx)});
+
 document.addEventListener('keydown',e=>{
+  return; /* SQ : saisie et correction désactivées */
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target.isContentEditable||!FM.contains(document.activeElement)&&document.activeElement!==document.body)return;
   const D0=d(),k=kindAt(D0,Math.floor(curIdx()/D0.shots));
   if(k==='int'&&/^[0-9]$/.test(e.key)){put({v:e.key==='0'&&e.shiftKey?10:+e.key,x:0})}
@@ -562,7 +563,7 @@ function sqDisc(card){const c=(card||'').toLowerCase();
   if(/vitesse/.test(c)&&/10/.test(c))return'vit10';
   if(/pistolet/.test(c)&&/10/.test(c))return'p10';
   return null}
-let sqWin=null;
+let sqWin=null,sqLastLink=null;window.addEventListener('mts-sq-flash',e=>flash(e.detail));
 function sqApply(shots,card,src,all,start){
   if(!shots.length){flash('No match shots found (only sighting shots?).');return}
   let disc=sqDisc(card);
@@ -587,9 +588,9 @@ function sqApply(shots,card,src,all,start){
   if(dup){M.from=dup.saved;if(dup.name)M.name=dup.name;if(dup.place)M.place=dup.place;if(dup.cat)M.cat=dup.cat;if(dup.goal)M.goal=dup.goal;syncMeta()}
   saveMatch();
   const extra=shots.length>N?` (${shots.length-N} extra shot(s) ignored)`:'';
-  flash(`${list.length} shots imported from ${src}${extra} and ${dup?'updated':'saved'} in “My matches”. Check the event and the shots; a correction is saved when you tap “Save this match”.`);
+  flash(`${list.length} tiros importados de ${src}${extra} e ${dup?'atualizados':'guardados'} em «As minhas provas».`);try{const sdt=shots.slice(0,N).reduce((a,r)=>a+(isNaN(r.sd)?(isNaN(r.si)?0:r.si):r.sd),0);window.dispatchEvent(new CustomEvent('mts-sq-import',{detail:{jour:M.date,disc:M.disc,n:list.length,score:Math.round(sdt*10)/10,lien:sqLastLink,start:(M.sqv&&M.sqv.start)||null}}))}catch(e){}
 }
-function sqImport(text){
+function sqImport(text){sqLastLink=null;
   const lines=text.replace(/^﻿/,'').split(/\r?\n/).filter(l=>l.trim());
   let card='',hdr=null;const imp=[];
   lines.forEach(l=>{const f=sqParseLine(l);const t=(f[0]||'').toLowerCase();
@@ -607,7 +608,7 @@ function sqImport(text){
 }
 /* Lien de partage SQ (sqm.app) : données compressées (brotli) dans le paramètre s */
 let brP=null;function loadBrotli(){if(window.BrotliDecode)return Promise.resolve();if(brP)return brP;brP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='../js/brotli-decode.min.js';sc.onload=()=>ok();sc.onerror=()=>{brP=null;ko(new Error('brotli'))};document.head.appendChild(sc)});return brP}
-async function sqLinkImport(link){
+async function sqLinkImport(link){sqLastLink=String(link||'').trim();
   let s='';try{const u=new URL(link.trim());s=u.searchParams.get('s')||''}catch(e){const m=/[?&]s=([^&\s]+)/.exec(link);if(m)s=decodeURIComponent(m[1])}
   if(!s){flash('Link not recognised: paste the full SQ share link (https://sqm.app/s?s=…).');return}
   s=s.replace(/-/g,'+').replace(/_/g,'/').replace(/ /g,'+');while(s.length%4)s+='=';
@@ -1061,7 +1062,7 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.back");i
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 <script src="../js/vendor/supabase-2.120.0.js" defer></script>
-<script src="../js/sq-groupe.js?v=20261209cta" defer></script>
+<script src="../js/sq-groupe.js?v=20261209auto" defer></script>
 <script src="../js/share.js?v=20261207pt"></script>
 <script src="../js/sq-statut.js?v=20261208off" defer></script>
 <script defer="" src="../js/nav.js?v=20261208rc"></script>
