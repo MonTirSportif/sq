@@ -289,18 +289,51 @@
       });
       q.then(function (r) {
         if (r.error) { msg(pm, r.error.code === '23505' ? L.pseudo_taken : L.err + errText(r.error)); return; }
-        var wasNew = !membre; membre = r.data; ls(MK, membre); status(); msg(pm, L.saved, true); if (wasNew && after) after();
+        var wasNew = !membre; membre = r.data; ls(MK, membre); status(); msg(pm, L.saved, true); if (after && (wasNew || $('#sqg-pdlg'))) { profSaved = !wasNew; after(); }
       });
     });
   }
 
+  var profSaved = false;
+  function PV() {
+    return ({ fr: { edit: 'Modifier mon profil', close: 'Fermer' }, en: { edit: 'Edit my profile', close: 'Close' }, es: { edit: 'Modificar mi perfil', close: 'Cerrar' },
+      de: { edit: 'Mein Profil bearbeiten', close: 'Schließen' }, it: { edit: 'Modifica il mio profilo', close: 'Chiudi' }, pt: { edit: 'Alterar o meu perfil', close: 'Fechar' } })[LANG] || { edit: 'Modifier mon profil', close: 'Fermer' };
+  }
+  function profileView() {
+    var m = membre || {}, P = PV();
+    function row(k, v) { return v ? '<div class="sqg-pv-r"><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>' : ''; }
+    function link(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t || u) + '</a>'; }
+    var disc = (m.disciplines || []).map(function (d) { return esc(DLAB[d] || d); }).join(', ');
+    var prefs = [m.accepte_mails ? esc(L.mails) : '', m.classement_public ? esc(L.classt) : ''].filter(Boolean).map(function (x) { return '✓ ' + x; }).join('<br>');
+    var saved = profSaved; profSaved = false;
+    return '<div class="sqg-card sqg-pv"><div class="sqg-row" style="margin:0"><h2 style="margin:0">👤 ' + esc(L.prof_t) + '</h2><span class="sqg-sp"></span>' +
+      '<button type="button" class="sqg-btn" id="sqg-pedit">✏️ ' + esc(P.edit) + '</button></div>' +
+      (saved ? '<p class="sqg-msg ok">' + esc(L.saved) + '</p>' : '') +
+      '<div class="sqg-sec first">' + esc(U.id_t) + '</div><dl class="sqg-pv-l">' +
+      row(L.pseudo, esc(m.pseudo)) + row(L.prenom, esc(m.prenom)) + row(L.nom, esc(m.nom)) + '</dl>' +
+      '<div class="sqg-sec">' + esc(U.club_t) + '</div><dl class="sqg-pv-l">' +
+      row(L.club, esc(m.club)) + row(L.clubmail, m.club_email ? link('mailto:' + m.club_email, m.club_email) : '') + row(L.clubweb, m.club_site ? link(m.club_site) : '') +
+      row(L.pays, m.pays ? esc(paysName(m.pays)) : '') + row(L.langue, esc(LANGS[m.langue] || m.langue)) + '</dl>' +
+      (disc ? '<div class="sqg-sec">' + esc(U.disc_t) + '</div><p>' + disc + '</p>' : '') +
+      (prefs ? '<div class="sqg-sec">' + esc(U.pref_t) + '</div><p>' + prefs + '</p>' : '') +
+      '<style>.sqg-pv-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.4rem 1rem;margin:.2rem 0 .6rem}.sqg-pv-r dt{font-size:.8rem;color:var(--mut,#5b6675)}.sqg-pv-r dd{margin:0;font-weight:600;overflow-wrap:anywhere}' +
+      'dialog.sqg-dlg{width:min(760px,calc(100% - 1.5rem));max-height:calc(100vh - 2rem);border:0;border-radius:18px;padding:0;background:var(--bg,#eef1f4)}dialog.sqg-dlg::backdrop{background:rgba(15,20,28,.55)}' +
+      'dialog.sqg-dlg .sqg-card{margin:0;box-shadow:none}.sqg-dlg-x{position:sticky;top:.6rem;float:right;margin:.6rem .6rem 0 0;z-index:2}</style></div>';
+  }
+  function bindProfileView() {
+    var d = $('#sqg-pdlg'), b = $('#sqg-pedit'), x = $('#sqg-pclose'); if (!d || !b) return;
+    b.addEventListener('click', function () { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); var f = $('#f-pseudo'); if (f) f.focus(); });
+    if (x) x.addEventListener('click', function () { if (d.close) d.close(); else d.removeAttribute('open'); });
+    d.addEventListener('click', function (e) { if (e.target === d && d.close) d.close(); });
+  }
+
   function viewCompte() {
     render(header() + (membre ?
-      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a><div class="sqg-cta-h" style="flex-basis:100%;width:100%"><div id="sqg-stats"></div><div id="sqg-hist">' + esc(L.loading) + '</div></div></div>' : '') + profileForm(!membre) + (membre ?
+      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a><div class="sqg-cta-h" style="flex-basis:100%;width:100%"><div id="sqg-stats"></div><div id="sqg-hist">' + esc(L.loading) + '</div></div></div>' : '') + (membre ? profileView() + '<dialog id="sqg-pdlg" class="sqg-dlg" aria-label="' + esc(L.prof_t) + '"><button type="button" class="sqg-btn sec sqg-dlg-x" id="sqg-pclose">✕ ' + esc(PV().close) + '</button>' + profileForm(false) + '</dialog>' : profileForm(true)) + (membre ?
       '<div class="sqg-card"><h2>🗂️ ' + esc(L.data_t) + '</h2><p>' + esc(L.data_p) + '</p>' +
       '<div class="sqg-sub"><h3>' + esc(U.dl_t) + '</h3><p>' + esc(U.dl_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-txt">⬇ ' + esc(X.txt) + '</button><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(X.json) + '</button></div></div>' +
       '<div class="sqg-sub dz"><h3>' + esc(U.dz_t) + '</h3><p>' + esc(U.dz_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn danger" id="sqg-del">' + esc(L.del) + '</button><span id="sqg-dm" class="sqg-msg"></span></div></div></div>' : ''));
-    bindHeader(); bindProfile(viewCompte);
+    bindHeader(); bindProfile(viewCompte); bindProfileView();
     if (membre && $('#sqg-hist')) mountHist();
     if (OFF) { Array.prototype.forEach.call(root.querySelectorAll('#sqg-prof input,#sqg-prof select,#sqg-prof button,button[form=sqg-prof],#sqg-txt,#sqg-exp,#sqg-del'), function (x) { x.disabled = true; }); var pf = $('#sqg-prof'); if (pf) pf.insertAdjacentHTML('beforebegin', '<p class="sqg-msg ko">' + esc(K.off_prof) + '</p>'); }
     if (!membre) return;
