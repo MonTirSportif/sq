@@ -435,6 +435,6 @@ document.addEventListener('keydown', e => {
 });
 
 addEventListener('storage', e => { if (e.key === KEY) load(); });
-$('an-print').addEventListener('click', () => window.print());
+if ($('an-print')) $('an-print').addEventListener('click', () => window.print());
 load();
 })();
