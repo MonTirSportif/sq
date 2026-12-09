@@ -457,7 +457,10 @@
       var mine = q.filter(function (x) { return x._u === u.id; }), rest = q.filter(function (x) { return x._u !== u.id; });
       if (!mine.length) return 0;
       var rows = mine.map(function (x) { var o = Object.assign({}, x); delete o._q; delete o._u; return o; });
-      return sb.from('resultats').insert(rows).then(function (res) { if (res.error) return 0; ls(QK, rest.length ? rest : null); return mine.length; });
+      return sb.from('resultats').insert(rows).then(function (res) {
+        if (res.error && /lien_sq/.test((res.error.message || '') + (res.error.details || ''))) { rows.forEach(function (x) { x.lien_sq = null; }); return sb.from('resultats').insert(rows); }
+        return res;
+      }).then(function (res) { if (res.error) return 0; ls(QK, rest.length ? rest : null); return mine.length; });
     });
   }
   window.addEventListener('online', function () {
@@ -496,6 +499,10 @@
       .eq('nb_coups', row.nb_coups).eq('score', row.score).limit(1)).then(function (r) {
         if (r.data && r.data.length) { autoTell(A.dup, true); return; }
         sb.from('resultats').insert(row).then(function (r2) {
+          /* lien SQ refusé par la base (format ou longueur) : on garde le match sans son lien */
+          if (r2.error && row.lien_sq && /lien_sq/.test((r2.error.message || '') + (r2.error.details || ''))) { row.lien_sq = null; return sb.from('resultats').insert(row); }
+          return r2;
+        }).then(function (r2) {
           if (r2.error) { autoTell(L.err + errText(r2.error), false); return; }
           autoTell(A.ok, true); viewMatch();
         });

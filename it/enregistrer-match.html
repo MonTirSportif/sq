@@ -857,13 +857,14 @@ function sqImport(text){sqLastLink=null;
     .map(r=>({si:num(r['score (integer)']),sd:num(r['score (decimal)']),x:num(r['position x']),y:num(r['position y']),ts:num(r['timestamp'])}));
   const all=imp.map(r=>({e:/sight/i.test(r['serie type']||'')||/essai/i.test(r['serie']||''),s:num(r['serie']),o:num(r['impact order']),sd:num(r['score (decimal)']),x:num(r['position x']),y:num(r['position y']),ts:num(r['timestamp'])}));
   const t0=Math.min(...all.map(p=>p.ts).filter(v=>!isNaN(v)));
-  sqApply(shots,card,'il file SQ',all,isFinite(t0)?t0:undefined);
+  sqLastLink='';sqApply(shots,card,'il file SQ',all,isFinite(t0)?t0:undefined);
 }
 /* Lien de partage SQ (sqm.app) : données compressées (brotli) dans le paramètre s */
 let brP=null;function loadBrotli(){if(window.BrotliDecode)return Promise.resolve();if(brP)return brP;brP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='../js/brotli-decode.min.js';sc.onload=()=>ok();sc.onerror=()=>{brP=null;ko(new Error('brotli'))};document.head.appendChild(sc)});return brP}
-async function sqLinkImport(link){sqLastLink=String(link||'').trim();
+async function sqLinkImport(link){sqLastLink='';
   let s='';try{const u=new URL(link.trim());s=u.searchParams.get('s')||''}catch(e){const m=/[?&]s=([^&\s]+)/.exec(link);if(m)s=decodeURIComponent(m[1])}
   if(!s){flash('Link not recognised: paste the full SQ share link (https://sqm.app/s?s=…).');return}
+  sqLastLink='https://sqm.app/s?s='+s.replace(/ /g,'+');
   s=s.replace(/-/g,'+').replace(/_/g,'/').replace(/ /g,'+');while(s.length%4)s+='=';
   const bin=atob(s),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
   await loadBrotli();const b=window.BrotliDecode(u8);
@@ -1315,7 +1316,7 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.back");i
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 <script src="../js/vendor/supabase-2.120.0.js" defer></script>
-<script src="../js/sq-groupe.js?v=20261209pv" defer></script>
+<script src="../js/sq-groupe.js?v=20261209ls" defer></script>
 <script src="../js/share.js?v=20261207pt"></script>
 <script src="../js/sq-statut.js?v=20261208off" defer></script>
 <script defer="" src="../js/nav.js?v=20261208rc"></script>
