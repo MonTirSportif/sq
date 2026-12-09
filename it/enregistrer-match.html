@@ -833,7 +833,7 @@ let sqWin=null,sqLastLink=null;window.addEventListener('mts-sq-flash',e=>flash(e
 function sqApply(shots,card,src,all,start){
   if(!shots.length){flash('Nessun colpo di gara trovato (solo colpi di prova?).');return}
   let disc=sqDisc(card);
-  if(!disc){const cnt=shots.length,cur=DISC[M.disc];disc=(cur&&cur.n*cur.shots===cnt&&!M.sample)?M.disc:(cnt===60?(M.disc==='c10'?'c10':'p10'):M.disc)}
+  if(!disc){/* lien sans nom d'épreuve : on se fie à la taille des séries enregistrée par la cible */const cnt=shots.length,cur=DISC[M.disc],fq={},by={};(all||[]).filter(z=>!z.e).forEach(z=>{by[z.s]=(by[z.s]||0)+1});Object.values(by).forEach(v=>{fq[v]=(fq[v]||0)+1});const per=Object.keys(by).length>1?+Object.keys(fq).sort((a,b)=>fq[b]-fq[a])[0]:0;if(cur&&cur.n*cur.shots===cnt&&(!per||cur.shots===per)&&!M.sample)disc=M.disc;else if(per===5&&cnt===40)disc=M.disc==='vit10'?'vit10':'std10';else if(cnt===60||per===10)disc=M.disc==='c10'?'c10':'p10';else disc=M.disc}
   const D=DISC[disc]||DISC[M.disc];const N=D.n*D.shots;
   const dt=isNaN(shots[0].ts)?new Date():new Date(shots[0].ts);
   const iso=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
