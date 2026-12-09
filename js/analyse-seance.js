@@ -83,7 +83,10 @@ async function doSave(d) {
     const nb = Math.min(d.n, 120), sum = d.shots.slice(0, nb).reduce((x, y) => x + y.v, 0);
     const row = { jour: d.jour, type: 'entrainement', discipline: d.disc === 'c10' ? 'carabine_10m' : 'pistolet_10m', nb_coups: nb,
       score: d.dec ? Math.round(sum * 10) / 10 : Math.round(sum), decimal: d.dec, lien_sq: last.link };
-    const ex = await c.from('resultats').select('id').eq('membre_id', user.id).eq('lien_sq', last.link).limit(1);
+    /* la base n'accepte que les liens https://sqm.app/… de 6 000 caractères au plus : au-delà, la séance est gardée sans son lien */
+    if (!row.lien_sq || row.lien_sq.length > 6000 || row.lien_sq.indexOf('https://sqm.app/') !== 0) row.lien_sq = null;
+    const ex = row.lien_sq ? await c.from('resultats').select('id').eq('membre_id', user.id).eq('lien_sq', row.lien_sq).limit(1)
+      : await c.from('resultats').select('id').eq('membre_id', user.id).eq('jour', row.jour).eq('discipline', row.discipline).eq('nb_coups', row.nb_coups).eq('score', row.score).is('lien_sq', null).limit(1);
     if (ex.error) throw ex.error;
     let r;
     if (ex.data && ex.data.length) r = await c.from('resultats').update(row).eq('id', ex.data[0].id);

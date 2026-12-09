@@ -490,6 +490,7 @@
     if (!membre) { autoTell(A.prof, false); return; }
     var row = { jour: d.jour, type: 'entrainement', discipline: DMAP[d.disc] || 'autre', nb_coups: d.n, score: d.score, decimal: true,
       competition: null, notes: null, public: !!membre.classement_public, lien_sq: d.lien || null };
+    if (row.lien_sq && (row.lien_sq.length > 6000 || row.lien_sq.indexOf('https://sqm.app/') !== 0)) row.lien_sq = null;
     if (OFF || !navigator.onLine) {
       var q = ls(QK) || []; q.push(Object.assign({ _q: Date.now(), _u: user.id }, row)); ls(QK, q.slice(-200));
       autoTell(K.queued, true); return;
