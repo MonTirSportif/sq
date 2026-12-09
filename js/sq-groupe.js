@@ -283,8 +283,8 @@
   }
 
   function viewCompte() {
-    render(header() + profileForm(!membre) + (membre ?
-      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a></div>' +
+    render(header() + (membre ?
+      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a></div>' : '') + profileForm(!membre) + (membre ?
       '<div class="sqg-card"><h2>🗂️ ' + esc(L.data_t) + '</h2><p>' + esc(L.data_p) + '</p>' +
       '<div class="sqg-sub"><h3>' + esc(U.dl_t) + '</h3><p>' + esc(U.dl_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-txt">⬇ ' + esc(X.txt) + '</button><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(X.json) + '</button></div></div>' +
       '<div class="sqg-sub dz"><h3>' + esc(U.dz_t) + '</h3><p>' + esc(U.dz_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn danger" id="sqg-del">' + esc(L.del) + '</button><span id="sqg-dm" class="sqg-msg"></span></div></div></div>' : ''));
