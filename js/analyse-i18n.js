@@ -4,6 +4,15 @@
 (function () {
   var I = { en: 1, de: 2, es: 3, it: 4, pt: 5 }[(document.documentElement.lang || 'fr').slice(0, 2)] || 0;
   var R = [
+['Télécharger les coups (CSV)', 'Download the shots (CSV)', 'Schüsse herunterladen (CSV)', 'Descargar los disparos (CSV)', 'Scarica i colpi (CSV)', 'Descarregar os tiros (CSV)'],
+['Tir', 'Shot', 'Schuss', 'Disparo', 'Colpo', 'Tiro'],
+['Type', 'Type', 'Art', 'Tipo', 'Tipo', 'Tipo'],
+['Série', 'Series', 'Serie', 'Serie', 'Serie', 'Série'],
+['Valeur', 'Value', 'Wert', 'Valor', 'Valore', 'Valor'],
+['Distance au centre (mm)', 'Distance from centre (mm)', 'Abstand zur Mitte (mm)', 'Distancia al centro (mm)', 'Distanza dal centro (mm)', 'Distância ao centro (mm)'],
+['Temps depuis le tir précédent (s)', 'Time since previous shot (s)', 'Zeit seit dem vorigen Schuss (s)', 'Tiempo desde el disparo anterior (s)', 'Tempo dal colpo precedente (s)', 'Tempo desde o tiro anterior (s)'],
+['Heure', 'Time', 'Uhrzeit', 'Hora', 'Ora', 'Hora'],
+['Essai', 'Sighter', 'Probe', 'Ensayo', 'Prova', 'Ensaio'],
 ['{0} séries de {1}.', '{0} series of {1}.', '{0} Serien zu {1}.', '{0} series de {1}.', '{0} serie da {1}.', '{0} séries de {1}.'],
 ['{0} série de {1}.', '{0} series of {1}.', '{0} Serie zu {1}.', '{0} serie de {1}.', '{0} serie da {1}.', '{0} série de {1}.'],
 ['Chargement…', 'Loading…', 'Wird geladen…', 'Cargando…', 'Caricamento…', 'A carregar…'],

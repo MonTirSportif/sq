@@ -54,6 +54,7 @@ function show(scroll) {
   window.dispatchEvent(new StorageEvent('storage', { key: KEY }));
   const ess = all.length - match.length;
   msg(T('{0} coups de match lus depuis {1}', match.length, T(last.src)) + (ess ? ' ' + T(ess > 1 ? '(et {0} coups d’essai)' : '(et {0} coup d’essai)', ess) : '') + ` · ${D.label} · ` + T(n > 1 ? '{0} séries de {1}.' : '{0} série de {1}.', n, per));
+  csvBtn();
   remember(match, D, n);
   $('se-disc-row').hidden = false;
   if (scroll) $('an').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -63,6 +64,29 @@ function show(scroll) {
 /* ---------- Enregistrement dans le compte du groupe SQ Air (si le tireur est connecté) ---------- */
 const SB_URL = 'https://usubspvspiuqirugdurj.supabase.co', SB_KEY = 'sb_publishable_7ebnCy3RhxWwxb75Jo8YBw_7hDN-Fkw';
 let sb = null, saveT = 0;
+/* Export des coups lus (lien, QR code ou fichier) en CSV : un tir par ligne, essais compris. */
+function csvBtn() {
+  let b = $('se-csv');
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'se-csv'; b.style.cssText = 'margin:.6rem 0 0;display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line,#d5dbe3);background:var(--card,#fff);color:var(--txt,#1b2430);border-radius:12px;padding:.55rem .9rem;font:inherit;font-weight:600;cursor:pointer';
+    b.addEventListener('click', csvDownload); $('se-msg').insertAdjacentElement('afterend', b); }
+  b.textContent = '⬇ ' + T('Télécharger les coups (CSV)'); b.hidden = !(last && last.all && last.all.length);
+}
+function csvDownload() {
+  if (!last || !last.all) return;
+  const en = (document.documentElement.lang || 'fr').slice(0, 2) === 'en', num = v => { const t = String(Math.round(v * 1000) / 1000); return en ? t : t.replace('.', ','); };
+  const sers = [...new Set(last.all.filter(p => !p.e).map(p => p.s))];
+  const two = n => String(n).padStart(2, '0'), hm = ms => { const d = new Date(ms); return two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds()); };
+  const rows = [[T('Tir'), T('Type'), T('Série'), T('Valeur'), 'X (mm)', 'Y (mm)', T('Distance au centre (mm)'), T('Temps depuis le tir précédent (s)'), T('Heure')]];
+  let prev = last.start, n = 0;
+  for (const p of last.all) {
+    n++; const dt = p.ts && prev ? (p.ts - prev) / 1000 : ''; prev = p.ts || prev;
+    rows.push([n, p.e ? T('Essai') : T('Match'), p.e ? '' : sers.indexOf(p.s) + 1, num(p.sd), num(p.x), num(-p.y), num(Math.hypot(p.x, p.y)), dt === '' ? '' : num(dt), p.ts ? hm(p.ts) : '']);
+  }
+  const csv = '﻿' + rows.map(r => r.map(v => /[;"\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(';')).join('\r\n');
+  const d = new Date(last.start || Date.now()), name = 'SQ_' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '_' + two(d.getHours()) + two(d.getMinutes()) + '.csv';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
 function acct(html, cls) { const a = $('se-acct'); a.innerHTML = html; a.className = 'se-acct' + (cls ? ' ' + cls : ''); a.hidden = !html; }
 function client() {
   if (sb) return sb;
@@ -119,7 +143,7 @@ async function fromLink(link) {
   await loadBrotli(); const b = window.BrotliDecode(u8);
   const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
   /* Impacts de 13 octets, suivis de 3 octets de plus quand le bit 0x01 du drapeau est mis ; sinon impacts fixes de 16 octets. */
-  const sqParse=b=>{/* Format des liens SQ : l'en-tête n'a pas toujours la même longueur (22 octets dans les anciens liens, 27 dans les nouveaux). On essaie chaque longueur et chaque découpage (13 + 3 octets, ou 16 fixes) et on garde le plus vraisemblable. */const s24=o=>{let v=b[o]|(b[o+1]<<8)|(b[o+2]<<16);if(v&0x800000)v-=0x1000000;return v};let best=null;for(let H=16;H<=48&&H<b.length;H++)for(const m of [13,16]){const offs=[];let o=H;if(m===13){while(o+13<=b.length){offs.push(o);o+=13+((b[o]&1)?3:0)}if(o!==b.length)continue}else{if((b.length-H)%16)continue;for(;o+16<=b.length;o+=16)offs.push(o)}if(!offs.length)continue;let ok=0;for(const q of offs){if(b[q+6]<=109&&Math.abs(s24(q+7))<=100000&&Math.abs(s24(q+10))<=100000)ok++}const sc=ok/offs.length;if(!best||sc>best.sc+1e-9||(Math.abs(sc-best.sc)<1e-9&&offs.length>best.offs.length))best={sc,offs,H}}if(!best||best.sc<0.9)return null;const now=Date.now()/1000+172800,u32=k=>(b[k]|(b[k+1]<<8)|(b[k+2]<<16))+b[k+3]*16777216,okT=v=>v>1577836800&&v<now;let ts=0;if(best.H===22&&okT(u32(6)))ts=u32(6);else for(let k=0;k+4<=best.H;k++){const v=u32(k);if(okT(v)&&v>ts)ts=v}return {offs:best.offs,ts:(ts||now-172800)*1000}};
+  const sqParse=b=>{/* Format des liens SQ : l'en-tête n'a pas toujours la même longueur (14 octets quand le lien commence par la version 1, 22 avec la version 2). On essaie chaque longueur et chaque découpage (13 + 3 octets, ou 16 fixes) et on garde le plus vraisemblable. */const s24=o=>{let v=b[o]|(b[o+1]<<8)|(b[o+2]<<16);if(v&0x800000)v-=0x1000000;return v};let best=null;for(let H=12;H<=48&&H<b.length;H++)for(const m of [13,16]){const offs=[];let o=H;if(m===13){while(o+13<=b.length){offs.push(o);o+=13+((b[o]&1)?3:0)}if(o!==b.length)continue}else{if((b.length-H)%16)continue;for(;o+16<=b.length;o+=16)offs.push(o)}if(!offs.length)continue;let ok=0;for(const q of offs){if(b[q+6]<=109&&Math.abs(s24(q+7))<=100000&&Math.abs(s24(q+10))<=100000)ok++}const sc=ok/offs.length;if(!best||sc>best.sc+1e-9||(Math.abs(sc-best.sc)<1e-9&&offs.length>best.offs.length))best={sc,offs,H}}if(!best||best.sc<0.9)return null;const now=Date.now()/1000+172800,u32=k=>(b[k]|(b[k+1]<<8)|(b[k+2]<<16))+b[k+3]*16777216,okT=v=>v>1577836800&&v<now;let ts=0;if(best.H===22&&okT(u32(6)))ts=u32(6);else for(let k=0;k+4<=best.H;k++){const v=u32(k);if(okT(v)&&v>ts)ts=v}return {offs:best.offs,ts:(ts||now-172800)*1000}};
   const P = sqParse(b); if (!P) { msg(T('Lien SQ illisible ou incomplet : vérifiez que tout le lien a été copié.'), true); return; } const offs = P.offs;
   const start = P.ts; let t = start;
   const s24 = o => { let v = b[o] | (b[o + 1] << 8) | (b[o + 2] << 16); if (v & 0x800000) v -= 0x1000000; return v; };
@@ -189,7 +213,7 @@ function histSave(h) { try { localStorage.setItem(HK, JSON.stringify(h.slice(0, 
 function remember(match, D, n) {
   if (!last || !last.link) return;
   const tot = match.reduce((x, r) => x + (D.kind === 'dec' ? Math.round(r.sd * 10) / 10 : Math.min(Math.floor(r.sd + 1e-9), D.max)), 0);
-  const it = { link: last.link, at: last.start || Date.now(), card: last.card || '', disc: $('se-disc').value === 'auto' ? (sqDisc(last.card) || pref() || 'p10') : $('se-disc').value,
+  const it = { link: last.link, at: last.start || Date.now(), card: last.card || '', disc: $('se-disc').value === 'auto' ? (Object.keys(DISC).find(k => DISC[k] === D) || sqDisc(last.card) || pref() || 'p10') : $('se-disc').value,
     n: match.length, score: D.dec ? Math.round(tot * 10) / 10 : Math.round(tot), dec: D.dec, seen: Date.now() };
   histSave([it].concat(histAll().filter(x => x.link !== it.link)));
   histDraw();
