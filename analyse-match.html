@@ -531,7 +531,7 @@ html.an-lock{overflow:hidden}
   <div class="card blk" id="blkHist"><div class="blkhead" style="margin-top:8px"><h2 id="mes-matchs">Mes matchs</h2><a href="https://pistol.montirsportif.com/ma-progression.html" class="btn2 btnlink"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></svg><span>Ma progression</span></a></div>
     <style>.hdisc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.7rem 0 .2rem}.hdisc>span{font-weight:600;font-size:.9rem;margin-right:2px}#hDisc button{font:inherit;font-size:.85rem;min-height:34px!important;width:auto!important;padding:4px 12px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;cursor:pointer;box-shadow:none!important}.hdisc button small{color:var(--muted)}#hDisc button[aria-pressed="true"]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;font-weight:600}#hDisc button[aria-pressed="true"] small{color:#fff}@media print{.hdisc{display:none}}</style><div class="hdisc" id="hDisc" role="group" aria-label="Graphiques de la discipline" hidden></div>
     <svg id="prog" class="chart" viewBox="0 0 420 130" role="img" aria-label="Progression des totaux"></svg>
-    <div class="hist" id="hist"></div>
+    <style>.hmore{margin-top:4px}.hmore>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;font-weight:600;color:var(--accent)}.hmore>summary::-webkit-details-marker{display:none}.hmore>summary::after{content:none!important;display:none!important}.hmore>summary::before{content:"▸";transition:transform .15s}.hmore[open]>summary::before{transform:rotate(90deg)}@media print{.hmore>summary{display:none}}</style><div class="hist" id="hist"></div>
   </div>
   <div class="msg" id="msg" aria-live="polite"></div>
 </div></section>
@@ -858,6 +858,8 @@ function drawDist(){
 }
 
 /* ---------- Historique ---------- */
+let histOpen=false;
+function foldHist(a){return a[0]+(a.length>1?`<details class="hmore"${histOpen?' open':''}><summary>${(n=>n===1?`Voir l’autre match`:`Voir les ${n} autres matchs`)(a.length-1)}</summary>${a.slice(1).join('')}</details>`:'')}
 let hSel=null;
 function renderHist(){
   const list=H.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.saved-b.saved);
@@ -876,12 +878,13 @@ function renderHist(){
     prog.innerHTML=g;
   }
   const rec={};H.forEach(h=>{const k=key(h);if(h.complete&&(!rec[k]||h.tot>rec[k]))rec[k]=h.tot});
-  $('#hist').innerHTML=list.length?list.slice().reverse().map(h=>{const D=spec(h.disc,h.cat||'S1');
+  $('#hist').innerHTML=list.length?foldHist(list.slice().reverse().map(h=>{const D=spec(h.disc,h.cat||'S1');
     const isRec=h.complete&&rec[key(h)]===h.tot;
-    return `<div class="hrow"><div><div>${esc(h.name)||'Match'}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('fr-FR'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · incomplet'}</div></div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Ouvrir</button><button class="del" data-del="${h.saved}">Supprimer</button></div>`}).join('')
+    return `<div class="hrow"><div><div>${esc(h.name)||'Match'}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('fr-FR'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · incomplet'}</div></div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Ouvrir</button><button class="del" data-del="${h.saved}">Supprimer</button></div>`}))
     :'<p class="muted" style="margin:0">Aucun match enregistré.</p>';
 }
 $('#hDisc')&&$('#hDisc').addEventListener('click',e=>{const b=e.target.closest('[data-hk]');if(!b)return;const L0=H.slice();const kk=h=>{const D=spec(h.disc,h.cat||'S1');return D.code+'/'+D.n*D.shots};hSel={k:b.dataset.hk,m:kk(M)};renderHist()});
+$('#hist').addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('hmore'))histOpen=e.target.open},true);
 $('#hist').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]'),x=e.target.closest('[data-del]');
   if(o){const h=H.find(h=>String(h.saved)===o.dataset.open);if(h){M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,place:h.place,goal:h.goal,shots:h.shots.map(s=>({...s})),sample:false,from:h.saved};if(h.sqv)M.sqv=h.sqv;sel=null;save();syncMeta();buildPad();render();flash('Match ouvert : vos corrections seront enregistrées en touchant « Enregistrer ce match ».');window.scrollTo({top:0,behavior:'smooth'})}}
