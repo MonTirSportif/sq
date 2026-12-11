@@ -637,7 +637,7 @@ function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=de
   const curSer=sel!==null?Math.floor(sel/per):Math.min(D.n-1,Math.floor(n/per));
   $('#serTitle').textContent=S.complete&&sel===null?'Complete match':`Series ${curSer+1} of ${D.n}`;
   const ct=S.ser[curSer];
-  $('#serInfo').textContent=sel!==null?`Correcting shot ${sel%per+1}`:`${D.ph?D.ph[curSer]+' · ':''}${ct.shots.length}/${per} shots · ${fmt(ct.tot,D.dec)} pts`;
+  $('#serInfo').textContent=sel!==null?`Correcting shot ${sel%per+1}`:`${TYPN[M.type]?TYPN[M.type]+' · ':''}${D.ph?D.ph[curSer]+' · ':''}${ct.shots.length}/${per} shots · ${fmt(ct.tot,D.dec)} pts`;
   $('#clearSel').hidden=sel===null;
   $('#undo .lbl').textContent=sel!==null?'Cancel the correction':'Delete the last shot';
   renderPending();
