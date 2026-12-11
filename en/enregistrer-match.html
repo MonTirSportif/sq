@@ -291,8 +291,8 @@
 <header><div class="bar"><a aria-label="MonTirSportif SQ Air — home" class="logo" href="index.html"><img alt="My Sports Shooting – MonTirSportif" src="../img/logo-en.webp" width="961" height="449"/></a>
 <nav id="nav"><a href="index.html">Home</a><a href="outils-entrainement.html">Training tools</a><a href="tir-de-precision.html">Precision shooting</a><a href="jeux.html">Games</a><a href="suivi.html">Tracking</a><a href="annonce.html">Shot calling</a><a href="groupe-utilisateurs.html">Users group</a><a href="gerer-compte.html">My account</a><a href="enregistrer-match.html" class="on" style="--navc:#e0601f">Log a session</a><a href="a-propos.html">About</a></nav><button aria-label="Search the site" class="srch-btn" id="srch-btn" title="Search (/ key)" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" stroke-width="2.2"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.4" x1="15.5" x2="21" y1="15.5" y2="21"></line></svg><span>Search</span></button></div></header>
 <main class="view on" id="enregistrer-match" style="--acc:#e0601f">
-<div class="theme-head"><img class="th-illus" src="../img/illus/calendar-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← Back</a><div class="kicker">The SQ Air group</div><h1 id="fmTitle">My SQ matches</h1>
-<p class="lead">Bring in your match or training session from the SQ target: scan its QR code, open the exported file or paste the share link, and the sheet fills itself in. Each match is kept in “My matches” and saved to your SQ Air account; the match analysis then shows your statistics, your series, the position of your shots and your shot times.</p><nav class="somm" aria-label="Contents"><p class="somm-t">Contents</p><ul><li><a href="#import-the-scores">Import matches and training sessions</a></li><li><a href="#my-sheet">My sheet</a></li><li><a href="#my-matches">My matches</a></li><li><a href="#enregistrer">Save to my SQ Air account</a></li></ul></nav></div>
+<div class="theme-head"><img class="th-illus" src="../img/illus/calendar-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← Back</a><div class="kicker">The SQ group</div><h1 id="fmTitle">My SQ matches</h1>
+<p class="lead">Bring in your match or training session from the SQ target: scan its QR code, open the exported file or paste the share link, and the sheet fills itself in. Each match is kept in “My matches” and saved to your SQ account; the match analysis then shows your statistics, your series, the position of your shots and your shot times.</p><nav class="somm" aria-label="Contents"><p class="somm-t">Contents</p><ul><li><a href="#import-the-scores">Import matches and training sessions</a></li><li><a href="#my-sheet">My sheet</a></li><li><a href="#my-matches">My matches</a></li><li><a href="#enregistrer">Save to my SQ Air account</a></li></ul></nav></div>
 
 <section class="first" id="feuille">
 <style>#fm #blkStats{display:none!important}</style><div id="fm">
@@ -551,7 +551,7 @@ const fmt=(v,dec)=>v==null||isNaN(v)?'–':(dec?v.toFixed(1):String(Math.round(v
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- Méta ---------- */
-function syncTitle(){const D=d();$('#fmTitle').innerHTML=`My SQ matches<span class="code">${D.code} · ${esc(D.label)}</span>`;
+function syncTitle(){const D=d();$('#fmTitle').innerHTML=`My SQ matches`;
   $('#fmtInfo').innerHTML=`<b>${D.n*D.shots} shots</b> · ${D.n} series of ${D.shots} ${D.kind==='hit'?'targets':'shots'} · ${esc(CATN[M.cat||'S1'])}${D.warn?` · <span class="warn">${esc(D.warn)}</span>`:''}`;
   try{document.title=`My SQ matches · ${D.code} ${D.label}`}catch(e){}}
 const TYPN={entrainement:'Training',match:'Match'};
