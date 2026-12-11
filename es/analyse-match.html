@@ -277,7 +277,8 @@ html.an-lock{overflow:hidden}
 <div class="sqa-pane" hidden="" id="stSq"></div>
 </div>
   <div class="card blk" id="blkHist"><div class="blkhead" style="margin-top:8px"><h2 id="mis-matches">Mis matches</h2><a class="btn2 btnlink" href="https://pistol.montirsportif.com/es/ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>Mi progresión</span></a></div>
-<svg aria-label="Progresión de los totales" class="chart" id="prog" role="img" viewbox="0 0 420 130"></svg>
+<style>.hdisc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.7rem 0 .2rem}.hdisc>span{font-weight:600;font-size:.9rem;margin-right:2px}#hDisc button{font:inherit;font-size:.85rem;min-height:34px!important;width:auto!important;padding:4px 12px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;cursor:pointer;box-shadow:none!important}.hdisc button small{color:var(--muted)}#hDisc button[aria-pressed="true"]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;font-weight:600}#hDisc button[aria-pressed="true"] small{color:#fff}@media print{.hdisc{display:none}}</style><div class="hdisc" id="hDisc" role="group" aria-label="Gráficos de la disciplina" hidden></div>
+    <svg aria-label="Progresión de los totales" class="chart" id="prog" role="img" viewbox="0 0 420 130"></svg>
 <div class="hist" id="hist"></div>
 </div>
 <div aria-live="polite" class="msg" id="msg"></div>
@@ -605,14 +606,15 @@ function drawDist(){
 }
 
 /* ---------- Historique ---------- */
+let hSel=null;
 function renderHist(){
   const list=H.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.saved-b.saved);
-  const key=h=>{const D=spec(h.disc,h.cat||'S1');return D.code+'/'+D.n*D.shots};const curKey=key(M);
-  const same=list.filter(h=>key(h)===curKey);
+  const key=h=>{const D=spec(h.disc,h.cat||'S1');return D.code+'/'+D.n*D.shots};
+  const kM=key(M),keys=[];list.slice().reverse().forEach(h=>{const k=key(h);if(!keys.includes(k))keys.push(k)});const curKey=hSel&&hSel.m===kM&&keys.includes(hSel.k)?hSel.k:(keys.includes(kM)||!keys.length?kM:keys[0]);const hs=list.find(h=>key(h)===curKey),SD=hs?spec(hs.disc,hs.cat||'S1'):d();const same=list.filter(h=>key(h)===curKey);{const hd=$('#hDisc');if(hd){hd.hidden=!keys.length;hd.innerHTML=keys.length?`<span>Gráficos de la disciplina:</span>`+keys.map(k=>{const h0=list.find(h=>key(h)===k),D=spec(h0.disc,h0.cat||'S1'),n=list.filter(h=>key(h)===k).length;return `<button type="button" data-hk="${k}" aria-pressed="${k===curKey}" title="${esc(D.code)}">${esc(D.label)} · ${D.n*D.shots} disparos <small>(${n})</small></button>`}).join(''):''}}
   const prog=$('#prog'),W=420,Hh=130;
   if(same.length<2){prog.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="${css('--muted')}" font-size="13">${same.length?'Save a second match to see your progress.':'Save your matches to follow your progress.'}</text>`}
   else{
-    const D=d(),v=same.map(h=>h.tot),lo=Math.min(...v),hi=Math.max(...v),pad=Math.max(1,(hi-lo)*0.2);
+    const D=SD,v=same.map(h=>h.tot),lo=Math.min(...v),hi=Math.max(...v),pad=Math.max(1,(hi-lo)*0.2);
     const L=36,R=14,T=16,B=22,x=i=>L+(W-L-R)*i/(same.length-1),y=t=>T+(Hh-T-B)*(1-(t-(lo-pad))/((hi+pad)-(lo-pad)));
     let g='';[lo,hi].forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="${css('--line')}"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="10" fill="${css('--muted')}">${fmt(t,D.dec)}</text>`});
     g+=`<polyline points="${same.map((h,i)=>x(i)+','+y(h.tot)).join(' ')}" fill="none" stroke="${css('--accent')}" stroke-width="2"/>`;
@@ -627,6 +629,7 @@ function renderHist(){
     return `<div class="hrow"><div><div>${esc(h.name)||'Match'}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('es-ES'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · incomplete'}</div></div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Abrir</button><button class="del" data-del="${h.saved}">Borrar</button></div>`}).join('')
     :'<p class="muted" style="margin:0">No hay matches guardados.</p>';
 }
+$('#hDisc')&&$('#hDisc').addEventListener('click',e=>{const b=e.target.closest('[data-hk]');if(!b)return;const L0=H.slice();const kk=h=>{const D=spec(h.disc,h.cat||'S1');return D.code+'/'+D.n*D.shots};hSel={k:b.dataset.hk,m:kk(M)};renderHist()});
 $('#hist').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]'),x=e.target.closest('[data-del]');
   if(o){const h=H.find(h=>String(h.saved)===o.dataset.open);if(h){M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,place:h.place,goal:h.goal,shots:h.shots.map(s=>({...s})),sample:false,from:h.saved};if(h.sqv)M.sqv=h.sqv;sel=null;save();syncMeta();buildPad();render();flash('Match abierto: tus correcciones se guardarán al tocar «Guardar este match».');window.scrollTo({top:0,behavior:'smooth'})}}
