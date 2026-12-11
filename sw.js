@@ -12,7 +12,7 @@ var PRECACHE = [
   "analyse-match.html",
   "gerer-compte.html",
   "js/vendor/supabase-2.120.0.js",
-  "js/sq-groupe.js?v=20261209ln",
+  "js/sq-groupe.js?v=20261211type",
   "js/sq-clubs.js?v=20261209al",
   "js/clubs-fftir.js?v=20261209cp",
   "en/gerer-compte.html",
