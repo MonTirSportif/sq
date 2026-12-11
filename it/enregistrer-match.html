@@ -369,6 +369,7 @@
 <!-- 2. Afficher les scores -->
 <div aria-label="Inserimento" class="card blk" id="blkShow">
 <div class="blkhead"><h2 id="la-mia-scheda"><span class="num">2</span>La mia scheda</h2></div>
+      <div class="mtype" style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.1rem 0 .7rem"><label for="mType" style="font-weight:600">Tipo</label><select id="mType" style="font:inherit;padding:.35rem .6rem;border-radius:8px;border:1px solid #c9d2dc;background:#fff"><option value="entrainement">Allenamento</option><option value="match">Gara</option></select></div>
       <p id="sqLinkP" hidden style="margin:.2rem 0 .6rem;font-size:.9rem;overflow-wrap:anywhere">🔗 Link del codice QR SQ : <a id="sqLinkA" href="#" target="_blank" rel="noopener" style="color:#08705F;font-weight:600"></a></p>
 <div class="serhead"><div><b id="serTitle">Serie 1</b> <span class="muted" id="serInfo"></span></div>
 <button aria-pressed="false" class="loupebtn" id="loupe"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10" cy="10" fill="none" r="6.5" stroke="currentColor" stroke-width="2.4"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.6" x1="15" x2="21" y1="15" y2="21"></line></svg> Zoom</button></div>
@@ -554,7 +555,11 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 function syncTitle(){const D=d();$('#fmTitle').innerHTML=`Le gare SQ<span class="code">${D.code} · ${esc(D.label)}</span>`;
   $('#fmtInfo').innerHTML=`<b>${D.n*D.shots} colpi</b> · ${D.n} serie di ${D.shots} ${D.kind==='hit'?'bersagli':'colpi'} · ${esc(CATN[M.cat||'S1'])}${D.warn?` · <span class="warn">${esc(D.warn)}</span>`:''}`;
   try{document.title=`Le gare SQ · ${D.code} ${D.label}`}catch(e){}}
-function syncMeta(){$('#disc').value=M.disc;$('#cat').value=M.cat||'S1';syncTitle();$('#mDate').value=M.date||'';$('#mName').value=M.name||'';$('#sampleNote').hidden=!M.sample}
+const TYPN={entrainement:'Allenamento',match:'Gara'};
+function syncMeta(){$('#disc').value=M.disc;$('#cat').value=M.cat||'S1';syncTitle();$('#mDate').value=M.date||'';$('#mName').value=M.name||'';$('#mType').value=M.type||'entrainement';$('#sampleNote').hidden=!M.sample}
+$('#mType').addEventListener('change',e=>{M.type=e.target.value;save();render();
+  /* le résultat déjà enregistré dans le compte SQ Air prend le nouveau type */
+  try{if(M.shots.length&&!M.sample)window.dispatchEvent(new CustomEvent('mts-sq-type',{detail:{type:M.type,jour:M.date,disc:M.disc,n:Math.min(M.shots.length,N()),lien:(M.sqv&&M.sqv.link)||null}}))}catch(x){}});
 [['mDate','date'],['mName','name']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{M[k]=e.target.value;save();render()}));
 $('#cat').addEventListener('change',e=>{
   M.cat=e.target.value;store.set('mts-solo-cat',M.cat);
@@ -796,17 +801,17 @@ function renderHist(){
   const rec={};H.forEach(h=>{const k=key(h);if(h.complete&&(!rec[k]||h.tot>rec[k]))rec[k]=h.tot});
   $('#hist').innerHTML=list.length?list.slice().reverse().map(h=>{const D=spec(h.disc,h.cat||'S1');
     const isRec=h.complete&&rec[key(h)]===h.tot;
-    return `<div class="hrow"><div><div>${esc(h.name)||'Match'}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('it-IT'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · incomplete'}</div></div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Apri</button><button class="del" data-del="${h.saved}">Elimina</button></div>`}).join('')
+    return `<div class="hrow"><div><div>${esc(h.name)||'Match'}${TYPN[h.type]?` <span class="pill">${TYPN[h.type]}</span>`:''}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('it-IT'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · incomplete'}</div>${h.sqv&&/^https:\/\/sqm\.app\//.test(h.sqv.link||'')?`<div><a class="sqlk" href="${esc(h.sqv.link)}" target="_blank" rel="noopener" title="Apri la gara del bersaglio SQ in una nuova scheda" style="color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none">🔗 Link SQ ↗</a></div>`:''}</div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Apri</button><button class="del" data-del="${h.saved}">Elimina</button></div>`}).join('')
     :'<p class="muted" style="margin:0">Nessuna gara salvata.</p>';
 }
 $('#hist').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]'),x=e.target.closest('[data-del]');
-  if(o){const h=H.find(h=>String(h.saved)===o.dataset.open);if(h){M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,place:h.place,goal:h.goal,shots:h.shots.map(s=>({...s})),sample:false,from:h.saved};if(h.sqv)M.sqv=h.sqv;sel=null;save();syncMeta();buildPad();render();flash('Gara aperta: le tue correzioni saranno salvate quando tocchi “Salva questa gara”.');window.scrollTo({top:0,behavior:'smooth'})}}
+  if(o){const h=H.find(h=>String(h.saved)===o.dataset.open);if(h){M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,type:h.type||'entrainement',place:h.place,goal:h.goal,shots:h.shots.map(s=>({...s})),sample:false,from:h.saved};if(h.sqv)M.sqv=h.sqv;sel=null;save();syncMeta();buildPad();render();flash('Gara aperta: le tue correzioni saranno salvate quando tocchi “Salva questa gara”.');window.scrollTo({top:0,behavior:'smooth'})}}
   if(x){if(x.dataset.armed!=='1'){x.dataset.armed='1';x.textContent='Conferma';setTimeout(()=>{if(x.isConnected){x.dataset.armed='';x.textContent='Elimina'}},3000);return}
     H=H.filter(h=>String(h.saved)!==x.dataset.del);store.set('mts-solo-hist',H);renderHist()}
 });
 function saveMatch(){
-  const S=stats(M);const rec={cat:M.cat||'S1',disc:M.disc,date:M.date,name:M.name,place:M.place,goal:M.goal,shots:M.shots.map(s=>({...s})),tot:S.tot,complete:S.complete,saved:M.from||Date.now()};if(M.sqv)rec.sqv=M.sqv;
+  const S=stats(M);const rec={cat:M.cat||'S1',disc:M.disc,date:M.date,name:M.name,type:M.type||'entrainement',place:M.place,goal:M.goal,shots:M.shots.map(s=>({...s})),tot:S.tot,complete:S.complete,saved:M.from||Date.now()};if(M.sqv)rec.sqv=M.sqv;
   const i=H.findIndex(h=>h.saved===rec.saved);if(i>=0)H[i]=rec;else H.push(rec);
   M.from=rec.saved;M.sample=false;store.set('mts-solo-hist',H);save();render();
 }
@@ -818,7 +823,7 @@ let newArmed=false;
 $('#newM').addEventListener('click',()=>{
   if(M.shots.length&&!M.from&&!M.sample&&!newArmed){newArmed=true;$('#newM .lbl').textContent='Cancellare senza salvare?';$('#newM').classList.add('warn');setTimeout(()=>{newArmed=false;$('#newM .lbl').textContent='Nuova gara';$('#newM').classList.remove('warn')},4000);return}
   newArmed=false;$('#newM .lbl').textContent='Nuova gara';$('#newM').classList.remove('warn');
-  M={cat:M.cat||'S1',disc:wantDisc||M.disc,date:today(),name:'',shots:[],sample:false};wantDisc=null;sel=null;buildPad();pendingInt=null;save();syncMeta();render();flash('Nuova gara pronta.');
+  M={cat:M.cat||'S1',type:M.type||'entrainement',disc:wantDisc||M.disc,date:today(),name:'',shots:[],sample:false};wantDisc=null;sel=null;buildPad();pendingInt=null;save();syncMeta();render();flash('Nuova gara pronta.');
 });
 
 /* ---------- Import d'un export SQ (Sport Quantum, CSV) ---------- */
@@ -841,7 +846,7 @@ function sqApply(shots,card,src,all,start){
     if(D.kind==='dec')return{v:isNaN(r.sd)?r.si:Math.round(r.sd*10)/10,x:0};
     let mx=0;if(disc==='p10'&&r.si===10&&!isNaN(r.x)&&!isNaN(r.y)&&Math.hypot(r.x,r.y)<=4.75)mx=1;
     return{v:Math.min(isNaN(r.si)?0:r.si,D.max),x:mx}});
-  M={cat:M.cat||'S1',disc:disc,date:iso,name:'Importa SQ'+(card?' · '+card:''),place:'',shots:list,sample:false};
+  M={cat:M.cat||'S1',type:M.type||'entrainement',disc:disc,date:iso,name:'Importa SQ'+(card?' · '+card:''),place:'',shots:list,sample:false};
   wantDisc=null;sel=null;pendingInt=null;buildPad();save();syncMeta();render();
   if(all&&all.length){const xr=disc==='p10'?4.75:-1;
     const view={disc:disc,card:card||D.label,start:start||(isNaN(shots[0].ts)?Date.now():shots[0].ts),
@@ -851,10 +856,10 @@ function sqApply(shots,card,src,all,start){
   /* Enregistrement automatique dans « Mes matchs ». Si la même séance SQ (même épreuve, même heure de début)
      est déjà enregistrée, on met à jour ce match au lieu d'en créer un doublon. */
   const st=M.sqv&&M.sqv.start;const dup=st?H.find(h=>h.disc===M.disc&&h.sqv&&h.sqv.start===st):null;
-  if(dup){M.from=dup.saved;if(dup.name)M.name=dup.name;if(dup.place)M.place=dup.place;if(dup.cat)M.cat=dup.cat;if(dup.goal)M.goal=dup.goal;syncMeta()}
+  if(dup){M.from=dup.saved;if(dup.name)M.name=dup.name;if(dup.place)M.place=dup.place;if(dup.cat)M.cat=dup.cat;if(dup.type)M.type=dup.type;if(dup.goal)M.goal=dup.goal;syncMeta()}
   saveMatch();
   const extra=shots.length>N?` (${shots.length-N} colpi in eccesso ignorati)`:'';
-  flash(`${list.length} colpi importati da ${src}${extra} e ${dup?'aggiornati':'salvati'} in «Le mie gare».`);try{const sdt=shots.slice(0,N).reduce((a,r)=>a+(isNaN(r.sd)?(isNaN(r.si)?0:r.si):r.sd),0);window.dispatchEvent(new CustomEvent('mts-sq-import',{detail:{jour:M.date,disc:M.disc,n:list.length,score:Math.round(sdt*10)/10,lien:sqLastLink,start:(M.sqv&&M.sqv.start)||null}}))}catch(e){}
+  flash(`${list.length} colpi importati da ${src}${extra} e ${dup?'aggiornati':'salvati'} in «Le mie gare».`);try{const sdt=shots.slice(0,N).reduce((a,r)=>a+(isNaN(r.sd)?(isNaN(r.si)?0:r.si):r.sd),0);window.dispatchEvent(new CustomEvent('mts-sq-import',{detail:{type:M.type||'entrainement',jour:M.date,disc:M.disc,n:list.length,score:Math.round(sdt*10)/10,lien:sqLastLink,start:(M.sqv&&M.sqv.start)||null}}))}catch(e){}
 }
 function sqImport(text){sqLastLink=null;
   const lines=text.replace(/^﻿/,'').split(/\r?\n/).filter(l=>l.trim());
@@ -964,7 +969,7 @@ $('#shareM').addEventListener('click',async()=>{
 });
 /* ---------- L'analyse (nouvelle fenêtre, mise à jour en direct) ---------- */
 let anaOn=false;
-function anaPayload(){const D=d();return{v:1,name:M.name||'',date:M.date||'',place:M.place||'',cat:CATN[M.cat||'S1'],code:D.code,label:D.label,disc:M.disc,n:D.n,per:D.shots,dec:!!D.dec,mouche:!!D.mouche,kind:D.kind,ph:D.ph||null,max:D.max,shots:M.shots,sqv:M.sqv||null,sample:!!M.sample,at:Date.now()}}
+function anaPayload(){const D=d();return{v:1,name:M.name||'',type:M.type==='match'?'comp':'ent',date:M.date||'',place:M.place||'',cat:CATN[M.cat||'S1'],code:D.code,label:D.label,disc:M.disc,n:D.n,per:D.shots,dec:!!D.dec,mouche:!!D.mouche,kind:D.kind,ph:D.ph||null,max:D.max,shots:M.shots,sqv:M.sqv||null,sample:!!M.sample,at:Date.now()}}
 $('#anaM').addEventListener('click',()=>{
   if(!M.shots.length){flash('Inserisci almeno un colpo prima di aprire l’analisi.');return}
   anaOn=true;store.set('mts-analyse-match',anaPayload());
@@ -1087,8 +1092,8 @@ async function buildPDF(){
   doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(27,36,48);doc.text('Le gare SQ',mL,y+4);
   doc.setFontSize(11);doc.setTextColor(229,71,61);doc.text(pdfTxt(`${D.code} · ${D.label}`),mL,y+11);
   y+=20;doc.setFont('helvetica','normal');doc.setTextColor(60,70,85);doc.setFontSize(10);
-  const meta=[['Gara o seduta',M.name||'-'],['Categoria',CATN[M.cat||'S1']],['Data',M.date?new Date(M.date).toLocaleDateString('it-IT'):'-'],['Formato',`${N()} colpi · ${D.n} serie di ${per}`]];
-  const colW=cw/4;meta.forEach((m,i)=>{doc.setFontSize(8);doc.setTextColor(110,120,135);doc.text(pdfTxt(m[0].toUpperCase()),mL+i*colW,y);doc.setFontSize(10.5);doc.setTextColor(27,36,48);doc.text(doc.splitTextToSize(pdfTxt(m[1]),colW-3).slice(0,2),mL+i*colW,y+5)});
+  const meta=[['Gara o seduta',M.name||'-'],['Tipo',TYPN[M.type||'entrainement']],['Categoria',CATN[M.cat||'S1']],['Data',M.date?new Date(M.date).toLocaleDateString('it-IT'):'-'],['Formato',`${N()} colpi · ${D.n} serie di ${per}`]];
+  const colW=cw/meta.length;meta.forEach((m,i)=>{doc.setFontSize(8);doc.setTextColor(110,120,135);doc.text(pdfTxt(m[0].toUpperCase()),mL+i*colW,y);doc.setFontSize(10.5);doc.setTextColor(27,36,48);doc.text(doc.splitTextToSize(pdfTxt(m[1]),colW-3).slice(0,2),mL+i*colW,y+5)});
   y+=15;doc.setFontSize(9);doc.setTextColor(110,120,135);doc.text('Tiratore:',mL,y);doc.text('Club:',mL+cw/2,y);doc.setDrawColor(190,198,210);doc.line(mL+14,y+0.6,mL+cw/2-6,y+0.6);doc.line(mL+cw/2+11,y+0.6,mL+cw,y+0.6);
   y+=8;
   // tableau des séries
@@ -1338,7 +1343,7 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.back");i
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 <script src="../js/vendor/supabase-2.120.0.js" defer></script>
-<script src="../js/sq-groupe.js?v=20261209lnk" defer></script>
+<script src="../js/sq-groupe.js?v=20261211type" defer></script>
 <script src="../js/share.js?v=20261207pt"></script>
 <script src="../js/sq-statut.js?v=20261208off" defer></script>
 <script defer="" src="../js/nav.js?v=20261208rc"></script>

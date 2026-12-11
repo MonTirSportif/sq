@@ -419,6 +419,12 @@
       var c = [h.join(';')].concat(rows.map(function (x) { return [x.jour, x.type, x.discipline, x.nb_coups, String(x.score).replace('.', ','), x.decimal ? 'oui' : 'non', x.competition || '', (x.notes || '').replace(/[\r\n;]+/g, ' '), fixSq(x.lien_sq || '')].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';'); }));
       download('mes-resultats-sq-air.csv', '﻿' + c.join('\r\n'), 'text/csv;charset=utf-8');
     });
+    var OPENSQ = { fr: 'Ouvrir le match SQ dans un nouvel onglet', en: 'Open the SQ match in a new tab', de: 'SQ-Wettkampf in neuem Tab öffnen', es: 'Abrir el match SQ en una pestaña nueva', it: 'Apri la gara SQ in una nuova scheda', pt: 'Abrir a prova SQ num novo separador' };
+    function sqLink(x) {
+      if (!x.lien_sq || x.lien_sq.indexOf('https://sqm.app/') !== 0) return '';
+      var t = OPENSQ[LANG] || OPENSQ.fr;
+      return ' <a class="sqg-ana" href="' + esc(fixSq(x.lien_sq)) + '" target="_blank" rel="noopener" title="' + esc(t) + '" aria-label="' + esc(t) + '" style="text-decoration:none">🔗</a>';
+    }
     function anaLink(x) {
       if (!x.lien_sq) return '';
       var q = ''; try { q = (new URL(x.lien_sq).searchParams.get('s') || '').replace(/ /g, '+'); } catch (e) {}
@@ -445,7 +451,7 @@
         }).join('') + '</div>';
         $('#sqg-hist').innerHTML = '<table class="sqg-tbl"><thead><tr><th>' + esc(L.jour) + '</th><th>' + esc(L.type) + '</th><th>' + esc(L.discipline) + '</th><th class="hide-s">' + esc(L.coups) + '</th><th>' + esc(L.score) + '</th><th class="hide-s">' + esc(L.compet).replace(/\s*\(.*\)/, '') + '</th><th></th></tr></thead><tbody>' +
           rows.map(function (x) {
-            return '<tr' + (x._q ? ' class="pend"' : '') + '><td>' + esc(fmtDate(x.jour)) + (x._q ? '<br><span class="sqg-pend">⏳ ' + esc(K.pending) + '</span>' : '') + '</td><td>' + esc(x.type === 'match' ? L.match : L.entr) + '</td><td>' + esc(DLAB[x.discipline] || x.discipline) + '</td><td class="hide-s">' + x.nb_coups + '</td><td class="n">' + (+x.score).toFixed(x.decimal ? 1 : 0) + anaLink(x) +
+            return '<tr' + (x._q ? ' class="pend"' : '') + '><td>' + esc(fmtDate(x.jour)) + (x._q ? '<br><span class="sqg-pend">⏳ ' + esc(K.pending) + '</span>' : '') + '</td><td>' + esc(x.type === 'match' ? L.match : L.entr) + '</td><td>' + esc(DLAB[x.discipline] || x.discipline) + '</td><td class="hide-s">' + x.nb_coups + '</td><td class="n">' + (+x.score).toFixed(x.decimal ? 1 : 0) + anaLink(x) + sqLink(x) +
               '</td><td class="hide-s">' + esc(x.competition || '') + '</td><td>' + (x._q ? '' : '<button type="button" class="sqg-x" data-id="' + x.id + '" title="' + esc(L.delr) + '" aria-label="' + esc(L.delr) + '">✕</button>') + '</td></tr>';
           }).join('') + '</tbody></table>';
     }
@@ -491,11 +497,29 @@
     msg(b, text, ok);
     window.dispatchEvent(new CustomEvent('mts-sq-flash', { detail: text }));
   }
+  /* Type changé dans « Ma feuille » : le résultat déjà enregistré dans le compte prend le nouveau type.
+     Si la base refuse la modification, on remplace le résultat par une copie au bon type. */
+  if (PAGE === 'match') window.addEventListener('mts-sq-type', function (e) {
+    var d = e.detail || {}, type = d.type === 'match' ? 'match' : 'entrainement';
+    if (!user || !membre || OFF || !navigator.onLine || !d.jour) return;
+    function find(q) { return d.lien ? q.eq('lien_sq', d.lien) : q.eq('jour', d.jour).eq('discipline', DMAP[d.disc] || 'autre').eq('nb_coups', d.n); }
+    find(sb.from('resultats').update({ type: type }).eq('membre_id', user.id).neq('type', type)).select('id').then(function (r) {
+      if (!r.error && r.data && r.data.length) { viewMatch(); return; }
+      find(sb.from('resultats').select('*').eq('membre_id', user.id).neq('type', type)).limit(1).then(function (s) {
+        var old = s.data && s.data[0]; if (!old) return;
+        var row = Object.assign({}, old, { type: type }); delete row.id; delete row.created_at;
+        sb.from('resultats').insert(row).then(function (i) {
+          if (i.error) return;
+          sb.from('resultats').delete().eq('id', old.id).eq('membre_id', user.id).then(function () { viewMatch(); });
+        });
+      });
+    });
+  });
   if (PAGE === 'match') window.addEventListener('mts-sq-import', function (e) {
     var d = e.detail || {}, A = AUTO[LANG] || AUTO.fr;
     if (!user) { autoTell(A.login, false); return; }
     if (!membre) { autoTell(A.prof, false); return; }
-    var row = { jour: d.jour, type: 'entrainement', discipline: DMAP[d.disc] || 'autre', nb_coups: d.n, score: d.score, decimal: true,
+    var row = { jour: d.jour, type: d.type === 'match' ? 'match' : 'entrainement', discipline: DMAP[d.disc] || 'autre', nb_coups: d.n, score: d.score, decimal: true,
       competition: null, notes: null, public: !!membre.classement_public, lien_sq: d.lien || null };
     if (row.lien_sq && (row.lien_sq.length > 6000 || row.lien_sq.indexOf('https://sqm.app/') !== 0)) row.lien_sq = null;
     if (OFF || !navigator.onLine) {
