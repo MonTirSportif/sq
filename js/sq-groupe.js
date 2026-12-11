@@ -335,7 +335,7 @@
 
   function viewCompte() {
     render(header() + (membre ?
-      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a><div class="sqg-cta-h" style="flex-basis:100%;width:100%"><div id="sqg-stats"></div><div id="sqg-hist">' + esc(L.loading) + '</div></div></div>' : '') + (membre ? profileView() + '<dialog id="sqg-pdlg" class="sqg-dlg" aria-label="' + esc(L.prof_t) + '"><button type="button" class="sqg-btn sec sqg-dlg-x" id="sqg-pclose">✕ ' + esc(PV().close) + '</button>' + profileForm(false) + '</dialog>' : profileForm(true)) + (membre ?
+      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a><div class="sqg-cta-h" style="flex-basis:100%;width:100%"><div class="sqg-row" style="margin:0;justify-content:flex-end"><button type="button" class="sqg-btn sec" id="sqg-csv">⬇ ' + esc(L.csv) + '</button></div><div id="sqg-stats"></div><div id="sqg-hist">' + esc(L.loading) + '</div></div></div>' : '') + (membre ? profileView() + '<dialog id="sqg-pdlg" class="sqg-dlg" aria-label="' + esc(L.prof_t) + '"><button type="button" class="sqg-btn sec sqg-dlg-x" id="sqg-pclose">✕ ' + esc(PV().close) + '</button>' + profileForm(false) + '</dialog>' : profileForm(true)) + (membre ?
       '<div class="sqg-card"><h2>🗂️ ' + esc(L.data_t) + '</h2><p>' + esc(L.data_p) + '</p>' +
       '<div class="sqg-sub"><h3>' + esc(U.dl_t) + '</h3><p>' + esc(U.dl_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-txt">⬇ ' + esc(X.txt) + '</button><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(X.json) + '</button></div></div>' +
       '<div class="sqg-sub dz"><h3>' + esc(U.dz_t) + '</h3><p>' + esc(U.dz_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn danger" id="sqg-del">' + esc(L.del) + '</button><span id="sqg-dm" class="sqg-msg"></span></div></div></div>' : ''));
@@ -391,7 +391,6 @@
     var today = new Date(); var iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     var d0 = (membre.disciplines && membre.disciplines[0]) || 'pistolet_10m';
     render(header() +
-      '<div class="sqg-card"><div class="sqg-row" style="margin:0"><h2 style="margin:0">' + esc(L.hist_t) + '</h2><span class="sqg-sp"></span><button type="button" class="sqg-btn sec" id="sqg-csv">⬇ ' + esc(L.csv) + '</button></div><div id="sqg-stats"></div><div id="sqg-hist">' + esc(L.loading) + '</div></div>' +
       '<p><a href="' + BASE + 'gerer-compte.html">' + esc(L.go_prof) + '</a></p>');
     bindHeader();
     if ($('#r-dec')) $('#r-dec').addEventListener('change', function () { $('#r-score').step = this.checked ? '0.1' : '1'; });
@@ -402,14 +401,13 @@
         competition: $('#r-comp').value.trim() || null, notes: $('#r-notes').value.trim() || null, public: !!($('#r-pub') && $('#r-pub').checked) };
       if (OFF || !navigator.onLine) {
         var q = ls(QK) || []; q.push(Object.assign({ _q: Date.now(), _u: user.id }, row)); ls(QK, q.slice(-200));
-        msg(rm, K.queued, true); $('#r-score').value = ''; $('#r-comp').value = ''; $('#r-notes').value = ''; loadHist(); return;
+        msg(rm, K.queued, true); $('#r-score').value = ''; $('#r-comp').value = ''; $('#r-notes').value = ''; return;
       }
       sb.from('resultats').insert(row).then(function (r) {
         if (r.error) { msg(rm, L.err + errText(r.error)); return; }
-        msg(rm, L.added, true); $('#r-score').value = ''; $('#r-comp').value = ''; $('#r-notes').value = ''; loadHist();
+        msg(rm, L.added, true); $('#r-score').value = ''; $('#r-comp').value = ''; $('#r-notes').value = '';
       });
     });
-    mountHist();
   }
 
   function mountHist() {
