@@ -648,7 +648,7 @@ function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=de
   $('#tReg').textContent=S.best&&S.worst?fmt(S.best.tot-S.worst.tot,D.dec):'–';
   $('#tSdShot').textContent=D.kind==='hit'?'–':f2(S.sdShot);$('#tSdSer').textContent=f2(S.sdSer);
   // feuille
-  let fh='<tr><th style="text-align:left">Series</th>';for(let k=1;k<=per;k++)fh+=`<th>${k}</th>`;fh+='<th>Total</th></tr>';
+  let fh='<tr><th style="text-align:left">Serie</th>';for(let k=1;k<=per;k++)fh+=`<th>${k}</th>`;fh+='<th>Total</th></tr>';
   $('#fHead').innerHTML=fh;
   let fb='';
   const ess=sqEssais();
@@ -661,7 +661,7 @@ function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=de
     fb+=`<tr class="${i===curSer&&!S.complete?'cur':''}${i===viewSer?' show':''}"><td style="text-align:left">S${i+1}${D.ph?`<small class="ph">${D.ph[i]}</small>`:''}</td>`;
     for(let k=0;k<per;k++){const idx=i*per+k,x=s.shots[k];
       const cls=x?(idx===sel?'sel':''):idx===n&&sel===null?'next':'empty';
-      fb+=`<td class="sh"><button class="${cls}" data-idx="${idx}" ${idx>n?'disabled':''} aria-label="Series ${i+1}, shot ${k+1}">${x?label(x):idx===n?'?':'·'}</button></td>`}
+      fb+=`<td class="sh"><button class="${cls}" data-idx="${idx}" ${idx>n?'disabled':''} aria-label="Serie ${i+1}, Schuss ${k+1}">${x?label(x):idx===n?'?':'·'}</button></td>`}
     fb+=`<td class="tot">${s.shots.length?fmt(s.tot,D.dec):'–'}</td></tr>`});
   $('#lpTitle').textContent=`Serie ${viewSer+1} von ${D.n} · ${fmt(S.ser[viewSer].tot,D.dec)} Ringe`;
   $('#lpPrev').disabled=viewSer<=0;$('#lpNext').disabled=viewSer>=D.n-1||viewSer>=Math.floor(n/per);
@@ -680,7 +680,7 @@ function drawSeries(S){
   const vals=S.ser.map(s=>s.full?s.tot:null);
   const known=vals.filter(v=>v!==null);
   const svg=$('#chart');
-  if(!known.length){svg.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="${css('--muted')}" font-size="13">The chart appears after the first complete series.</text>`;return}
+  if(!known.length){svg.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="${css('--muted')}" font-size="13">Das Diagramm erscheint nach der ersten vollständigen Serie.</text>`;return}
   let lo=Math.min(...known),hi=max;
   lo=Math.max(0,Math.floor((lo-(max*0.08))/(max/10))*(max/10));
   const x=i=>L+(W-L-R)*(D.n===1?0.5:i/(D.n-1)),y=v=>T+(Hh-T-B)*(1-(v-lo)/(hi-lo));
@@ -735,7 +735,7 @@ function drawTargets(){
     if(fill>=0.999)arc=`<circle cx="32" cy="32" r="${rad}" fill="none" stroke="${col}" stroke-width="7"/>`;
     else if(fill>0)arc=`<path d="M32,6 A${rad},${rad} 0 ${large} 1 ${x.toFixed(2)},${y.toFixed(2)}" fill="none" stroke="${col}" stroke-width="7"/>`;
     const val=r.p===null?'–':hit?Math.round(r.p*100)+' %':r.avg.toFixed(D.dec?2:2).replace('.',',');
-    const sub=hit?`${r.sum} / ${r.tot} hit`:`${r.tot} shot${r.tot>1?'s':''}`;
+    const sub=hit?`${r.sum} / ${r.tot} Treffer`:`${r.tot} ${r.tot>1?'Schüsse':'Schuss'}`;
     const tag=weak?(hit?'am häufigsten verfehlt':'die schwächste'):top?(hit?'am häufigsten getroffen':'die beste'):'';
     return `<div class="tg${weak?' weak':''}${top?' top':''}"><span>${D.ser?'Gong':byT?'Scheibe':'Schuss'} ${k+1}</span>
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${rad}" fill="none" stroke="${line}" stroke-width="7"/>${arc}<circle cx="32" cy="32" r="12" fill="#121212"/><circle cx="32" cy="32" r="4" fill="none" stroke="#f6f5f0" stroke-width="1"/></svg>
@@ -752,7 +752,7 @@ function drawDistSer(bins){
   const D=d(),per=D.shots,rows=[];
   for(let i=0;i<D.n;i++){const sh=M.shots.slice(i*per,i*per+per).filter(s=>!s.g);if(kindAt(D,i)==='gong')continue;rows.push({i,sh})}
   const box=$('#dsBox');box.hidden=!rows.some(r=>r.sh.length);if(box.hidden)return;
-  $('#dsHead').innerHTML='<tr><th>Series</th>'+bins.map(b=>`<th>${b.l}</th>`).join('')+'</tr>';
+  $('#dsHead').innerHTML='<tr><th>Serie</th>'+bins.map(b=>`<th>${b.l}</th>`).join('')+'</tr>';
   const ink=css('--ink')||'#1b2430';
   $('#dsBody').innerHTML=rows.map(r=>{if(!r.sh.length)return `<tr><td>S${r.i+1}</td>${bins.map(()=>'<td class="z">·</td>').join('')}</tr>`;
     return `<tr><td>S${r.i+1}${r.sh.length<per?` <span class="muted">(${r.sh.length})</span>`:''}</td>`+bins.map(b=>{const c=r.sh.filter(b.f).length,a=c/per;return c?`<td class="c" style="background:color-mix(in srgb,${ink} ${Math.round(a*70)}%,transparent);color:${a>=0.6?'var(--bg)':'var(--ink)'}">${c}</td>`:'<td class="z">0</td>'}).join('')+'</tr>'}).join('');
@@ -874,7 +874,7 @@ function sqImport(text){sqLastLink=null;
 let brP=null;function loadBrotli(){if(window.BrotliDecode)return Promise.resolve();if(brP)return brP;brP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='../js/brotli-decode.min.js';sc.onload=()=>ok();sc.onerror=()=>{brP=null;ko(new Error('brotli'))};document.head.appendChild(sc)});return brP}
 async function sqLinkImport(link){sqLastLink='';
   let s='';try{const u=new URL(link.trim());s=u.searchParams.get('s')||''}catch(e){const m=/[?&]s=([^&\s]+)/.exec(link);if(m)s=decodeURIComponent(m[1])}
-  if(!s){flash('Link not recognised: paste the full SQ share link (https://sqm.app/s?s=…).');return}
+  if(!s){flash('Link nicht erkannt: Fügen Sie den vollständigen SQ-Freigabelink ein (https://sqm.app/s?s=…).');return}
   sqLastLink='https://sqm.app/s?s='+encodeURIComponent(s.replace(/ /g,'+'));
   s=s.replace(/-/g,'+').replace(/_/g,'/').replace(/ /g,'+');while(s.length%4)s+='=';
   const bin=atob(s),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
@@ -940,9 +940,9 @@ function sqEssais(){const v=M.sqv;if(!v||!v.shots)return[];return v.shots.filter
 function summary(){
   const D=d(),S=stats(M);
   const lines=[`${M.name||'Wettkampf'} · ${D.code} ${D.label} · ${CATN[M.cat||'S1']}${M.date?' · '+new Date(M.date).toLocaleDateString('en-GB'):''}`];
-  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · moy. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'H':'M'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
+  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · moy. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'T':'F'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
   {const es=sqEssais();if(es.length)lines.push(`Probeschüsse (nicht gezählt): ${es.map(p=>D.dec?fmt(Math.round(p.sd*10)/10,true):Math.floor(p.sd+1e-9)).join(' ')}`)}
-  lines.push(`Summe: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} shots of ${N()})`}`);
+  lines.push(`Summe: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} Schüsse von ${N()})`}`);
   if(S.avg!==null&&D.kind!=='hit')lines.push(`Durchschnitt pro Schuss: ${S.avg.toFixed(2).replace('.',',')}${S.sdShot!=null?` · std dev. ${f2(S.sdShot)}`:''}`);
   if(S.sdSer!=null)lines.push(`Standardabweichung der Serien: ${f2(S.sdSer)}`);
   if(D.mouche)lines.push(`Innenzehner: ${S.mo}`);
@@ -1000,7 +1000,7 @@ $('#qrM').addEventListener('click',async()=>{
   const url=qrUrl();$('#qrLink').textContent=url;$('#qrImg').innerHTML='';
   $('#sharePanel').hidden=true;qrShow(true);$('#qrPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
   try{await loadQR();const q=qrcode(0,'M');q.addData(url);q.make();$('#qrImg').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
-  catch(e){$('#qrImg').innerHTML='<p style="margin:0;color:#333">QR code not available: copy the link below.</p>'}
+  catch(e){$('#qrImg').innerHTML='<p style="margin:0;color:#333">QR-Code nicht verfügbar: Kopieren Sie den Link unten.</p>'}
 });
 $('#qrClose').addEventListener('click',()=>qrShow(false));
 $('#qrCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(qrUrl());flash('Link kopiert.')}catch(e){flash('Kopieren abgelehnt: Kopiere den angezeigten Link von Hand.')}});
@@ -1111,7 +1111,7 @@ async function buildPDF(){
     doc.setTextColor(27,36,48);doc.setFont('helvetica','bold');doc.text(s.shots.length?fmt(s.tot,D.dec):'',mL+cw-totW/2,y+5.8,{align:'center'});
     y+=rh});
   doc.setFillColor(229,71,61);doc.rect(mL,y,cw,9,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(11);
-  doc.text('TOTAL',mL+2,y+6);doc.text(pdfTxt(`${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':`  (${S.n} shots of ${N()})`}`),mL+cw-2,y+6,{align:'right'});
+  doc.text('TOTAL',mL+2,y+6);doc.text(pdfTxt(`${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':`  (${S.n} Schüsse von ${N()})`}`),mL+cw-2,y+6,{align:'right'});
   y+=15;
   // statistiques
   const ensure=h=>{if(y+h>282){doc.addPage();y=16}};
@@ -1180,7 +1180,7 @@ async function buildPDF(){
   }
   await pdfSq(doc,{mL,cw,W,get y(){return y},set y(v){y=v},ensure,head});
   const np=doc.getNumberOfPages();for(let pg=1;pg<=np;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(140,150,165);doc.text(pdfTxt(`MonTirSportif · pistol.montirsportif.com/en/feuille-de-match.html · ${new Date().toLocaleDateString('en-GB')}${np>1?` · page ${pg}/${np}`:''}`),W/2,290,{align:'center'})}
-  const fname=`score-sheet-${(M.date||today())}-${D.code}`.replace(/[^\w\-]+/g,'-')+'.pdf';
+  const fname=`wettkampfbogen-${(M.date||today())}-${D.code}`.replace(/[^\w\-]+/g,'-')+'.pdf';
   return{doc,fname};
 }
 /* Export CSV des coups du match : avec la séance SQ (essais, positions, temps) quand elle est connue, sinon les valeurs saisies. */
@@ -1292,7 +1292,7 @@ syncMeta();buildPad();render();
       var on={}; document.querySelectorAll('#bilan input:checked').forEach(function(x){on[x.dataset.s]=1});
       var keys=order.filter(function(k){return on[k]});
       var box=document.getElementById('reco');
-      if(!keys.length){ box.innerHTML='<p style="color:var(--mut)">Tick one or more boxes: the sections to work on first will appear here.</p>'; return; }
+      if(!keys.length){ box.innerHTML='<p style="color:var(--mut)">Kreuzen Sie ein oder mehrere Kästchen an: Die vorrangig zu übenden Bereiche erscheinen hier.</p>'; return; }
       box.innerHTML='<p>Work in this order:</p>'+keys.map(function(k,i){var l=labels[k];return '<a href="'+l[2]+'"><span>'+(i+1)+'. '+l[0]+'</span> — '+l[1]+'</a>';}).join('');
     });
   });

@@ -596,7 +596,7 @@ $('#pad').addEventListener('click',e=>{
   if(b.dataset.t!==undefined){if(pendingInt===null){$('#pending').textContent='Toca primero el punto entero (p. ej., 10) y luego la décima.';return}
     put({v:Math.round((pendingInt+(+b.dataset.t)/10)*10)/10,x:0});pendingInt=null}
 });
-function renderPending(){$('#pending').textContent=pendingInt!==null?`${pendingInt}.… choose the tenth`:''}
+function renderPending(){$('#pending').textContent=pendingInt!==null?`${pendingInt}.… elija la décima`:''}
 function put(s){
   if(M.sample){M.sample=false}
   if(sel!==null){M.shots[sel]=s;sel=null}
@@ -742,7 +742,7 @@ function drawTargets(){
     if(fill>=0.999)arc=`<circle cx="32" cy="32" r="${rad}" fill="none" stroke="${col}" stroke-width="7"/>`;
     else if(fill>0)arc=`<path d="M32,6 A${rad},${rad} 0 ${large} 1 ${x.toFixed(2)},${y.toFixed(2)}" fill="none" stroke="${col}" stroke-width="7"/>`;
     const val=r.p===null?'–':hit?Math.round(r.p*100)+' %':r.avg.toFixed(D.dec?2:2).replace('.',',');
-    const sub=hit?`${r.sum} / ${r.tot} hit`:`${r.tot} disparo${r.tot>1?'s':''}`;
+    const sub=hit?`${r.sum} / ${r.tot} aciertos`:`${r.tot} disparo${r.tot>1?'s':''}`;
     const tag=weak?(hit?'el más fallado':'el más débil'):top?(hit?'el más alcanzado':'lo mejor'):'';
     return `<div class="tg${weak?' weak':''}${top?' top':''}"><span>${D.ser?'Gong':byT?'Target':'Shot'} ${k+1}</span>
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${rad}" fill="none" stroke="${line}" stroke-width="7"/>${arc}<circle cx="32" cy="32" r="12" fill="#121212"/><circle cx="32" cy="32" r="4" fill="none" stroke="#f6f5f0" stroke-width="1"/></svg>
@@ -784,7 +784,7 @@ function renderHist(){
   const key=h=>{const D=spec(h.disc,h.cat||'S1');return D.code+'/'+D.n*D.shots};const curKey=key(M);
   const same=list.filter(h=>key(h)===curKey);
   const prog=$('#prog'),W=420,Hh=130;
-  if(same.length<2){prog.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="${css('--muted')}" font-size="13">${same.length?'Save a second match to see your progress.':'Save your matches to follow your progress.'}</text>`}
+  if(same.length<2){prog.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="${css('--muted')}" font-size="13">${same.length?'Guarde una segunda competición para ver su progresión.':'Guarde sus competiciones para seguir su progresión.'}</text>`}
   else{
     const D=d(),v=same.map(h=>h.tot),lo=Math.min(...v),hi=Math.max(...v),pad=Math.max(1,(hi-lo)*0.2);
     const L=36,R=14,T=16,B=22,x=i=>L+(W-L-R)*i/(same.length-1),y=t=>T+(Hh-T-B)*(1-(t-(lo-pad))/((hi+pad)-(lo-pad)));
@@ -881,7 +881,7 @@ function sqImport(text){sqLastLink=null;
 let brP=null;function loadBrotli(){if(window.BrotliDecode)return Promise.resolve();if(brP)return brP;brP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='../js/brotli-decode.min.js';sc.onload=()=>ok();sc.onerror=()=>{brP=null;ko(new Error('brotli'))};document.head.appendChild(sc)});return brP}
 async function sqLinkImport(link){sqLastLink='';
   let s='';try{const u=new URL(link.trim());s=u.searchParams.get('s')||''}catch(e){const m=/[?&]s=([^&\s]+)/.exec(link);if(m)s=decodeURIComponent(m[1])}
-  if(!s){flash('Link not recognised: paste the full SQ share link (https://sqm.app/s?s=…).');return}
+  if(!s){flash('Enlace no reconocido: pegue el enlace de compartir SQ completo (https://sqm.app/s?s=…).');return}
   sqLastLink='https://sqm.app/s?s='+encodeURIComponent(s.replace(/ /g,'+'));
   s=s.replace(/-/g,'+').replace(/_/g,'/').replace(/ /g,'+');while(s.length%4)s+='=';
   const bin=atob(s),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
@@ -947,9 +947,9 @@ function sqEssais(){const v=M.sqv;if(!v||!v.shots)return[];return v.shots.filter
 function summary(){
   const D=d(),S=stats(M);
   const lines=[`${M.name||'Match'} · ${D.code} ${D.label} · ${CATN[M.cat||'S1']}${M.date?' · '+new Date(M.date).toLocaleDateString('es-ES'):''}`];
-  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · moy. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'H':'M'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
+  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · moy. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'A':'F'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
   {const es=sqEssais();if(es.length)lines.push(`Ensayos (no contados): ${es.map(p=>D.dec?fmt(Math.round(p.sd*10)/10,true):Math.floor(p.sd+1e-9)).join(' ')}`)}
-  lines.push(`Total: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} shots of ${N()})`}`);
+  lines.push(`Total: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} disparos de ${N()})`}`);
   if(S.avg!==null&&D.kind!=='hit')lines.push(`Media por disparo: ${S.avg.toFixed(2).replace('.',',')}${S.sdShot!=null?` · std dev. ${f2(S.sdShot)}`:''}`);
   if(S.sdSer!=null)lines.push(`Desviación típica de las series: ${f2(S.sdSer)}`);
   if(D.mouche)lines.push(`Dieces interiores: ${S.mo}`);
@@ -1118,7 +1118,7 @@ async function buildPDF(){
     doc.setTextColor(27,36,48);doc.setFont('helvetica','bold');doc.text(s.shots.length?fmt(s.tot,D.dec):'',mL+cw-totW/2,y+5.8,{align:'center'});
     y+=rh});
   doc.setFillColor(229,71,61);doc.rect(mL,y,cw,9,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(11);
-  doc.text('TOTAL',mL+2,y+6);doc.text(pdfTxt(`${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':`  (${S.n} shots of ${N()})`}`),mL+cw-2,y+6,{align:'right'});
+  doc.text('TOTAL',mL+2,y+6);doc.text(pdfTxt(`${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':`  (${S.n} disparos de ${N()})`}`),mL+cw-2,y+6,{align:'right'});
   y+=15;
   // statistiques
   const ensure=h=>{if(y+h>282){doc.addPage();y=16}};
@@ -1152,7 +1152,7 @@ async function buildPDF(){
   if(S.n){
     head('Series');
     const tv=S.ser.map(s=>s.shots.length?s.tot:null);
-    bars(tv,S.ser.map((s,i)=>`S${i+1}`),{min:D.kind==='hit'?0:null,fmt:v=>fmt(v,D.dec),ref:avgSer,refLabel:avgSer!==null?`average ${fmt(Math.round(avgSer*10)/10,D.dec)}`:'',color:(v,i)=>S.best&&S.best.i===i?[61,143,42]:(S.worst&&S.worst.i===i&&S.best.i!==i?[229,71,61]:[44,111,183])});
+    bars(tv,S.ser.map((s,i)=>`S${i+1}`),{min:D.kind==='hit'?0:null,fmt:v=>fmt(v,D.dec),ref:avgSer,refLabel:avgSer!==null?`media ${fmt(Math.round(avgSer*10)/10,D.dec)}`:'',color:(v,i)=>S.best&&S.best.i===i?[61,143,42]:(S.worst&&S.worst.i===i&&S.best.i!==i?[229,71,61]:[44,111,183])});
     const rs=rankStats(),hit=D.kind==='hit',byT=hit||D.targets;
     head(hit?'Impactos por blanco':D.targets?'Media por blanco':'Media por número de disparo');
     const rv=rs.map(r=>hit?(r.tot?r.sum:null):r.avg);const def=rv.filter(v=>v!==null),rmx=def.length?Math.max(...def):null,rmn=def.length?Math.min(...def):null;
@@ -1187,7 +1187,7 @@ async function buildPDF(){
   }
   await pdfSq(doc,{mL,cw,W,get y(){return y},set y(v){y=v},ensure,head});
   const np=doc.getNumberOfPages();for(let pg=1;pg<=np;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(140,150,165);doc.text(pdfTxt(`MonTirSportif · pistol.montirsportif.com/en/feuille-de-match.html · ${new Date().toLocaleDateString('es-ES')}${np>1?` · page ${pg}/${np}`:''}`),W/2,290,{align:'center'})}
-  const fname=`score-sheet-${(M.date||today())}-${D.code}`.replace(/[^\w\-]+/g,'-')+'.pdf';
+  const fname=`hoja-de-competicion-${(M.date||today())}-${D.code}`.replace(/[^\w\-]+/g,'-')+'.pdf';
   return{doc,fname};
 }
 /* Export CSV des coups du match : avec la séance SQ (essais, positions, temps) quand elle est connue, sinon les valeurs saisies. */

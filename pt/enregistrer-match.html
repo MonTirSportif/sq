@@ -492,31 +492,31 @@
 const $=s=>document.querySelector(s);const FM=document.getElementById('fm');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DISC={
-  std10:{label:'10 m standard pistol',n:8,shots:5,max:10,dec:false,mouche:true,kind:'int'},
-  vit10:{label:'10 m rapid fire pistol',n:8,shots:5,max:1,dec:false,mouche:false,kind:'hit'},
-  v37:{label:'10 m 3/7 rapid fire pistol',n:6,shots:5,max:10,dec:false,mouche:false,kind:'int'},
-  c3x20:{label:'10 m 3-position rifle (3x20)',n:6,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Genou','Genou','Prone','Prone','Debout','Debout']},
-  cm10:{label:'10 m running target',n:4,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Lent','Lent','Rapide','Rapide']},
-  p10:{label:'10 m air pistol',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'},
-  c10:{label:'10 m air rifle',prec:true,n:6,shots:10,max:10.9,dec:true,mouche:false,kind:'dec'},
-  p25:{label:'25 m pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
-  pc25:{label:'25 m centre-fire pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
-  vo25:{label:'25 m rapid fire pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',targets:true,ph:['8 s','8 s','6 s','6 s','4 s','4 s','8 s','8 s','6 s','6 s','4 s','4 s']},
-  std25:{label:'25 m standard pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['150 s','150 s','150 s','150 s','20 s','20 s','20 s','20 s','10 s','10 s','10 s','10 s']},
-  t830:{label:'TAR Pistol / revolver, modern service arms',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
-  t831:{label:'TAR Service rapid fire',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['20 s','20 s','10 s','10 s']},
-  t832:{label:'TAR Pistol / revolver, historical service arms',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
-  t810:{label:'TAR Bolt-action rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t811:{label:'TAR Modified rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t812:{label:'TAR Modified rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t813:{label:'TAR Any rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t815:{label:'TAR Semi-automatic rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t816:{label:'TAR Semi-automatic rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t820:{label:'TAR Military training rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t821:{label:'TAR Semi-automatic .22 LR rifle',n:4,shots:10,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t822:{label:'TAR Training rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t823:{label:'TAR Military match rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  p50:{label:'50 m pistol',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'}
+  std10:{label:'Pistola standard 10 m',n:8,shots:5,max:10,dec:false,mouche:true,kind:'int'},
+  vit10:{label:'Pistola tiro rápido 10 m',n:8,shots:5,max:1,dec:false,mouche:false,kind:'hit'},
+  v37:{label:'Pistola tiro rápido 3/7 (escola de tiro)',n:6,shots:5,max:10,dec:false,mouche:false,kind:'int'},
+  c3x20:{label:'Carabina 3x20 (escola de tiro)',n:6,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Genou','Genou','Deitado','Deitado','Debout','Debout']},
+  cm10:{label:'Alvo móvel 10 m (escola de tiro)',n:4,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Lent','Lent','Rapide','Rapide']},
+  p10:{label:'Pistola de ar 10 m',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'},
+  c10:{label:'Carabina de ar 10 m',prec:true,n:6,shots:10,max:10.9,dec:true,mouche:false,kind:'dec'},
+  p25:{label:'Pistola 25 m',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
+  pc25:{label:'Pistola 25 m percussão central',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
+  vo25:{label:'Pistola 25 m tiro rápido',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',targets:true,ph:['8 s','8 s','6 s','6 s','4 s','4 s','8 s','8 s','6 s','6 s','4 s','4 s']},
+  std25:{label:'Pistola standard 25 m',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['150 s','150 s','150 s','150 s','20 s','20 s','20 s','20 s','10 s','10 s','10 s','10 s']},
+  t830:{label:'TAR Pistola / revólver, armas de serviço modernas',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
+  t831:{label:'TAR Tiro rápido de serviço',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['20 s','20 s','10 s','10 s']},
+  t832:{label:'TAR Pistola / revólver, armas de serviço históricas',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
+  t810:{label:'TAR Espingarda de ferrolho',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t811:{label:'TAR Espingarda modificada, grande calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t812:{label:'TAR Espingarda modificada, pequeno calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t813:{label:'TAR Espingarda livre, sentado',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t815:{label:'TAR Espingarda semiautomática, grande calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t816:{label:'TAR Espingarda semiautomática, pequeno calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t820:{label:'TAR Espingarda de instrução militar',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t821:{label:'TAR Espingarda semiautomática .22 LR',n:4,shots:10,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t822:{label:'TAR Espingarda de instrução, sentado',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t823:{label:'TAR Espingarda de match militar',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  p50:{label:'Pistola 50 m (pistola livre)',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'}
 };
 const today=()=>new Date().toISOString().slice(0,10);
 const SAMPLE=[10,9,9,8,10, 9,{v:10,x:1},8,9,9, 10,9,8,9,7, 9,9,10,8,9, {v:10,x:1},9,9,10,8, 8,9,9,9,10, 9,8,10,9,9, 9,10,9,8].map(s=>typeof s==='number'?{v:s,x:0}:s);
@@ -530,13 +530,13 @@ const CATN={PO:'Poussin',BE:'Benjamin',MI:'Minime',CA:'Cadet',JU:'Junior',S1:'Se
 /* Nombre de coups selon l'épreuve et la catégorie (tableau FFTir 2018 et réforme des écoles de tir 2025-2026) */
 function spec(disc,cat){
   const B=DISC[disc],edt=EDT.includes(cat);let code=DCODE[disc],label=B.label,shots=B.n*B.shots,warn='';
-  if(disc==='p10'){if(edt){code='150';label='10 m shooting school pistol';shots=40}else if(cat==='D3')shots=40}
-  else if(disc==='c10'){if(edt){code='154';label='10 m shooting school rifle';shots=40}else if(cat==='D3')shots=40}
-  else if(disc==='vit10'){if(edt){code='152';label='10 m shooting school 5-target rapid fire pistol';shots=30}}
-  else if(disc==='c3x20'){label='3x20 shooting school rifle';if(cat!=='MI')warn='Event reserved for shooting school minimes.'}
-  else if(disc==='cm10'){label='10 m shooting school running target';if(cat!=='BE'&&cat!=='MI')warn='Shooting school event for benjamins and minimes: 20 slow shots then 20 fast shots.'}
-  else if(disc==='v37'){label='3/7 shooting school rapid fire pistol';shots=30;if(cat!=='MI')warn='Event reserved for shooting school minimes.'}
-  else if(edt){warn='Event not provided for this category: adult format shown.'}
+  if(disc==='p10'){if(edt){code='150';label='Pistola 10 m (escola de tiro)';shots=40}else if(cat==='D3')shots=40}
+  else if(disc==='c10'){if(edt){code='154';label='Carabina 10 m (escola de tiro)';shots=40}else if(cat==='D3')shots=40}
+  else if(disc==='vit10'){if(edt){code='152';label='Pistola tiro rápido 5 alvos 10 m (escola de tiro)';shots=30}}
+  else if(disc==='c3x20'){label='Carabina 3x20 (escola de tiro)';if(cat!=='MI')warn='Prova reservada aos mínimos da escola de tiro.'}
+  else if(disc==='cm10'){label='Alvo móvel 10 m (escola de tiro)';if(cat!=='BE'&&cat!=='MI')warn='Prova de escola de tiro para benjamins e mínimos: 20 tiros lentos e depois 20 tiros rápidos.'}
+  else if(disc==='v37'){label='Pistola tiro rápido 3/7 (escola de tiro)';shots=30;if(cat!=='MI')warn='Prova reservada aos mínimos da escola de tiro.'}
+  else if(edt){warn='Prova não prevista para esta categoria: é mostrado o formato adulto.'}
   return{...B,code,label,n:Math.round(shots/B.shots),warn};
 }
 const d=()=>spec(M.disc,M.cat||'S1');
@@ -553,8 +553,8 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 
 /* ---------- Méta ---------- */
 function syncTitle(){const D=d();$('#fmTitle').innerHTML=`As minhas provas SQ`;
-  $('#fmtInfo').innerHTML=`<b>${D.n*D.shots} shots</b> · ${D.n} series of ${D.shots} ${D.kind==='hit'?'targets':'shots'} · ${esc(CATN[M.cat||'S1'])}${D.warn?` · <span class="warn">${esc(D.warn)}</span>`:''}`;
-  try{document.title=`My score sheet · ${D.code} ${D.label}`}catch(e){}}
+  $('#fmtInfo').innerHTML=`<b>${D.n*D.shots} tiros</b> · ${D.n} séries de ${D.shots} ${D.kind==='hit'?'alvos':'tiros'} · ${esc(CATN[M.cat||'S1'])}${D.warn?` · <span class="warn">${esc(D.warn)}</span>`:''}`;
+  try{document.title=`As minhas provas SQ · ${D.code} ${D.label}`}catch(e){}}
 const TYPN={entrainement:'Treino',match:'Prova'};
 function syncMeta(){$('#disc').value=M.disc;$('#cat').value=M.cat||'S1';syncTitle();$('#mDate').value=M.date||'';$('#mName').value=M.name||'';$('#mType').value=M.type||'entrainement';$('#sampleNote').hidden=!M.sample}
 $('#mType').addEventListener('change',e=>{M.type=e.target.value;save();render();
@@ -563,7 +563,7 @@ $('#mType').addEventListener('change',e=>{M.type=e.target.value;save();render();
 [['mDate','date'],['mName','name']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{M[k]=e.target.value;save();render()}));
 $('#cat').addEventListener('change',e=>{
   M.cat=e.target.value;store.set('mts-solo-cat',M.cat);
-  if(M.shots.length>N()){flash(`${N()}-shot format: shots beyond that have been removed.`);M.shots=M.shots.slice(0,N())}
+  if(M.shots.length>N()){flash(`Formato de ${N()} tiros: os tiros a mais foram retirados.`);M.shots=M.shots.slice(0,N())}
   sel=null;pendingInt=null;loupeSer=null;save();syncTitle();render();
 });
 $('#disc').addEventListener('change',e=>{
@@ -575,8 +575,8 @@ $('#disc').addEventListener('change',e=>{
 /* ---------- Pavé ---------- */
 function buildPad(k){
   if(!k){const D=d();k=kindAt(D,Math.floor(curIdx()/D.shots))}padKind=k;let h='';
-  if(k==='gong'){const g=d().gong;h=`<div class="big"><button data-v="${g}" data-g="1" class="k10">Gong hit (${g})</button><button data-v="0" data-g="1" class="k0">Miss</button></div>`}
-  else if(k==='hit'){h='<div class="big"><button data-v="1" class="k10">Hit</button><button data-v="0" class="k0">Miss</button></div>'}
+  if(k==='gong'){const g=d().gong;h=`<div class="big"><button data-v="${g}" data-g="1" class="k10">Gongo acertado (${g})</button><button data-v="0" data-g="1" class="k0">Falha</button></div>`}
+  else if(k==='hit'){h='<div class="big"><button data-v="1" class="k10">Acerto</button><button data-v="0" class="k0">Falha</button></div>'}
   else if(k==='int'){
     h='<div class="pad">';
     [10,9,8,7,6,5,4,3,2,1,0].forEach(v=>{h+=`<button data-v="${v}" class="${v===10?'k10':v===0?'k0':''}">${v}</button>`});
@@ -593,14 +593,14 @@ $('#pad').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v!==undefined){const o={v:+b.dataset.v,x:b.dataset.x?1:0};if(b.dataset.g)o.g=1;put(o);return}
   if(b.dataset.i!==undefined){const i=+b.dataset.i;if(i===0){pendingInt=null;put({v:0,x:0});return}pendingInt=i;renderPending();return}
-  if(b.dataset.t!==undefined){if(pendingInt===null){$('#pending').textContent='First tap the whole point (e.g. 10), then the tenth.';return}
+  if(b.dataset.t!==undefined){if(pendingInt===null){$('#pending').textContent='Toque primeiro no ponto inteiro (ex.: 10) e depois na décima.';return}
     put({v:Math.round((pendingInt+(+b.dataset.t)/10)*10)/10,x:0});pendingInt=null}
 });
-function renderPending(){$('#pending').textContent=pendingInt!==null?`${pendingInt}.… choose the tenth`:''}
+function renderPending(){$('#pending').textContent=pendingInt!==null?`${pendingInt}.… escolha a décima`:''}
 function put(s){
   if(M.sample){M.sample=false}
   if(sel!==null){M.shots[sel]=s;sel=null}
-  else{if(M.shots.length>=N()){flash('Match complete: save it or correct a shot.');return}M.shots.push(s)}
+  else{if(M.shots.length>=N()){flash('Prova completa: guarde-a ou corrija um tiro.');return}M.shots.push(s)}
   pendingInt=null;loupeSer=null;save();render();
 }
 $('#undo').addEventListener('click',()=>{if(sel!==null){sel=null;render();return}M.shots.pop();pendingInt=null;save();render()});
@@ -636,31 +636,31 @@ function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=de
   const D=d(),S=stats(M),per=D.shots,n=M.shots.length;
   // série en cours
   const curSer=sel!==null?Math.floor(sel/per):Math.min(D.n-1,Math.floor(n/per));
-  $('#serTitle').textContent=S.complete&&sel===null?'Complete match':`Series ${curSer+1} of ${D.n}`;
+  $('#serTitle').textContent=S.complete&&sel===null?'Prova completa':`Série ${curSer+1} de ${D.n}`;
   const ct=S.ser[curSer];
-  $('#serInfo').textContent=sel!==null?`Correcting shot ${sel%per+1}`:`${TYPN[M.type]?TYPN[M.type]+' · ':''}${esc(D.label)} · ${D.ph?D.ph[curSer]+' · ':''}${ct.shots.length}/${per} shots · ${fmt(ct.tot,D.dec)} pts`;
+  $('#serInfo').textContent=sel!==null?`Correção do tiro ${sel%per+1}`:`${TYPN[M.type]?TYPN[M.type]+' · ':''}${esc(D.label)} · ${D.ph?D.ph[curSer]+' · ':''}${ct.shots.length}/${per} tiros · ${fmt(ct.tot,D.dec)} pts`;
   $('#clearSel').hidden=sel===null;
-  $('#undo .lbl').textContent=sel!==null?'Cancel the correction':'Delete the last shot';
+  $('#undo .lbl').textContent=sel!==null?'Anular a correção':'Apagar o último tiro';
   renderPending();
 
   // tuiles
   $('#tTot').textContent=fmt(S.tot,D.dec);
-  $('#tTotSub').textContent=`points from ${n} shot${n>1?'s':''} / ${N()} · maximum ${fmt(totMax(D),D.dec)}`;
+  $('#tTotSub').textContent=`pontos em ${n} tiro${n>1?'s':''} / ${N()} · maximum ${fmt(totMax(D),D.dec)}`;
   $('#tAvg').textContent=S.avg!==null?(D.kind==='hit'?Math.round(S.avg*100)+' %':S.avg.toFixed(2).replace('.',',')):'–';
   $('#tProj').textContent=S.complete?fmt(S.tot,D.dec):S.proj!==null?(D.dec?S.proj.toFixed(1):Math.round(S.proj)).toString().replace('.',','):'–';
-  $('#tProjSub').textContent=S.complete?'Final total':'Projected total at this pace';
-  $('#tMo').textContent=D.mouche?S.mo:'–';$('#tMoSub').textContent=D.mouche?'Inner tens':'Inner tens (not applicable)';
-  $('#tBest').textContent=S.best?fmt(S.best.tot,D.dec):'–';$('#tBestSub').textContent=S.best?`Best series · S${S.best.i+1}`:'Best series';
-  $('#tWorst').textContent=S.worst?fmt(S.worst.tot,D.dec):'–';$('#tWorstSub').textContent=S.worst?`Worst series · S${S.worst.i+1}`:'Worst series';
+  $('#tProjSub').textContent=S.complete?'Total final':'Total projetado a este ritmo';
+  $('#tMo').textContent=D.mouche?S.mo:'–';$('#tMoSub').textContent=D.mouche?'Dez interiores':'Dez interiores (não se aplica)';
+  $('#tBest').textContent=S.best?fmt(S.best.tot,D.dec):'–';$('#tBestSub').textContent=S.best?`Melhor série · S${S.best.i+1}`:'Melhor série';
+  $('#tWorst').textContent=S.worst?fmt(S.worst.tot,D.dec):'–';$('#tWorstSub').textContent=S.worst?`Pior série · S${S.worst.i+1}`:'Pior série';
   $('#tReg').textContent=S.best&&S.worst?fmt(S.best.tot-S.worst.tot,D.dec):'–';
   $('#tSdShot').textContent=D.kind==='hit'?'–':f2(S.sdShot);$('#tSdSer').textContent=f2(S.sdSer);
   // feuille
-  let fh='<tr><th style="text-align:left">Series</th>';for(let k=1;k<=per;k++)fh+=`<th>${k}</th>`;fh+='<th>Total</th></tr>';
+  let fh='<tr><th style="text-align:left">Série</th>';for(let k=1;k<=per;k++)fh+=`<th>${k}</th>`;fh+='<th>Total</th></tr>';
   $('#fHead').innerHTML=fh;
   let fb='';
   const ess=sqEssais();
   if(ess.length){for(let r=0;r<ess.length;r+=per){const part=ess.slice(r,r+per),t=part.reduce((a,p)=>a+(D.dec?p.sd:Math.floor(p.sd+1e-9)),0);
-    fb+=`<tr class="ess"><td style="text-align:left">${r?'':'Sighters'}<small class="ph">not counted</small></td>`;
+    fb+=`<tr class="ess"><td style="text-align:left">${r?'':'Ensaios'}<small class="ph">não contados</small></td>`;
     for(let k=0;k<per;k++){const p=part[k];fb+=`<td class="sh"><span class="ev">${p?(D.dec?fmt(Math.round(p.sd*10)/10,true):Math.floor(p.sd+1e-9))+(p.x10&&!D.dec?'<sup>X</sup>':''):''}</span></td>`}
     fb+=`<td class="tot">${fmt(Math.round(t*10)/10,D.dec)}</td></tr>`}}
   const viewSer=loupeSer!==null?loupeSer:curSer;
@@ -670,7 +670,7 @@ function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=de
       const cls=x?(idx===sel?'sel':''):idx===n&&sel===null?'next':'empty';
       fb+=`<td class="sh"><button class="${cls}" data-idx="${idx}" ${idx>n?'disabled':''} aria-label="Série ${i+1}, tiro ${k+1}">${x?label(x):idx===n?'?':'·'}</button></td>`}
     fb+=`<td class="tot">${s.shots.length?fmt(s.tot,D.dec):'–'}</td></tr>`});
-  $('#lpTitle').textContent=`Series ${viewSer+1} of ${D.n} · ${fmt(S.ser[viewSer].tot,D.dec)} pts`;
+  $('#lpTitle').textContent=`Série ${viewSer+1} de ${D.n} · ${fmt(S.ser[viewSer].tot,D.dec)} pts`;
   $('#lpPrev').disabled=viewSer<=0;$('#lpNext').disabled=viewSer>=D.n-1||viewSer>=Math.floor(n/per);
   $('#fBody').innerHTML=fb;
   $('#fTot').textContent=`${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}`;
@@ -687,7 +687,7 @@ function drawSeries(S){
   const vals=S.ser.map(s=>s.full?s.tot:null);
   const known=vals.filter(v=>v!==null);
   const svg=$('#chart');
-  if(!known.length){svg.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="${css('--muted')}" font-size="13">The chart appears after the first complete series.</text>`;return}
+  if(!known.length){svg.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="${css('--muted')}" font-size="13">O gráfico aparece depois da primeira série completa.</text>`;return}
   let lo=Math.min(...known),hi=max;
   lo=Math.max(0,Math.floor((lo-(max*0.08))/(max/10))*(max/10));
   const x=i=>L+(W-L-R)*(D.n===1?0.5:i/(D.n-1)),y=v=>T+(Hh-T-B)*(1-(v-lo)/(hi-lo));
@@ -707,7 +707,7 @@ function drawSerStats(S){
   const D=d(),box=$('#serBox');box.hidden=!D.prec;if(!D.prec)return;
   const full=S.ser.filter(s=>s.full),avgSer=full.length?full.reduce((a,s)=>a+s.tot,0)/full.length:null;
   const ten=D.dec?10:10;
-  $('#sdHead').innerHTML=`<tr><th style="text-align:left">Series</th><th>Total</th><th>Avg/shot</th><th>Std dev.</th><th>10${D.mouche?' (X)':''}</th><th>Lowest</th><th>Gap</th><th></th></tr>`;
+  $('#sdHead').innerHTML=`<tr><th style="text-align:left">Série</th><th>Total</th><th>Média/tiro</th><th>Desvio p.</th><th>10${D.mouche?' (X)':''}</th><th>Mais baixo</th><th>Diferença</th><th></th></tr>`;
   const lo=D.max*D.shots*0.8,hi=D.max*D.shots;
   $('#sdBody').innerHTML=S.ser.map((s,i)=>{
     if(!s.shots.length)return `<tr><td style="text-align:left">S${i+1}</td><td colspan="7" class="muted">–</td></tr>`;
@@ -728,8 +728,8 @@ function drawTargets(){
   const D=d(),hit=D.kind==='hit'||!!D.ser;
   $('#tgtBox').hidden=false;
   const byT=hit||D.targets;
-  $('#tgtTitle').textContent=D.ser?'Hits per gong':hit?'Hits per target':D.targets?'Average per target':'Average by shot number';
-  $('#tgtHelp').textContent=D.ser?"Rapid-fire series on gongs: hit rate of each gong, from left to right.":byT?"Targets numbered from left to right, in shooting order.":`Average from the 1st to the ${D.shots}th shot of each series: spot the shot where you lose points.`;
+  $('#tgtTitle').textContent=D.ser?'Acertos por gongo':hit?'Acertos por alvo':D.targets?'Média por alvo':'Média por número do tiro';
+  $('#tgtHelp').textContent=D.ser?"Séries de tiro rápido em gongos: taxa de acerto de cada gongo, da esquerda para a direita.":byT?"Alvos numerados da esquerda para a direita, por ordem de tiro.":`Média do 1.º ao ${D.shots}.º tiro de cada série: identifique o tiro em que perde pontos.`;
   const res=rankStats();
   const ps=res.filter(r=>r.p!==null).map(r=>r.p);
   const mx=ps.length?Math.max(...ps):null,mn=ps.length?Math.min(...ps):null;
@@ -742,15 +742,15 @@ function drawTargets(){
     if(fill>=0.999)arc=`<circle cx="32" cy="32" r="${rad}" fill="none" stroke="${col}" stroke-width="7"/>`;
     else if(fill>0)arc=`<path d="M32,6 A${rad},${rad} 0 ${large} 1 ${x.toFixed(2)},${y.toFixed(2)}" fill="none" stroke="${col}" stroke-width="7"/>`;
     const val=r.p===null?'–':hit?Math.round(r.p*100)+' %':r.avg.toFixed(D.dec?2:2).replace('.',',');
-    const sub=hit?`${r.sum} / ${r.tot} hit`:`${r.tot} shot${r.tot>1?'s':''}`;
-    const tag=weak?(hit?'most missed':'the weakest'):top?(hit?'most hit':'the best'):'';
-    return `<div class="tg${weak?' weak':''}${top?' top':''}"><span>${D.ser?'Gong':byT?'Target':'Shot'} ${k+1}</span>
+    const sub=hit?`${r.sum} / ${r.tot} acerto`:`${r.tot} tiro${r.tot>1?'s':''}`;
+    const tag=weak?(hit?'mais falhado':'a mais fraca'):top?(hit?'mais acertado':'a melhor'):'';
+    return `<div class="tg${weak?' weak':''}${top?' top':''}"><span>${D.ser?'Gongo':byT?'Alvo':'Tiro'} ${k+1}</span>
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${rad}" fill="none" stroke="${line}" stroke-width="7"/>${arc}<circle cx="32" cy="32" r="12" fill="#121212"/><circle cx="32" cy="32" r="4" fill="none" stroke="#f6f5f0" stroke-width="1"/></svg>
       <b>${val}</b><span>${sub}</span>${tag?`<em>${tag}</em>`:''}</div>`}).join('');
 }
 function distBins(D){
   let bins;
-  if(D.kind==='hit')bins=[{l:'Hit',f:s=>s.v===1},{l:'Miss',f:s=>s.v===0}];
+  if(D.kind==='hit')bins=[{l:'Acerto',f:s=>s.v===1},{l:'Falha',f:s=>s.v===0}];
   else if(D.kind==='dec')bins=[{l:'10,x',f:s=>s.v>=10},{l:'9,x',f:s=>s.v>=9&&s.v<10},{l:'8,x',f:s=>s.v>=8&&s.v<9},{l:'7,x',f:s=>s.v>=7&&s.v<8},{l:'< 7',f:s=>s.v<7}];
   else{bins=[];if(D.mouche)bins.push({l:'X',f:s=>s.x});bins.push({l:'10',f:s=>s.v===10&&!s.x});[9,8,7,6].forEach(v=>bins.push({l:String(v),f:s=>s.v===v}));bins.push({l:'< 6',f:s=>s.v<6})}
   return bins;
@@ -759,7 +759,7 @@ function drawDistSer(bins){
   const D=d(),per=D.shots,rows=[];
   for(let i=0;i<D.n;i++){const sh=M.shots.slice(i*per,i*per+per).filter(s=>!s.g);if(kindAt(D,i)==='gong')continue;rows.push({i,sh})}
   const box=$('#dsBox');box.hidden=!rows.some(r=>r.sh.length);if(box.hidden)return;
-  $('#dsHead').innerHTML='<tr><th>Series</th>'+bins.map(b=>`<th>${b.l}</th>`).join('')+'</tr>';
+  $('#dsHead').innerHTML='<tr><th>Série</th>'+bins.map(b=>`<th>${b.l}</th>`).join('')+'</tr>';
   const ink=css('--ink')||'#1b2430';
   $('#dsBody').innerHTML=rows.map(r=>{if(!r.sh.length)return `<tr><td>S${r.i+1}</td>${bins.map(()=>'<td class="z">·</td>').join('')}</tr>`;
     return `<tr><td>S${r.i+1}${r.sh.length<per?` <span class="muted">(${r.sh.length})</span>`:''}</td>`+bins.map(b=>{const c=r.sh.filter(b.f).length,a=c/per;return c?`<td class="c" style="background:color-mix(in srgb,${ink} ${Math.round(a*70)}%,transparent);color:${a>=0.6?'var(--bg)':'var(--ink)'}">${c}</td>`:'<td class="z">0</td>'}).join('')+'</tr>'}).join('');
@@ -768,10 +768,10 @@ function drawDist(){
   const D=d(),svg=$('#dist'),W=420,Hh=150,bins=distBins(D);drawDistSer(bins);
   const pool=M.shots.filter(s=>!s.g);const counts=bins.map(b=>pool.filter(b.f).length),mx=Math.max(1,...counts),n=pool.length;
   const L=8,R=8,T=18,B=24,bw=(W-L-R)/bins.length;
-  $('#distTitle').textContent=D.kind==='hit'?'Hits and misses':'Score distribution';
+  $('#distTitle').textContent=D.kind==='hit'?'Acertos e falhas':'Distribuição dos valores';
   let g=`<line x1="${L}" x2="${W-R}" y1="${Hh-B}" y2="${Hh-B}" stroke="${css('--line')}"/>`;
   bins.forEach((b,i)=>{const c=counts[i],h=(Hh-T-B)*c/mx,x0=L+i*bw+bw*0.18,w=bw*0.64;
-    const col=(b.l==='X'||b.l==='10'||b.l==='10,x'||b.l==='Hit')?css('--ink'):css('--muted');
+    const col=(b.l==='X'||b.l==='10'||b.l==='10,x'||b.l==='Acerto')?css('--ink'):css('--muted');
     g+=`<rect x="${x0}" y="${Hh-B-h}" width="${w}" height="${Math.max(0,h)}" rx="2" fill="${col}" fill-opacity="${b.l==='X'?1:.85}"/>`;
     g+=`<text x="${x0+w/2}" y="${Hh-B-h-5}" text-anchor="middle" font-size="11" font-weight="600" fill="${css('--ink')}">${c}${n&&c?` · ${Math.round(c/n*100)} %`:''}</text>`;
     g+=`<text x="${x0+w/2}" y="${Hh-7}" text-anchor="middle" font-size="12" fill="${css('--muted')}">${b.l}</text>`});
@@ -784,7 +784,7 @@ function renderHist(){
   const key=h=>{const D=spec(h.disc,h.cat||'S1');return D.code+'/'+D.n*D.shots};const curKey=key(M);
   const same=list.filter(h=>key(h)===curKey);
   const prog=$('#prog'),W=420,Hh=130;
-  if(same.length<2){prog.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="${css('--muted')}" font-size="13">${same.length?'Save a second match to see your progress.':'Save your matches to follow your progress.'}</text>`}
+  if(same.length<2){prog.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="${css('--muted')}" font-size="13">${same.length?'Guarde uma segunda prova para ver a sua progressão.':'Guarde as suas provas para acompanhar a sua progressão.'}</text>`}
   else{
     const D=d(),v=same.map(h=>h.tot),lo=Math.min(...v),hi=Math.max(...v),pad=Math.max(1,(hi-lo)*0.2);
     const L=36,R=14,T=16,B=22,x=i=>L+(W-L-R)*i/(same.length-1),y=t=>T+(Hh-T-B)*(1-(t-(lo-pad))/((hi+pad)-(lo-pad)));
@@ -801,12 +801,12 @@ function renderHist(){
   const rec={};H.forEach(h=>{const k=key(h);if(h.complete&&(!rec[k]||h.tot>rec[k]))rec[k]=h.tot});
   $('#hist').innerHTML=list.length?list.slice().reverse().map(h=>{const D=spec(h.disc,h.cat||'S1');
     const isRec=h.complete&&rec[key(h)]===h.tot;
-    return `<div class="hrow"><div><div>${esc(h.name)||'Match'}${TYPN[h.type]?` <span class="pill">${TYPN[h.type]}</span>`:''}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('pt-PT'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · incomplete'}</div>${h.sqv&&/^https:\/\/sqm\.app\//.test(h.sqv.link||'')?`<div><a class="sqlk" href="${esc(h.sqv.link)}" target="_blank" rel="noopener" title="Abrir a prova do alvo SQ num novo separador" style="color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none">🔗 Link SQ ↗</a></div>`:''}</div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Abrir</button><button class="del" data-del="${h.saved}">Eliminar</button></div>`}).join('')
-    :'<p class="muted" style="margin:0">No saved matches.</p>';
+    return `<div class="hrow"><div><div>${esc(h.name)||'Match'}${TYPN[h.type]?` <span class="pill">${TYPN[h.type]}</span>`:''}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('pt-PT'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · incompleta'}</div>${h.sqv&&/^https:\/\/sqm\.app\//.test(h.sqv.link||'')?`<div><a class="sqlk" href="${esc(h.sqv.link)}" target="_blank" rel="noopener" title="Abrir a prova do alvo SQ num novo separador" style="color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none">🔗 Link SQ ↗</a></div>`:''}</div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Abrir</button><button class="del" data-del="${h.saved}">Eliminar</button></div>`}).join('')
+    :'<p class="muted" style="margin:0">Nenhuma prova guardada.</p>';
 }
 $('#hist').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]'),x=e.target.closest('[data-del]');
-  if(o){const h=H.find(h=>String(h.saved)===o.dataset.open);if(h){M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,type:h.type||'entrainement',place:h.place,goal:h.goal,shots:h.shots.map(s=>({...s})),sample:false,from:h.saved};if(h.sqv)M.sqv=h.sqv;sel=null;save();syncMeta();buildPad();render();flash('Match opened: your corrections will be saved when you tap “Save this match”.');window.scrollTo({top:0,behavior:'smooth'})}}
+  if(o){const h=H.find(h=>String(h.saved)===o.dataset.open);if(h){M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,type:h.type||'entrainement',place:h.place,goal:h.goal,shots:h.shots.map(s=>({...s})),sample:false,from:h.saved};if(h.sqv)M.sqv=h.sqv;sel=null;save();syncMeta();buildPad();render();flash('Prova aberta: as suas correções serão guardadas quando tocar em «Guardar esta prova».');window.scrollTo({top:0,behavior:'smooth'})}}
   if(x){if(x.dataset.armed!=='1'){x.dataset.armed='1';x.textContent='Confirmar';setTimeout(()=>{if(x.isConnected){x.dataset.armed='';x.textContent='Eliminar'}},3000);return}
     H=H.filter(h=>String(h.saved)!==x.dataset.del);store.set('mts-solo-hist',H);renderHist()}
 });
@@ -816,14 +816,14 @@ function saveMatch(){
   M.from=rec.saved;M.sample=false;store.set('mts-solo-hist',H);save();render();
 }
 $('#saveM').addEventListener('click',()=>{
-  if(!M.shots.length){flash('Enter at least one shot before saving.');return}
-  saveMatch();flash('Match saved.');
+  if(!M.shots.length){flash('Introduza pelo menos um tiro antes de guardar.');return}
+  saveMatch();flash('Prova guardada.');
 });
 let newArmed=false;
 $('#newM').addEventListener('click',()=>{
-  if(M.shots.length&&!M.from&&!M.sample&&!newArmed){newArmed=true;$('#newM .lbl').textContent='Clear without saving?';$('#newM').classList.add('warn');setTimeout(()=>{newArmed=false;$('#newM .lbl').textContent='New match';$('#newM').classList.remove('warn')},4000);return}
-  newArmed=false;$('#newM .lbl').textContent='New match';$('#newM').classList.remove('warn');
-  M={cat:M.cat||'S1',type:M.type||'entrainement',disc:wantDisc||M.disc,date:today(),name:'',shots:[],sample:false};wantDisc=null;sel=null;buildPad();pendingInt=null;save();syncMeta();render();flash('New match ready.');
+  if(M.shots.length&&!M.from&&!M.sample&&!newArmed){newArmed=true;$('#newM .lbl').textContent='Apagar sem guardar?';$('#newM').classList.add('warn');setTimeout(()=>{newArmed=false;$('#newM .lbl').textContent='Nova prova';$('#newM').classList.remove('warn')},4000);return}
+  newArmed=false;$('#newM .lbl').textContent='Nova prova';$('#newM').classList.remove('warn');
+  M={cat:M.cat||'S1',type:M.type||'entrainement',disc:wantDisc||M.disc,date:today(),name:'',shots:[],sample:false};wantDisc=null;sel=null;buildPad();pendingInt=null;save();syncMeta();render();flash('Nova prova ready.');
 });
 
 /* ---------- Import d'un export SQ (Sport Quantum, CSV) ---------- */
@@ -836,7 +836,7 @@ function sqDisc(card){const c=(card||'').toLowerCase();
   return null}
 let sqWin=null,sqLastLink=null;window.addEventListener('mts-sq-flash',e=>flash(e.detail));
 function sqApply(shots,card,src,all,start){
-  if(!shots.length){flash('No match shots found (only sighting shots?).');return}
+  if(!shots.length){flash('Nenhum tiro de prova encontrado (apenas tiros de ensaio?).');return}
   let disc=sqDisc(card);
   if(!disc){/* lien sans nom d'épreuve : on se fie à la taille des séries enregistrée par la cible */const cnt=shots.length,cur=DISC[M.disc],fq={},by={};(all||[]).filter(z=>!z.e).forEach(z=>{by[z.s]=(by[z.s]||0)+1});Object.values(by).forEach(v=>{fq[v]=(fq[v]||0)+1});const per=Object.keys(by).length>1?+Object.keys(fq).sort((a,b)=>fq[b]-fq[a])[0]:0;if(cur&&cur.n*cur.shots===cnt&&(!per||cur.shots===per)&&!M.sample)disc=M.disc;else if(per===5&&cnt===40)disc=M.disc==='vit10'?'vit10':'std10';else if(cnt===60||per===10)disc=M.disc==='c10'?'c10':'p10';else disc=M.disc}
   const D=DISC[disc]||DISC[M.disc];const N=D.n*D.shots;
@@ -858,7 +858,7 @@ function sqApply(shots,card,src,all,start){
   const st=M.sqv&&M.sqv.start;const dup=st?H.find(h=>h.disc===M.disc&&h.sqv&&h.sqv.start===st):null;
   if(dup){M.from=dup.saved;if(dup.name)M.name=dup.name;if(dup.place)M.place=dup.place;if(dup.cat)M.cat=dup.cat;if(dup.type)M.type=dup.type;if(dup.goal)M.goal=dup.goal;syncMeta()}
   saveMatch();
-  const extra=shots.length>N?` (${shots.length-N} extra shot(s) ignored)`:'';
+  const extra=shots.length>N?` (${shots.length-N} tiro(s) a mais ignorado(s))`:'';
   flash(`${list.length} tiros importados de ${src}${extra} e ${dup?'atualizados':'guardados'} em «As minhas provas».`);try{const sdt=shots.slice(0,N).reduce((a,r)=>a+(isNaN(r.sd)?(isNaN(r.si)?0:r.si):r.sd),0);window.dispatchEvent(new CustomEvent('mts-sq-import',{detail:{type:M.type||'entrainement',jour:M.date,disc:M.disc,n:list.length,score:Math.round(sdt*10)/10,lien:sqLastLink,start:(M.sqv&&M.sqv.start)||null}}))}catch(e){}
 }
 function sqImport(text){sqLastLink=null;
@@ -868,7 +868,7 @@ function sqImport(text){sqLastLink=null;
     if(t==='info card')card=f.slice(1).filter(Boolean).pop()||'';
     else if(t==='header')hdr=f.slice(1).map(h=>h.toLowerCase());
     else if(t==='impact'&&hdr){const r={};hdr.forEach((h,i)=>r[h]=f[i+1]);imp.push(r)}});
-  if(!imp.length){flash('File not recognised: this is not an SQ export (no hits found).');return}
+  if(!imp.length){flash('Ficheiro não reconhecido: não é uma exportação SQ (nenhum impacto encontrado).');return}
   const num=v=>parseFloat(String(v??'').replace(',','.'));
   const shots=imp.filter(r=>!/sight/i.test(r['serie type']||'')&&!/essai/i.test(r['serie']||''))
     .sort((a,b)=>num(a['impact order'])-num(b['impact order']))
@@ -881,7 +881,7 @@ function sqImport(text){sqLastLink=null;
 let brP=null;function loadBrotli(){if(window.BrotliDecode)return Promise.resolve();if(brP)return brP;brP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='../js/brotli-decode.min.js';sc.onload=()=>ok();sc.onerror=()=>{brP=null;ko(new Error('brotli'))};document.head.appendChild(sc)});return brP}
 async function sqLinkImport(link){sqLastLink='';
   let s='';try{const u=new URL(link.trim());s=u.searchParams.get('s')||''}catch(e){const m=/[?&]s=([^&\s]+)/.exec(link);if(m)s=decodeURIComponent(m[1])}
-  if(!s){flash('Link not recognised: paste the full SQ share link (https://sqm.app/s?s=…).');return}
+  if(!s){flash('Ligação não reconhecida: cole a ligação de partilha SQ completa (https://sqm.app/s?s=…).');return}
   sqLastLink='https://sqm.app/s?s='+encodeURIComponent(s.replace(/ /g,'+'));
   s=s.replace(/-/g,'+').replace(/_/g,'/').replace(/ /g,'+');while(s.length%4)s+='=';
   const bin=atob(s),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
@@ -889,7 +889,7 @@ async function sqLinkImport(link){sqLastLink='';
   const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);
   /* Impacts de 13 octets, suivis de 3 octets de plus quand le bit 0x01 du drapeau est mis.
      On essaie ce découpage ; s'il ne tombe pas juste, on revient à des impacts fixes de 16 octets. */
-  const sqParse=b=>{/* Format des liens SQ : l'en-tête n'a pas toujours la même longueur (14 octets quand le lien commence par la version 1, 22 avec la version 2). On essaie chaque longueur et chaque découpage (13 + 3 octets, ou 16 fixes) et on garde le plus vraisemblable. */const s24=o=>{let v=b[o]|(b[o+1]<<8)|(b[o+2]<<16);if(v&0x800000)v-=0x1000000;return v};let best=null;for(let H=12;H<=48&&H<b.length;H++)for(const m of [13,16]){const offs=[];let o=H;if(m===13){while(o+13<=b.length){offs.push(o);o+=13+((b[o]&1)?3:0)}if(o!==b.length)continue}else{if((b.length-H)%16)continue;for(;o+16<=b.length;o+=16)offs.push(o)}if(!offs.length)continue;let ok=0;for(const q of offs){if(b[q+6]<=109&&Math.abs(s24(q+7))<=100000&&Math.abs(s24(q+10))<=100000)ok++}const sc=ok/offs.length;if(!best||sc>best.sc+1e-9||(Math.abs(sc-best.sc)<1e-9&&offs.length>best.offs.length))best={sc,offs,H}}if(!best||best.sc<0.9)return null;const now=Date.now()/1000+172800,u32=k=>(b[k]|(b[k+1]<<8)|(b[k+2]<<16))+b[k+3]*16777216,okT=v=>v>1577836800&&v<now;let ts=0;if(best.H===22&&okT(u32(6)))ts=u32(6);else for(let k=0;k+4<=best.H;k++){const v=u32(k);if(okT(v)&&v>ts)ts=v}return {offs:best.offs,ts:(ts||now-172800)*1000}};const P=sqParse(b);if(!P){flash('SQ link unreadable or incomplete: check that the whole link was copied.');return}const offs=P.offs;
+  const sqParse=b=>{/* Format des liens SQ : l'en-tête n'a pas toujours la même longueur (14 octets quand le lien commence par la version 1, 22 avec la version 2). On essaie chaque longueur et chaque découpage (13 + 3 octets, ou 16 fixes) et on garde le plus vraisemblable. */const s24=o=>{let v=b[o]|(b[o+1]<<8)|(b[o+2]<<16);if(v&0x800000)v-=0x1000000;return v};let best=null;for(let H=12;H<=48&&H<b.length;H++)for(const m of [13,16]){const offs=[];let o=H;if(m===13){while(o+13<=b.length){offs.push(o);o+=13+((b[o]&1)?3:0)}if(o!==b.length)continue}else{if((b.length-H)%16)continue;for(;o+16<=b.length;o+=16)offs.push(o)}if(!offs.length)continue;let ok=0;for(const q of offs){if(b[q+6]<=109&&Math.abs(s24(q+7))<=100000&&Math.abs(s24(q+10))<=100000)ok++}const sc=ok/offs.length;if(!best||sc>best.sc+1e-9||(Math.abs(sc-best.sc)<1e-9&&offs.length>best.offs.length))best={sc,offs,H}}if(!best||best.sc<0.9)return null;const now=Date.now()/1000+172800,u32=k=>(b[k]|(b[k+1]<<8)|(b[k+2]<<16))+b[k+3]*16777216,okT=v=>v>1577836800&&v<now;let ts=0;if(best.H===22&&okT(u32(6)))ts=u32(6);else for(let k=0;k+4<=best.H;k++){const v=u32(k);if(okT(v)&&v>ts)ts=v}return {offs:best.offs,ts:(ts||now-172800)*1000}};const P=sqParse(b);if(!P){flash('Ligação SQ ilegível ou incompleta: verifique se copiou a ligação inteira.');return}const offs=P.offs;
   const start=P.ts;let t=start;const s24=o=>{let v=b[o]|(b[o+1]<<8)|(b[o+2]<<16);if(v&0x800000)v-=0x1000000;return v};
   const shots=[],all=[];
   for(const o of offs){
@@ -900,9 +900,9 @@ async function sqLinkImport(link){sqLastLink='';
     shots.push({si:Math.floor(sd+1e-9),sd:sd,x:s24(o+7)/1000,y:s24(o+10)/1000,ts:t,ord:b[o+4]});
   }
   shots.sort((a,c)=>a.ord-c.ord);
-  sqApply(shots,'','the SQ link',all,start);
+  sqApply(shots,'','a ligação SQ',all,start);
 }
-$('#sqLinkBtn').addEventListener('click',()=>{const v=$('#sqLink').value;if(!v.trim()){flash('Paste the SQ link in the field first.');return}sqLinkImport(v).then(()=>{$('#sqLink').value=''}).catch(()=>flash('Import failed: SQ link unreadable.'))});
+$('#sqLinkBtn').addEventListener('click',()=>{const v=$('#sqLink').value;if(!v.trim()){flash('Cole primeiro a ligação SQ no campo.');return}sqLinkImport(v).then(()=>{$('#sqLink').value=''}).catch(()=>flash('Import failed: SQ link unreadable.'))});
 /* ---------- Scanner le QR code de la SQ (appareil photo) ---------- */
 let scanStream=null,scanRaf=0,scanDet=null,jsqrP=null;
 function loadJsQR(){if(window.jsQR)return Promise.resolve();if(jsqrP)return jsqrP;
@@ -910,14 +910,14 @@ function loadJsQR(){if(window.jsQR)return Promise.resolve();if(jsqrP)return jsqr
 function scanStop(){cancelAnimationFrame(scanRaf);scanRaf=0;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}const v=$('#scanVid');v.srcObject=null;$('#scanPanel').hidden=true}
 async function scanStart(){
   const info=$('#scanInfo'),v=$('#scanVid');
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){flash('Camera not available in this browser: paste the SQ link in the field.');return}
-  $('#scanPanel').hidden=false;info.textContent='Allow the camera, then frame the QR code in the square.';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){flash('Câmara indisponível neste navegador: cole a ligação SQ no campo.');return}
+  $('#scanPanel').hidden=false;info.textContent='Autorize a câmara e enquadre o código QR no quadrado.';
   $('#scanPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
   try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})}
-  catch(e){info.textContent='Camera access denied. Allow it in your browser settings, or paste the SQ link.';return}
+  catch(e){info.textContent='Acesso à câmara recusado. Autorize-o nas definições do navegador ou cole a ligação SQ.';return}
   v.srcObject=scanStream;try{await v.play()}catch(e){}
   scanDet=null;try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))scanDet=new BarcodeDetector({formats:['qr_code']})}catch(e){}
-  if(!scanDet){try{await loadJsQR()}catch(e){info.textContent='QR code reader not available: paste the SQ link.';return}}
+  if(!scanDet){try{await loadJsQR()}catch(e){info.textContent='Leitor de código QR indisponível: cole a ligação SQ.';return}}
   const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});let busy=false;
   const tick=async()=>{
     if(!scanStream)return;scanRaf=requestAnimationFrame(tick);
@@ -930,9 +930,9 @@ async function scanStart(){
   };tick();
 }
 function scanFound(txt){
-  if(!/sqm\.app/i.test(txt)){$('#scanInfo').textContent='This QR code is not an SQ share link (sqm.app). Point at the SQ target’s QR code.';return}
+  if(!/sqm\.app/i.test(txt)){$('#scanInfo').textContent='Este código QR não é uma ligação de partilha SQ (sqm.app). Aponte para o código QR do alvo SQ.';return}
   scanStop();try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}
-  $('#sqLink').value=txt;flash('SQ QR code read: importing…');
+  $('#sqLink').value=txt;flash('Código QR SQ lido: a importar…');
   sqLinkImport(txt).then(()=>{$('#sqLink').value='';$('#blkShow').scrollIntoView({behavior:'smooth',block:'start'})}).catch(()=>flash('Import failed: SQ link unreadable.'));
 }
 $('#sqScan').addEventListener('click',()=>{if(scanStream){scanStop();return}scanStart()});
@@ -942,21 +942,21 @@ $('#sqLinkTog').addEventListener('click',()=>{const r=$('#sqLinkRow'),on=r.hidde
 $('#sqLink').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#sqLinkBtn').click()}});
 
 $('#sqImp').addEventListener('click',()=>$('#sqFile').click());
-$('#sqFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{sqImport(String(rd.result))}catch(err){flash('Import failed: SQ file unreadable.')}e.target.value=''};rd.readAsText(f,'utf-8')});
+$('#sqFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{sqImport(String(rd.result))}catch(err){flash('Importação falhada: ficheiro SQ ilegível.')}e.target.value=''};rd.readAsText(f,'utf-8')});
 function sqEssais(){const v=M.sqv;if(!v||!v.shots)return[];return v.shots.filter(p=>p.e).slice().sort((a,b)=>(a.t||0)-(b.t||0)||a.o-b.o)}
 function summary(){
   const D=d(),S=stats(M);
   const lines=[`${M.name||'Match'} · ${D.code} ${D.label} · ${CATN[M.cat||'S1']}${M.date?' · '+new Date(M.date).toLocaleDateString('pt-PT'):''}`];
-  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · moy. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'H':'M'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
-  {const es=sqEssais();if(es.length)lines.push(`Sighters (not counted): ${es.map(p=>D.dec?fmt(Math.round(p.sd*10)/10,true):Math.floor(p.sd+1e-9)).join(' ')}`)}
-  lines.push(`Total: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} shots of ${N()})`}`);
-  if(S.avg!==null&&D.kind!=='hit')lines.push(`Average per shot: ${S.avg.toFixed(2).replace('.',',')}${S.sdShot!=null?` · std dev. ${f2(S.sdShot)}`:''}`);
-  if(S.sdSer!=null)lines.push(`Standard deviation of series: ${f2(S.sdSer)}`);
-  if(D.mouche)lines.push(`Inner tens: ${S.mo}`);
+  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · média ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'A':'F'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
+  {const es=sqEssais();if(es.length)lines.push(`Ensaios (não contados): ${es.map(p=>D.dec?fmt(Math.round(p.sd*10)/10,true):Math.floor(p.sd+1e-9)).join(' ')}`)}
+  lines.push(`Total: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} tiros de ${N()})`}`);
+  if(S.avg!==null&&D.kind!=='hit')lines.push(`Média por tiro: ${S.avg.toFixed(2).replace('.',',')}${S.sdShot!=null?` · desvio padrão ${f2(S.sdShot)}`:''}`);
+  if(S.sdSer!=null)lines.push(`Desvio padrão das séries: ${f2(S.sdSer)}`);
+  if(D.mouche)lines.push(`Dez interiores: ${S.mo}`);
   if(M.shots.length){const rs=rankStats();
-    if(D.ser)lines.push('By gong: '+rs.map((r,k)=>`G${k+1} ${r.sum}/${r.tot}`).join(' · '));
-    else if(D.kind==='hit')lines.push('By target: '+rs.map((r,k)=>`T${k+1} ${r.sum}/${r.tot}`).join(' · '));
-    else lines.push('Average by shot number: '+rs.map((r,k)=>`${k+1}) ${r.avg===null?'–':r.avg.toFixed(2).replace('.',',')}`).join(' · '))}
+    if(D.ser)lines.push('Por gongo: '+rs.map((r,k)=>`G${k+1} ${r.sum}/${r.tot}`).join(' · '));
+    else if(D.kind==='hit')lines.push('Por alvo: '+rs.map((r,k)=>`T${k+1} ${r.sum}/${r.tot}`).join(' · '));
+    else lines.push('Média por número do tiro: '+rs.map((r,k)=>`${k+1}) ${r.avg===null?'–':r.avg.toFixed(2).replace('.',',')}`).join(' · '))}
   return lines.join('\n');
 }
 $('#shareM').addEventListener('click',async()=>{
@@ -964,14 +964,14 @@ $('#shareM').addEventListener('click',async()=>{
   
   $('#shareTxt').value=txt;
   $('#shareWa').href='https://wa.me/?text='+encodeURIComponent(txt);
-  $('#shareMail').href='mailto:?subject='+encodeURIComponent((M.name||'My match')+' · '+d().label)+'&body='+encodeURIComponent(txt);
+  $('#shareMail').href='mailto:?subject='+encodeURIComponent((M.name||'A minha prova')+' · '+d().label)+'&body='+encodeURIComponent(txt);
   $('#sharePanel').hidden=false;$('#sharePanel').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 /* ---------- L'analyse (nouvelle fenêtre, mise à jour en direct) ---------- */
 let anaOn=false;
 function anaPayload(){const D=d();return{v:1,name:M.name||'',type:M.type==='match'?'comp':'ent',date:M.date||'',place:M.place||'',cat:CATN[M.cat||'S1'],code:D.code,label:D.label,disc:M.disc,n:D.n,per:D.shots,dec:!!D.dec,mouche:!!D.mouche,kind:D.kind,ph:D.ph||null,max:D.max,shots:M.shots,sqv:M.sqv||null,sample:!!M.sample,at:Date.now()}}
 $('#anaM').addEventListener('click',()=>{
-  if(!M.shots.length){flash('Enter at least one shot before opening the analysis.');return}
+  if(!M.shots.length){flash('Introduza pelo menos um tiro antes de abrir a análise.');return}
   anaOn=true;store.set('mts-analyse-match',anaPayload());
   const w=window.open('analyse-match.html','mts-analyse');if(w){try{w.focus()}catch(e){}}else location.href='../analyse-match.html';
 });
@@ -1007,10 +1007,10 @@ $('#qrM').addEventListener('click',async()=>{
   const url=qrUrl();$('#qrLink').textContent=url;$('#qrImg').innerHTML='';
   $('#sharePanel').hidden=true;qrShow(true);$('#qrPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
   try{await loadQR();const q=qrcode(0,'M');q.addData(url);q.make();$('#qrImg').innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}
-  catch(e){$('#qrImg').innerHTML='<p style="margin:0;color:#333">QR code not available: copy the link below.</p>'}
+  catch(e){$('#qrImg').innerHTML='<p style="margin:0;color:#333">Código QR indisponível: copie a ligação abaixo.</p>'}
 });
 $('#qrClose').addEventListener('click',()=>qrShow(false));
-$('#qrCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(qrUrl());flash('Link copied.')}catch(e){flash('Copy refused: copy the link shown by hand.')}});
+$('#qrCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(qrUrl());flash('Ligação copiada.')}catch(e){flash('Cópia recusada: copie à mão a ligação apresentada.')}});
 /* ---------- PDF : partager ou imprimer ---------- */
 let jspdfP=null;
 function loadJsPDF(){if(window.jspdf)return Promise.resolve();if(jspdfP)return jspdfP;
@@ -1034,11 +1034,11 @@ async function pdfSq(doc,P){
     legs.forEach(l=>{doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(110,120,135);const ls=doc.splitTextToSize(l,cw);doc.text(ls,mL+cw/2,P.y+2.5,{align:'center'});P.y+=ls.length*3.4+1});
     if(svg)P.y+=await put(svg,cw)+2;c.querySelectorAll('.sqa-note').forEach(n=>note(n.textContent));P.y+=3};
   doc.addPage();P.y=16;
-  doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(27,36,48);doc.text('SQ target analysis',mL,P.y+4);P.y+=8;
-  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,120,135);doc.text(pdfTxt(`Scores ${dec?'in decimals':'in whole points'} · * : inner ten (X)`),mL,P.y+2);P.y+=6;
+  doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(27,36,48);doc.text('Análise do alvo SQ',mL,P.y+4);P.y+=8;
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,120,135);doc.text(pdfTxt(`Scores ${dec?'em décimas':'em pontos inteiros'} · * : inner ten (X)`),mL,P.y+2);P.y+=6;
   // Cibles
   const C=parse(SQA.cibles(v,dec)),top=C.querySelector('.sqa-top');
-  if(top){P.head('Targets',90);const w=78,y0=P.y;const hh=await put(top.querySelector('svg'),w,mL,1200);const x=mL+w+8;let yy=y0+4;
+  if(top){P.head('Alvos',90);const w=78,y0=P.y;const hh=await put(top.querySelector('svg'),w,mL,1200);const x=mL+w+8;let yy=y0+4;
     const inf=top.querySelector('.sqa-info');doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(110,120,135);doc.splitTextToSize(pdfTxt([...inf.querySelector('.sqa-cn').childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' · ')),cw-w-8).forEach(l=>{doc.text(l,x,yy);yy+=4.5});
     doc.setFont('helvetica','bold');doc.setFontSize(26);doc.setTextColor(27,36,48);doc.text(txt(inf.querySelector('.sqa-big')).replace('✱','*'),x,yy+9);yy+=16;
     doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(60,70,85);doc.text([...inf.querySelectorAll('.sqa-sers span')].map(txt).join('  |  '),x,yy);yy+=6;
@@ -1054,13 +1054,13 @@ async function pdfSq(doc,P){
       const half=Math.ceil(li.length/2);doc.setFontSize(7.5);doc.setTextColor(60,70,85);
       li.forEach((l,j)=>{const cx=x+(j<half?0:tw/2),cy=P.y+2.5+(j%half)*3.6;doc.text(l,cx,cy)});P.y+=half*3.6+4;mx=Math.max(mx,P.y)}
     P.y=mx+2}
-  note('* : inner ten (X). The numbers on the targets show the shooting order.');
+  note('* : dez interior (X). Os números nos alvos indicam a ordem de tiro.');
   // Évolution
-  P.head('Shot evolution',70);for(const c of parse(SQA.evolution(v)).querySelectorAll('.sqa-card'))await cardBlock(c);
+  P.head('Evolução dos tiros',70);for(const c of parse(SQA.evolution(v)).querySelectorAll('.sqa-card'))await cardBlock(c);
   // Séries
-  P.head('Series',70);for(const c of parse(SQA.series(v,dec)).querySelectorAll('.sqa-card'))await cardBlock(c);
+  P.head('Séries',70);for(const c of parse(SQA.series(v,dec)).querySelectorAll('.sqa-card'))await cardBlock(c);
   // Position des impacts
-  {const Pd=parse(SQA.position(v,dec,{zoom:'groupe',impacts:true})),cards=Pd.querySelectorAll('.sqa-card');P.head('Shot positions',110);
+  {const Pd=parse(SQA.position(v,dec,{zoom:'groupe',impacts:true})),cards=Pd.querySelectorAll('.sqa-card');P.head('Posição dos tiros',110);
    const y0=P.y,w=cw*0.55,inf=cards[0];const hh=await put(cards[1].querySelector('svg'),w,mL,1200);
    const x=mL+w+6,iw=cw-w-6;let yy=y0+2;const pts=[...inf.querySelectorAll('.sqa-pt')],rows=[...inf.querySelectorAll('.sqa-prow')];
    pts.forEach((p,k)=>{doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(27,36,48);doc.text(txt(p),x+iw/2,yy+4,{align:'center'});yy+=7;
@@ -1068,16 +1068,16 @@ async function pdfSq(doc,P){
      doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,120,135);doc.text(l[0],x,yy+2);doc.text(l[1],x+iw,yy+2,{align:'right'});yy+=3.5;
      doc.setFillColor(47,211,184);doc.rect(x,yy,iw*v1,3.5,'F');doc.setFillColor(107,118,132);doc.rect(x+iw*v1,yy,iw*(1-v1),3.5,'F');yy+=7;doc.text(pc[0],x,yy);doc.text(pc[1],x+iw,yy,{align:'right'});yy+=6});
    doc.setFontSize(7.5);const ls=doc.splitTextToSize(txt(inf.querySelector('.sqa-note')),iw);doc.text(ls,x,yy+2);yy+=ls.length*3.4+2;
-   doc.setFontSize(7);doc.text('Zoomed view of the group, with the heat map and numbered hits.',mL,y0+hh+3.5);
+   doc.setFontSize(7);doc.text('Vista ampliada do agrupamento, com o mapa de calor e os impactos numerados.',mL,y0+hh+3.5);
    P.y=Math.max(y0+hh+6,yy)+4}
   // Temps
-  {const T=parse(SQA.timings(v,dec)),tiles=[...T.querySelectorAll('.sqa-tile')];P.head('Time',60);
+  {const T=parse(SQA.timings(v,dec)),tiles=[...T.querySelectorAll('.sqa-tile')];P.head('Tempo',60);
    if(tiles.length){const n=Math.min(4,tiles.length),w=cw/n;tiles.forEach((t,i)=>{const c=i%n;if(c===0&&i)P.y+=19;P.ensure(18);
      doc.setDrawColor(211,217,225);doc.roundedRect(mL+c*w+1,P.y,w-2,16,2,2,'S');doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.setTextColor(27,36,48);doc.text(txt(t.querySelector('b')),mL+c*w+w/2,P.y+6.5,{align:'center'});
      doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(110,120,135);doc.text(doc.splitTextToSize(txt(t.querySelector('span')),w-5).slice(0,2),mL+c*w+w/2,P.y+10.5,{align:'center'})});P.y+=21}
    [...T.children].filter(e=>e.matches('p.sqa-note')).forEach(n=>note(n.textContent));
    const tb=T.querySelector('table');if(tb){const hd=[...tb.querySelectorAll('thead th')].map(txt),nC=hd.length,cwd=cw/nC;P.ensure(10+tb.querySelectorAll('tbody tr').length*6.5);
-     doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(60,70,85);doc.text('Time per series',mL+cw/2,P.y+3,{align:'center'});P.y+=6;
+     doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(60,70,85);doc.text('Tempo por série',mL+cw/2,P.y+3,{align:'center'});P.y+=6;
      doc.setFillColor(27,36,48);doc.rect(mL,P.y,cw,7.5,'F');doc.setTextColor(255,255,255);doc.setFontSize(7);hd.forEach((c,k)=>doc.text(doc.splitTextToSize(c,cwd-2),mL+k*cwd+cwd/2,P.y+3,{align:'center'}));P.y+=7.5;
      [...tb.querySelectorAll('tbody tr, tfoot tr')].forEach((tr,i)=>{P.ensure(6.5);const foot=tr.parentNode.tagName==='TFOOT';if(i%2&&!foot){doc.setFillColor(242,244,247);doc.rect(mL,P.y,cw,6.5,'F')}
        doc.setFont('helvetica',foot?'bold':tr.classList.contains('e')?'italic':'normal');doc.setFontSize(8.5);doc.setTextColor(27,36,48);[...tr.children].forEach((td,k)=>doc.text(txt(td),mL+k*cwd+cwd/2,P.y+4.5,{align:'center'}));
@@ -1089,23 +1089,23 @@ async function buildPDF(){
   const D=d(),S=stats(M),per=D.shots,W=210,mL=14,mR=14,cw=W-mL-mR;let y=16;
   const logo=await imgData('../img/logo.png');
   if(logo){const h=14,w=h*logo.w/logo.h;doc.addImage(logo.d,'PNG',W-mR-w,10,w,h)}
-  doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(27,36,48);doc.text('My score sheet',mL,y+4);
+  doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(27,36,48);doc.text('As minhas provas SQ',mL,y+4);
   doc.setFontSize(11);doc.setTextColor(229,71,61);doc.text(pdfTxt(`${D.code} · ${D.label}`),mL,y+11);
   y+=20;doc.setFont('helvetica','normal');doc.setTextColor(60,70,85);doc.setFontSize(10);
-  const meta=[['Match or session',M.name||'-'],['Tipo',TYPN[M.type||'entrainement']],['Category',CATN[M.cat||'S1']],['Date',M.date?new Date(M.date).toLocaleDateString('pt-PT'):'-'],['Format',`${N()} shots · ${D.n} series of ${per}`]];
+  const meta=[['Prova ou treino',M.name||'-'],['Tipo',TYPN[M.type||'entrainement']],['Categoria',CATN[M.cat||'S1']],['Data',M.date?new Date(M.date).toLocaleDateString('pt-PT'):'-'],['Formato',`${N()} tiros · ${D.n} séries de ${per}`]];
   const colW=cw/meta.length;meta.forEach((m,i)=>{doc.setFontSize(8);doc.setTextColor(110,120,135);doc.text(pdfTxt(m[0].toUpperCase()),mL+i*colW,y);doc.setFontSize(10.5);doc.setTextColor(27,36,48);doc.text(doc.splitTextToSize(pdfTxt(m[1]),colW-3).slice(0,2),mL+i*colW,y+5)});
-  y+=15;doc.setFontSize(9);doc.setTextColor(110,120,135);doc.text('Shooter:',mL,y);doc.text('Club :',mL+cw/2,y);doc.setDrawColor(190,198,210);doc.line(mL+14,y+0.6,mL+cw/2-6,y+0.6);doc.line(mL+cw/2+11,y+0.6,mL+cw,y+0.6);
+  y+=15;doc.setFontSize(9);doc.setTextColor(110,120,135);doc.text('Atirador:',mL,y);doc.text('Club :',mL+cw/2,y);doc.setDrawColor(190,198,210);doc.line(mL+14,y+0.6,mL+cw/2-6,y+0.6);doc.line(mL+cw/2+11,y+0.6,mL+cw,y+0.6);
   y+=8;
   // tableau des séries
   const labW=D.ph?24:14,totW=20,cellW=(cw-labW-totW)/per,rh=9;
   doc.setFillColor(27,36,48);doc.rect(mL,y,cw,7,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);
-  doc.text('Series',mL+2,y+4.8);for(let k=0;k<per;k++)doc.text(D.kind==='hit'?`C${k+1}`:String(k+1),mL+labW+k*cellW+cellW/2,y+4.8,{align:'center'});doc.text('Total',mL+cw-totW/2,y+4.8,{align:'center'});
+  doc.text('Série',mL+2,y+4.8);for(let k=0;k<per;k++)doc.text(D.kind==='hit'?`C${k+1}`:String(k+1),mL+labW+k*cellW+cellW/2,y+4.8,{align:'center'});doc.text('Total',mL+cw-totW/2,y+4.8,{align:'center'});
   y+=7;
   {const es=sqEssais();for(let r=0;r<es.length;r+=per){const part=es.slice(r,r+per);doc.setFillColor(236,238,242);doc.rect(mL,y,cw,rh,'F');doc.setDrawColor(211,217,225);doc.line(mL,y+rh,mL+cw,y+rh);
-    doc.setTextColor(110,120,135);doc.setFont('helvetica','bolditalic');doc.setFontSize(8.5);if(!r)doc.text('Sighters',mL+2,y+5.2);doc.setFont('helvetica','italic');doc.setFontSize(9.5);
+    doc.setTextColor(110,120,135);doc.setFont('helvetica','bolditalic');doc.setFontSize(8.5);if(!r)doc.text('Ensaios',mL+2,y+5.2);doc.setFont('helvetica','italic');doc.setFontSize(9.5);
     part.forEach((p,k)=>doc.text(D.dec?fmt(Math.round(p.sd*10)/10,true):String(Math.floor(p.sd+1e-9))+(p.x10?'*':''),mL+labW+k*cellW+cellW/2,y+5.8,{align:'center'}));
     doc.text(fmt(Math.round(part.reduce((a,p)=>a+(D.dec?p.sd:Math.floor(p.sd+1e-9)),0)*10)/10,D.dec),mL+cw-totW/2,y+5.8,{align:'center'});y+=rh}
-    if(es.length){doc.setFont('helvetica','italic');doc.setFontSize(6.5);doc.setTextColor(110,120,135);doc.text('Sighting shots not counted in the total.'.replace(/é/g,'é'),mL+cw,y+3,{align:'right'});y+=4}}
+    if(es.length){doc.setFont('helvetica','italic');doc.setFontSize(6.5);doc.setTextColor(110,120,135);doc.text('Tiros de ensaio não contados no total.'.replace(/é/g,'é'),mL+cw,y+3,{align:'right'});y+=4}}
   S.ser.forEach((s,i)=>{
     if(y>270){doc.addPage();y=16}
     if(i%2)doc.setFillColor(242,244,247),doc.rect(mL,y,cw,rh,'F');
@@ -1118,22 +1118,22 @@ async function buildPDF(){
     doc.setTextColor(27,36,48);doc.setFont('helvetica','bold');doc.text(s.shots.length?fmt(s.tot,D.dec):'',mL+cw-totW/2,y+5.8,{align:'center'});
     y+=rh});
   doc.setFillColor(229,71,61);doc.rect(mL,y,cw,9,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(11);
-  doc.text('TOTAL',mL+2,y+6);doc.text(pdfTxt(`${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':`  (${S.n} shots of ${N()})`}`),mL+cw-2,y+6,{align:'right'});
+  doc.text('TOTAL',mL+2,y+6);doc.text(pdfTxt(`${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':`  (${S.n} tiros de ${N()})`}`),mL+cw-2,y+6,{align:'right'});
   y+=15;
   // statistiques
   const ensure=h=>{if(y+h>282){doc.addPage();y=16}};
   const head=(txt,need)=>{y+=3;ensure(need||52);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(27,36,48);doc.text(pdfTxt(txt),mL,y);y+=5};
   const full=S.ser.filter(s=>s.full),avgSer=full.length?full.reduce((a,s)=>a+s.tot,0)/full.length:null;
   const tiles=[];
-  if(S.avg!==null&&D.kind!=='hit')tiles.push(['Average per shot',S.avg.toFixed(2).replace('.',',')]);
-  if(S.sdShot!=null&&D.kind!=='hit')tiles.push(['Standard deviation per shot',f2(S.sdShot)]);
-  if(S.sdSer!=null)tiles.push(['Standard deviation of series',f2(S.sdSer)]);
-  if(!S.complete&&S.proj!==null)tiles.push(['Projected total',fmt(Math.round(S.proj*10)/10,D.dec)]);
-  if(D.mouche)tiles.push(['Inner tens',String(S.mo)]);
-  if(D.kind==='hit')tiles.push(['Hits',`${S.tot} / ${S.n}`]);
-  if(S.best)tiles.push(['Best series',`S${S.best.i+1} · ${fmt(S.best.tot,D.dec)}`]);
-  if(S.worst)tiles.push(['Worst series',`S${S.worst.i+1} · ${fmt(S.worst.tot,D.dec)}`]);
-  if(S.best&&S.worst)tiles.push(['Best / worst gap',fmt(Math.round((S.best.tot-S.worst.tot)*10)/10,D.dec)]);
+  if(S.avg!==null&&D.kind!=='hit')tiles.push(['Média por tiro',S.avg.toFixed(2).replace('.',',')]);
+  if(S.sdShot!=null&&D.kind!=='hit')tiles.push(['Desvio padrão por tiro',f2(S.sdShot)]);
+  if(S.sdSer!=null)tiles.push(['Desvio padrão das séries',f2(S.sdSer)]);
+  if(!S.complete&&S.proj!==null)tiles.push(['Total projetado',fmt(Math.round(S.proj*10)/10,D.dec)]);
+  if(D.mouche)tiles.push(['Dez interiores',String(S.mo)]);
+  if(D.kind==='hit')tiles.push(['Acertos',`${S.tot} / ${S.n}`]);
+  if(S.best)tiles.push(['Melhor série',`S${S.best.i+1} · ${fmt(S.best.tot,D.dec)}`]);
+  if(S.worst)tiles.push(['Pior série',`S${S.worst.i+1} · ${fmt(S.worst.tot,D.dec)}`]);
+  if(S.best&&S.worst)tiles.push(['Diferença melhor / pior',fmt(Math.round((S.best.tot-S.worst.tot)*10)/10,D.dec)]);
   if(tiles.length){const per2=Math.min(tiles.length,4),w=cw/per2;
     tiles.forEach((x,i)=>{const r=Math.floor(i/per2),c=i%per2;if(c===0&&r>0)y+=19;ensure(18);
       doc.setDrawColor(211,217,225);doc.roundedRect(mL+c*w+1,y,w-2,16,2,2,'S');doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(27,36,48);doc.text(pdfTxt(x[1]),mL+c*w+w/2,y+7.5,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(110,120,135);doc.text(pdfTxt(x[0]),mL+c*w+w/2,y+12.5,{align:'center'})});
@@ -1152,14 +1152,14 @@ async function buildPDF(){
   if(S.n){
     head('Series');
     const tv=S.ser.map(s=>s.shots.length?s.tot:null);
-    bars(tv,S.ser.map((s,i)=>`S${i+1}`),{min:D.kind==='hit'?0:null,fmt:v=>fmt(v,D.dec),ref:avgSer,refLabel:avgSer!==null?`average ${fmt(Math.round(avgSer*10)/10,D.dec)}`:'',color:(v,i)=>S.best&&S.best.i===i?[61,143,42]:(S.worst&&S.worst.i===i&&S.best.i!==i?[229,71,61]:[44,111,183])});
+    bars(tv,S.ser.map((s,i)=>`S${i+1}`),{min:D.kind==='hit'?0:null,fmt:v=>fmt(v,D.dec),ref:avgSer,refLabel:avgSer!==null?`média ${fmt(Math.round(avgSer*10)/10,D.dec)}`:'',color:(v,i)=>S.best&&S.best.i===i?[61,143,42]:(S.worst&&S.worst.i===i&&S.best.i!==i?[229,71,61]:[44,111,183])});
     const rs=rankStats(),hit=D.kind==='hit',byT=hit||D.targets;
-    head(hit?'Hits per target':D.targets?'Average per target':'Average by shot number');
+    head(hit?'Acertos por alvo':D.targets?'Média por alvo':'Média por número do tiro');
     const rv=rs.map(r=>hit?(r.tot?r.sum:null):r.avg);const def=rv.filter(v=>v!==null),rmx=def.length?Math.max(...def):null,rmn=def.length?Math.min(...def):null;
     bars(rv,rs.map((r,k)=>byT?`C${k+1}`:`${k+1}`),{min:hit?0:null,fmt:v=>hit?String(v):v.toFixed(2).replace('.',','),color:v=>v===rmx&&rmx!==rmn?[61,143,42]:(v===rmn&&rmx!==rmn?[229,71,61]:[44,111,183])});
     // détail par série
-    head('Series detail',22);
-    const cols=['Series','Total','Avg/shot','Std dev.',D.kind==='hit'?'Hits':`10${D.mouche?' (X)':''}`,'Lowest','Gap'],cwd=cw/cols.length;
+    head('Detalhe das séries',22);
+    const cols=['Série','Total','Média/tiro','Desvio p.',D.kind==='hit'?'Acertos':`10${D.mouche?' (X)':''}`,'Mais baixo','Diferença'],cwd=cw/cols.length;
     ensure(7);doc.setFillColor(27,36,48);doc.rect(mL,y,cw,6.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8);cols.forEach((c,i)=>doc.text(pdfTxt(c),mL+i*cwd+cwd/2,y+4.4,{align:'center'}));y+=6.5;
     doc.setFont('helvetica','normal');
     S.ser.forEach((s,i)=>{ensure(6.5);if(i%2){doc.setFillColor(242,244,247);doc.rect(mL,y,cw,6.5,'F')}doc.setTextColor(27,36,48);doc.setFontSize(8.5);
@@ -1167,19 +1167,19 @@ async function buildPDF(){
       const v=s.shots.map(x=>x.v),mn=Math.min(...v),n10=D.kind==='hit'?v.filter(x=>x>=1).length:v.filter(x=>x>=10).length,nx=s.shots.filter(x=>x.x).length,diff=s.full&&avgSer!==null?s.tot-avgSer:null;
       const row=[`S${i+1}${s.full?'':` (${s.shots.length})`}`,fmt(s.tot,D.dec),D.kind==='hit'?'-':(s.tot/s.shots.length).toFixed(2).replace('.',','),D.kind==='hit'?'-':f2(sdev(v)),`${n10}${D.mouche&&nx?` (${nx})`:''}`,D.kind==='hit'?'-':fmt(mn,D.dec),diff===null?'-':(diff>0?'+':'')+fmt(Math.round(diff*10)/10,D.dec)];
       row.forEach((c,k)=>{if(k===6&&diff!==null)doc.setTextColor(diff>=0?20:200,diff>=0?120:50,diff>=0?110:40);else doc.setTextColor(27,36,48);doc.text(pdfTxt(c),mL+k*cwd+cwd/2,y+4.5,{align:'center'})});y+=6.5});
-    doc.setFontSize(7);doc.setTextColor(110,120,135);ensure(6);doc.text('Gap: difference from the average of the complete series.',mL,y+3.5);y+=9;
+    doc.setFontSize(7);doc.setTextColor(110,120,135);ensure(6);doc.text('Diferença: desvio em relação à média das séries completas.',mL,y+3.5);y+=9;
     // répartition
     let bins;
-    if(D.kind==='hit')bins=[{l:'Hit',f:s=>s.v===1},{l:'Miss',f:s=>s.v===0}];
+    if(D.kind==='hit')bins=[{l:'Acerto',f:s=>s.v===1},{l:'Falha',f:s=>s.v===0}];
     else if(D.kind==='dec')bins=[{l:'10,x',f:s=>s.v>=10},{l:'9,x',f:s=>s.v>=9&&s.v<10},{l:'8,x',f:s=>s.v>=8&&s.v<9},{l:'7,x',f:s=>s.v>=7&&s.v<8},{l:'< 7',f:s=>s.v<7}];
     else{bins=[];if(D.mouche)bins.push({l:'X',f:s=>s.x});bins.push({l:'10',f:s=>s.v===10&&!s.x});[9,8,7,6].forEach(v=>bins.push({l:String(v),f:s=>s.v===v}));bins.push({l:'< 6',f:s=>s.v<6})}
     const counts=bins.map(b=>M.shots.filter(b.f).length);
-    head(D.kind==='hit'?'Hits and misses':'Score distribution');
+    head(D.kind==='hit'?'Acertos e falhas':'Distribuição dos valores');
     bars(counts,bins.map(b=>b.l),{min:0,h:32,fmt:v=>`${v} · ${Math.round(v/S.n*100)} %`,color:(v,i)=>i===0?[27,36,48]:[110,120,135]});
     // répartition par série
     {const rows=[];for(let i=0;i<D.n;i++){if(kindAt(D,i)==='gong')continue;const sh=M.shots.slice(i*per,i*per+per).filter(s=>!s.g);if(sh.length)rows.push({i,sh})}
-     if(rows.length){head('Score distribution by series',14+rows.length*6.5);const cwd=cw/(bins.length+1);
-      doc.setFillColor(27,36,48);doc.rect(mL,y,cw,6.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('Series',mL+cwd/2,y+4.4,{align:'center'});bins.forEach((b,k)=>doc.text(pdfTxt(b.l),mL+(k+1)*cwd+cwd/2,y+4.4,{align:'center'}));y+=6.5;
+     if(rows.length){head('Distribuição dos valores por série',14+rows.length*6.5);const cwd=cw/(bins.length+1);
+      doc.setFillColor(27,36,48);doc.rect(mL,y,cw,6.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('Série',mL+cwd/2,y+4.4,{align:'center'});bins.forEach((b,k)=>doc.text(pdfTxt(b.l),mL+(k+1)*cwd+cwd/2,y+4.4,{align:'center'}));y+=6.5;
       rows.forEach(r=>{ensure(6.5);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(27,36,48);doc.text(`S${r.i+1}`,mL+cwd/2,y+4.5,{align:'center'});
         bins.forEach((b,k)=>{const c=r.sh.filter(b.f).length,a=c/per;if(c){const g=Math.round(255-a*150);doc.setFillColor(g,g,Math.min(255,g+6));doc.rect(mL+(k+1)*cwd+0.4,y+0.4,cwd-0.8,5.7,'F')}
           doc.setFont('helvetica',c?'bold':'normal');doc.setTextColor(c?27:150,c?36:160,c?48:170);doc.text(String(c),mL+(k+1)*cwd+cwd/2,y+4.5,{align:'center'})});
@@ -1187,7 +1187,7 @@ async function buildPDF(){
   }
   await pdfSq(doc,{mL,cw,W,get y(){return y},set y(v){y=v},ensure,head});
   const np=doc.getNumberOfPages();for(let pg=1;pg<=np;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(140,150,165);doc.text(pdfTxt(`MonTirSportif · sq.montirsportif.com/pt/enregistrer-match.html · ${new Date().toLocaleDateString('pt-PT')}${np>1?` · page ${pg}/${np}`:''}`),W/2,290,{align:'center'})}
-  const fname=`score-sheet-${(M.date||today())}-${D.code}`.replace(/[^\w\-]+/g,'-')+'.pdf';
+  const fname=`folha-de-prova-${(M.date||today())}-${D.code}`.replace(/[^\w\-]+/g,'-')+'.pdf';
   return{doc,fname};
 }
 /* Export CSV des coups du match : avec la séance SQ (essais, positions, temps) quand elle est connue, sinon les valeurs saisies. */
@@ -1202,17 +1202,17 @@ $('#csvM').addEventListener('click',()=>{const L={"title": "Descarregar os tiros
   const dd=v&&v.start?new Date(v.start):(M.date?new Date(M.date):new Date()),name=(v?'SQ_':'Match_')+dd.getFullYear()+'-'+two(dd.getMonth()+1)+'-'+two(dd.getDate())+(v?'_'+two(dd.getHours())+two(dd.getMinutes()):'')+'.csv';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);flash(L.ok)});
 $('#pdfM').addEventListener('click',async()=>{
-  if(!M.shots.length){flash('Enter at least one shot before creating the PDF.');return}
-  let r;try{flash('Creating the PDF…');r=await buildPDF()}catch(e){flash('The PDF could not be created (try again in a moment).');return}
+  if(!M.shots.length){flash('Introduza pelo menos um tiro antes de criar o PDF.');return}
+  let r;try{flash('A criar o PDF…');r=await buildPDF()}catch(e){flash('Não foi possível criar o PDF (tente de novo dentro de momentos).');return}
   const blob=r.doc.output('blob');const file=new File([blob],r.fname,{type:'application/pdf'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:M.name||'My score sheet'});flash('PDF shared.');return}}catch(e){if(e&&e.name==='AbortError'){flash('');return}}
-  r.doc.save(r.fname);flash('PDF downloaded.');
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:M.name||'My score sheet'});flash('PDF partilhado.');return}}catch(e){if(e&&e.name==='AbortError'){flash('');return}}
+  r.doc.save(r.fname);flash('PDF descarregado.');
 });
 $('#printM').addEventListener('click',async()=>{
-  if(!M.shots.length){flash('Enter at least one shot before printing.');return}
+  if(!M.shots.length){flash('Introduza pelo menos um tiro antes de imprimir.');return}
   const mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   const w=mobile?window.open('','_blank'):null;
-  let r;try{r=await buildPDF()}catch(e){if(w)w.close();flash('The PDF could not be created (try again in a moment).');return}
+  let r;try{r=await buildPDF()}catch(e){if(w)w.close();flash('Não foi possível criar o PDF (tente de novo dentro de momentos).');return}
   r.doc.autoPrint();const url=r.doc.output('bloburl');
   if(mobile){if(w)w.location.href=url;else r.doc.save(r.fname);return}
   let f=document.getElementById('fmPrintFrame');if(f)f.remove();
@@ -1221,7 +1221,7 @@ $('#printM').addEventListener('click',async()=>{
   document.body.appendChild(f);
 });
 
-$('#shareCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#shareTxt').value);flash('Summary copied.')}catch(e){$('#shareTxt').select();flash('Copy refused: the text is selected, copy it by hand.')}});
+$('#shareCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#shareTxt').value);flash('Resumo copiado.')}catch(e){$('#shareTxt').select();flash('Cópia recusada: o texto está selecionado, copie-o à mão.')}});
 /* Loupe */
 let loupeSer=null;
 function setLoupe(on){FM.classList.toggle('loupe',on);$('#loupe').setAttribute('aria-pressed',String(on));loupeSer=null;store.set('mts-solo-loupe',on);render()}
@@ -1236,7 +1236,7 @@ let flashT=null;function flash(t){$('#msg').textContent=t;clearTimeout(flashT);f
 (function(){let q=null;try{q=new URLSearchParams(location.search).get('epreuve')}catch(e){}
   if(!q||!DISC[q]||q===M.disc)return;
   if(!M.shots.length||M.sample){M={cat:M.cat||store.get('mts-solo-cat','S1'),disc:q,date:today(),name:'',shots:[],sample:false};save()}
-  else{wantDisc=q;setTimeout(()=>flash(`Your current match (${d().label}) is kept. For ${spec(q,M.cat||'S1').label}, tap “New match”.`),50)}
+  else{wantDisc=q;setTimeout(()=>flash(`Your current match (${d().label}) is kept. For ${spec(q,M.cat||'S1').label}, tap “Nova prova”.`),50)}
 })();
 if(store.get('mts-solo-loupe',false)){FM.classList.add('loupe');$('#loupe').setAttribute('aria-pressed','true')}
 syncMeta();buildPad();render();
@@ -1282,16 +1282,16 @@ syncMeta();buildPad();render();
 
   /* Bilan */
   var labels={
-    position:['The position','find your natural point of aim, without forcing with the arm','#position'],
-    prise:['The grip','moderate, consistent pressure','#prise'],
-    visee:['Aiming','focus on the front sight, not the target','#visee'],
-    respiration:['Breathing','shorter aiming, in a calm pause','#respiration'],
-    lacher:['The trigger release','continuous pressure, no trigger jerk','#lacher'],
-    routine:['The routine','the same sequence for every shot','#routine'],
-    mental:['Mental preparation','think about the technique, not the score','#mental'],
-    reglages:['Adjusting the pistol','centre your group with the rear sight','#reglages'],
-    physique:['Physical preparation','strengthen your hold and arm endurance','#physique'],
-    tactique:['Tactical preparation','manage your time and emotions in a match','#tactique']
+    position:['A posição','encontre o seu ponto natural de pontaria, sem forçar com o braço','#position'],
+    prise:['A empunhadura','pressão moderada e constante','#prise'],
+    visee:['A pontaria','concentre-se no ponto de mira, não no alvo','#visee'],
+    respiration:['Respiração','pontaria mais curta, numa pausa tranquila','#respiration'],
+    lacher:['O disparo','pressão contínua, sem puxão no gatilho','#lacher'],
+    routine:['A rotina','a mesma sequência em cada tiro','#routine'],
+    mental:['Preparação mental','pense na técnica, não no resultado','#mental'],
+    reglages:['Afinação da pistola','centre o agrupamento com a alça de mira','#reglages'],
+    physique:['Preparação física','reforce a estabilidade e a resistência do braço','#physique'],
+    tactique:['Preparação tática','gira o seu tempo e as suas emoções em prova','#tactique']
   };
   var order=['position','prise','visee','respiration','lacher','routine','mental','reglages','physique','tactique'];
   document.querySelectorAll('#bilan input').forEach(function(c){
@@ -1299,8 +1299,8 @@ syncMeta();buildPad();render();
       var on={}; document.querySelectorAll('#bilan input:checked').forEach(function(x){on[x.dataset.s]=1});
       var keys=order.filter(function(k){return on[k]});
       var box=document.getElementById('reco');
-      if(!keys.length){ box.innerHTML='<p style="color:var(--mut)">Tick one or more boxes: the sections to work on first will appear here.</p>'; return; }
-      box.innerHTML='<p>Work in this order:</p>'+keys.map(function(k,i){var l=labels[k];return '<a href="'+l[2]+'"><span>'+(i+1)+'. '+l[0]+'</span> — '+l[1]+'</a>';}).join('');
+      if(!keys.length){ box.innerHTML='<p style="color:var(--mut)">Assinale uma ou mais caixas: as secções a trabalhar primeiro aparecem aqui.</p>'; return; }
+      box.innerHTML='<p>Trabalhe por esta ordem:</p>'+keys.map(function(k,i){var l=labels[k];return '<a href="'+l[2]+'"><span>'+(i+1)+'. '+l[0]+'</span> — '+l[1]+'</a>';}).join('');
     });
   });
 
@@ -1330,12 +1330,12 @@ syncMeta();buildPad();render();
   /* Plan de match */
   var btn=document.getElementById('copyplan');
   if(btn) btn.addEventListener('click',function(){
-    var t='MY MATCH PLAN\n'; document.querySelectorAll('#planform label').forEach(function(l){
+    var t='O MEU PLANO DE PROVA\n'; document.querySelectorAll('#planform label').forEach(function(l){
       var f=l.querySelector('input,textarea'); if(f) t+='\n'+l.firstChild.textContent.trim()+' : '+(f.value.trim()||'—');
     });
     var msg=document.getElementById('copied');
-    try{ navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied!';},function(){msg.textContent='Copying is not possible here: select the text by hand.';}); }
-    catch(e){ msg.textContent='Copying is not possible here: select the text by hand.'; }
+    try{ navigator.clipboard.writeText(t).then(function(){msg.textContent='Copiado!';},function(){msg.textContent='Não é possível copiar aqui: selecione o texto à mão.';}); }
+    catch(e){ msg.textContent='Não é possível copiar aqui: selecione o texto à mão.'; }
   });
 </script>
 <script>(function(){var n=0;window.addEventListener("hashchange",function(){n++;});
