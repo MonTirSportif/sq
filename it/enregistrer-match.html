@@ -638,7 +638,7 @@ function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=de
   const curSer=sel!==null?Math.floor(sel/per):Math.min(D.n-1,Math.floor(n/per));
   $('#serTitle').textContent=S.complete&&sel===null?'Gara completa':`Serie ${curSer+1} di ${D.n}`;
   const ct=S.ser[curSer];
-  $('#serInfo').textContent=sel!==null?`Correzione del colpo ${sel%per+1}`:`${TYPN[M.type]?TYPN[M.type]+' · ':''}${D.ph?D.ph[curSer]+' · ':''}${ct.shots.length}/${per} colpi · ${fmt(ct.tot,D.dec)} pt`;
+  $('#serInfo').textContent=sel!==null?`Correzione del colpo ${sel%per+1}`:`${TYPN[M.type]?TYPN[M.type]+' · ':''}${esc(D.label)} · ${D.ph?D.ph[curSer]+' · ':''}${ct.shots.length}/${per} colpi · ${fmt(ct.tot,D.dec)} pt`;
   $('#clearSel').hidden=sel===null;
   $('#undo .lbl').textContent=sel!==null?'Annulla la correzione':'Elimina l’ultimo colpo';
   renderPending();
