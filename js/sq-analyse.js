@@ -88,7 +88,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sqa-zt');if(b&&
 document.addEventListener('keydown',e=>{if(e.key==='Escape')zoomClose()});
 (function(){const st=document.createElement('style');st.textContent=`
 #fm .sqa-zt{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;min-height:0;border-radius:8px}
-#fm .sqa-zt:focus-visible{outline:3px solid #12938a;outline-offset:2px}
+#fm .sqa-zt:focus-visible{outline:3px solid #0e756e;outline-offset:2px}
 #fm .sqa-zt svg{width:100%;height:auto;display:block}
 #fm .sqa-top{grid-template-columns:minmax(120px,200px) 1fr;gap:.8rem}
 #fm .sqa-top>div:first-child{padding:8px}
@@ -114,7 +114,7 @@ html.sqz-on{overflow:hidden}
 .sqz-t svg{width:100%;height:auto;max-height:min(70vh,560px);display:block;margin:0 auto;border-radius:8px}
 .sqz-seg{display:flex;border:1px solid var(--line,#d3d9e1);border-radius:10px;overflow:hidden;align-self:center}
 .sqz-seg button{border:0;border-radius:0;background:none;color:inherit;min-height:40px;padding:6px 12px;font-size:.88rem;cursor:pointer}
-.sqz-seg button[aria-pressed="true"]{background:#12938a;color:#fff}
+.sqz-seg button[aria-pressed="true"]{background:#0e756e;color:#fff}
 .sqz-lst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.1rem 1rem;font-variant-numeric:tabular-nums}
 .sqz-lst li{display:grid;grid-template-columns:2.4rem 2.6rem 1rem 1rem;align-items:center;gap:.2rem}
 .sqz-lst .n{color:var(--mut,#6b7684);font-size:.8rem}.sqz-lst svg{width:14px;height:14px}

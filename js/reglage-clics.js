@@ -159,7 +159,7 @@
 
   /* ---------- Interface ---------- */
   const st = document.createElement('style');
-  st.textContent = `#rc{--rc:#12938a;font-variant-numeric:tabular-nums}#rc .rc-card{background:#fff;border:1px solid var(--line,#dde2e8);border-radius:14px;padding:1rem 1.1rem;margin-top:1rem}
+  st.textContent = `#rc{--rc:#0e756e;font-variant-numeric:tabular-nums}#rc .rc-card{background:#fff;border:1px solid var(--line,#dde2e8);border-radius:14px;padding:1rem 1.1rem;margin-top:1rem}
 #rc .rc-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;align-items:start}@media(max-width:800px){#rc .rc-grid{grid-template-columns:minmax(0,1fr)}}
 #rc .rc-tg{width:100%;max-width:520px;aspect-ratio:1;display:block;margin:auto;border-radius:12px;touch-action:manipulation}
 #rc .rc-b{fill:rgba(160,170,180,.35);stroke:#8a96a3;stroke-width:.25;stroke-dasharray:.6 .5}#rc .rc-a{fill:#e4572e;stroke:#fff;stroke-width:.3}
