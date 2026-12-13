@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-13-stab';
+var VERSION = 'mts-sq-2026-12-13-stab2';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -62,7 +62,7 @@ var PRECACHE = [
   "it/offline.html",
   "de/offline.html",
   "es/offline.html",
-  "css/site.css?v=20261213stab",
+  "css/site.css?v=20261213stab2",
   "fonts/barlow-condensed-latin-600-normal.woff2",
   "fonts/barlow-condensed-latin-700-normal.woff2",
   "fonts/inter-latin-400-normal.woff2",
