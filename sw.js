@@ -83,7 +83,7 @@ var PRECACHE = [
   "img/sportquantum-logo.webp",
   "js/listen.js?v=20261207pt",
   "js/sq-statut.js?v=20261208off",
-  "js/nav.js?v=20261213stabq14",
+  "js/nav.js?v=20261214secu",
   "js/search.js?v=20261207ptq14",
   "js/share.js?v=20261207ptq14",
   "manifest.webmanifest"
