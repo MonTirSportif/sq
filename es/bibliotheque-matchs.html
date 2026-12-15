@@ -64,13 +64,19 @@
 #bibliotheque-matchs .pill.inc{background:#fdecea;color:#a93226}
 #bibliotheque-matchs .bmsg{min-height:1.4em;font-weight:600;color:var(--accent,#08705F);margin:.4rem 0}
 #bibliotheque-matchs .brow-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
-#bDlg{border:1px solid var(--line,#d8dee6);border-radius:14px;padding:1rem 1.1rem;max-width:420px;width:calc(100% - 2rem);background:var(--card,#fff);color:inherit}
-#bDlg::backdrop{background:rgba(11,43,38,.45)}
-#bDlg label{display:block;font-size:.9rem;font-weight:600;margin:.55rem 0 .2rem}
-#bDlg input,#bDlg select{font:inherit;width:100%;box-sizing:border-box;min-height:40px;padding:.3rem .6rem;border:1px solid var(--line,#d8dee6);border-radius:10px;background:var(--bg,#fff);color:inherit}
-#bDlg .row{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
+#bDlg,#fDlg{border:1px solid var(--line,#d8dee6);border-radius:14px;padding:1rem 1.1rem;max-width:420px;width:calc(100% - 2rem);background:var(--card,#fff);color:inherit}
+#bDlg::backdrop,#fDlg::backdrop{background:rgba(11,43,38,.45)}
+#bDlg label,#fDlg label{display:block;font-size:.9rem;font-weight:600;margin:.55rem 0 .2rem}
+#bDlg input,#bDlg select,#fDlg input{font:inherit;width:100%;box-sizing:border-box;min-height:40px;padding:.3rem .6rem;border:1px solid var(--line,#d8dee6);border-radius:10px;background:var(--bg,#fff);color:inherit}
+#bDlg .row,#fDlg .row{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
+#bibliotheque-matchs .bfold{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem;margin:.6rem 0}
+#bibliotheque-matchs .bfc{background:var(--card,#fff);border:1px solid var(--line,#d8dee6);border-left:5px solid var(--accent,#08705F);border-radius:12px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.35rem}
+#bibliotheque-matchs .bfc.on{box-shadow:0 0 0 2px var(--accent,#08705F) inset}
+#bibliotheque-matchs .bfc b{font-size:1.05rem;word-break:break-word}
+#bibliotheque-matchs .bfc .bact{grid-column:auto}
+#bibliotheque-matchs .bsel{font:inherit;font-size:.85rem;min-height:32px;padding:.15rem .5rem;border:1px solid var(--line,#d8dee6);border-radius:999px;background:var(--card,#fff);color:inherit;max-width:220px}
 @media (max-width:560px){#bibliotheque-matchs .bact{grid-column:1/4}}
-@media print{#bibliotheque-matchs .bfil,#bibliotheque-matchs .bbar,#bibliotheque-matchs .bact,#bibliotheque-matchs .brow input,#bib-sauvegarde,#bib-doublons{display:none!important}}
+@media print{#bibliotheque-matchs .bfil,#bibliotheque-matchs .bbar,#bibliotheque-matchs .bact,#bibliotheque-matchs .brow input,#bib-sauvegarde,#bib-doublons,#bib-dossiers .bact,#bNewF{display:none!important}}
 </style>
 </head>
 <body>
@@ -82,11 +88,12 @@
 <div class="theme-head"><img class="th-illus" src="../img/illus/trophy-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← Volver</a><div class="kicker">El grupo SQ</div><h1>Mi biblioteca de matches</h1>
 <p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-15">Actualizado el 15 de diciembre de 2026</time></p>
 <p class="lead">Todos los matches y entrenamientos que recupera de la diana SQ se guardan en este dispositivo. Aquí puede encontrarlos, renombrarlos, ordenarlos, quitar los duplicados y hacer una copia de seguridad para conservarlos o pasarlos a otro dispositivo.</p>
-<nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#bib-resume">Vista general</a></li><li><a href="#bib-liste">Todos mis matches</a></li><li><a href="#bib-doublons">Duplicados</a></li><li><a href="#bib-sauvegarde">Copia de seguridad y restauración</a></li><li><a href="#bib-compte">¿Y mi cuenta SQ?</a></li></ul></nav></div>
+<nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#bib-resume">Vista general</a></li><li><a href="#bib-dossiers">Mis carpetas</a></li><li><a href="#bib-liste">Todos mis matches</a></li><li><a href="#bib-doublons">Duplicados</a></li><li><a href="#bib-sauvegarde">Copia de seguridad y restauración</a></li><li><a href="#bib-compte">¿Y mi cuenta SQ?</a></li></ul></nav></div>
 <section class="first" id="bib-resume" data-no-i18n><h2>Vista general</h2><div class="bsum" id="bSum"></div><p class="bmeta" id="bRange" style="margin:0"></p></section>
+<section id="bib-dossiers" data-no-i18n><h2>Mis carpetas</h2><p>Ordene sus matches en carpetas: una temporada, un campeonato, una preparación… Un match va en una sola carpeta. Borrar una carpeta no borra sus matches: vuelven a «Sin carpeta».</p><button type="button" class="bbtn pri" id="bNewF">+ Nueva carpeta</button><div class="bfold" id="bFold"></div><div class="bmsg" id="bMsgF" aria-live="polite"></div></section>
 <section id="bib-liste" data-no-i18n><h2>Todos mis matches</h2>
-<div class="bfil"><input type="search" id="fQ" placeholder="Buscar un nombre, un lugar…" aria-label="Buscar un nombre, un lugar…"><select id="fD" aria-label="Todas las pruebas"></select><select id="fT" aria-label="Competiciones y entrenamientos"><option value="">Competiciones y entrenamientos</option><option value="entrainement">Entrenamiento</option><option value="match">Competición</option></select><select id="fY" aria-label="Todos los años"></select><select id="fO" aria-label="Más recientes primero"><option value="new">Más recientes primero</option><option value="old">Más antiguos primero</option><option value="best">Mejores puntuaciones primero</option><option value="name">Por nombre</option></select></div>
-<div class="bbar"><label style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer"><input type="checkbox" id="bAll" style="width:20px;height:20px">Seleccionar todo</label><span class="bmeta" id="bCount"></span><button type="button" class="bbtn warn" id="bDelSel" disabled>Borrar la selección</button><button type="button" class="bbtn" id="bExpSel" disabled>Exportar la selección</button></div>
+<div class="bfil"><input type="search" id="fQ" placeholder="Buscar un nombre, un lugar…" aria-label="Buscar un nombre, un lugar…"><select id="fF" aria-label="Todas las carpetas"></select><select id="fD" aria-label="Todas las pruebas"></select><select id="fT" aria-label="Competiciones y entrenamientos"><option value="">Competiciones y entrenamientos</option><option value="entrainement">Entrenamiento</option><option value="match">Competición</option></select><select id="fY" aria-label="Todos los años"></select><select id="fO" aria-label="Más recientes primero"><option value="new">Más recientes primero</option><option value="old">Más antiguos primero</option><option value="best">Mejores puntuaciones primero</option><option value="name">Por nombre</option></select></div>
+<div class="bbar"><label style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer"><input type="checkbox" id="bAll" style="width:20px;height:20px">Seleccionar todo</label><span class="bmeta" id="bCount"></span><button type="button" class="bbtn warn" id="bDelSel" disabled>Borrar la selección</button><button type="button" class="bbtn" id="bExpSel" disabled>Exportar la selección</button><select class="bsel" id="bMove" disabled aria-label="Guardar la selección en…"></select></div>
 <div class="bmsg" id="bMsg" aria-live="polite"></div>
 <div class="blist" id="bList"></div>
 <p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Volver arriba</a></p></section>
@@ -98,6 +105,8 @@
 <dialog id="bDlg" data-no-i18n aria-labelledby="bDlgT"><form id="bForm" method="dialog"><h2 id="bDlgT" style="margin:0 0 .3rem;font-size:1.2rem">Modificar el match</h2>
 <label for="eN">Nombre</label><input id="eN" maxlength="80"><label for="eD">Fecha</label><input id="eD" type="date"><label for="eT">Tipo</label><select id="eT"></select><label for="eP">Lugar</label><input id="eP" maxlength="80"><label for="eC">Categoría</label><select id="eC"></select>
 <div class="row"><button type="button" class="bbtn" id="eCancel">Cancelar</button><button type="submit" class="bbtn pri">Guardar</button></div></form></dialog>
+<dialog id="fDlg" data-no-i18n aria-labelledby="fDlgT"><form id="fForm" method="dialog"><h2 id="fDlgT" style="margin:0 0 .3rem;font-size:1.2rem"></h2><label for="fN">Nombre de la carpeta</label><input id="fN" maxlength="60" autocomplete="off"><p class="bmeta" id="fErr" style="color:#c0392b;min-height:1.2em;margin:.3rem 0 0"></p>
+<div class="row"><button type="button" class="bbtn" id="fCancel">Cancelar</button><button type="submit" class="bbtn pri" id="fOk"></button></div></form></dialog>
 <p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://sq.montirsportif.com/es/bibliotheque-matchs.html</p>
 </main>
 <footer> <img alt="MonTirSportif" class="footlogo" src="../img/logo-es.webp" width="939" height="449"/> <p><b>MonTirSportif</b> — La pasión por el tiro y por compartir. Escríbenos: <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
@@ -113,14 +122,20 @@
 <script src="../js/listen.js?v=20261207pt"></script>
 <script>
 (function(){
-var T={"loc": "es-ES", "maj": "Actualizado el 15 de diciembre de 2026", "t": "Mi biblioteca de matches", "st": "Mi biblioteca de matches – MonTirSportif", "d": "Gestione todos sus matches y entrenamientos SQ guardados en este dispositivo: buscar, renombrar, borrar, quitar duplicados, hacer una copia de seguridad y restaurarla.", "lead": "Todos los matches y entrenamientos que recupera de la diana SQ se guardan en este dispositivo. Aquí puede encontrarlos, renombrarlos, ordenarlos, quitar los duplicados y hacer una copia de seguridad para conservarlos o pasarlos a otro dispositivo.", "hub": "Buscar, renombrar, borrar, hacer una copia y restaurarla", "s_sum": "Vista general", "s_list": "Todos mis matches", "s_dup": "Duplicados", "s_bak": "Copia de seguridad y restauración", "s_acc": "¿Y mi cuenta SQ?", "k_all": "Matches y entrenamientos", "k_m": "Competiciones", "k_e": "Entrenamientos", "k_d": "Pruebas", "range": "Del {a} al {b}", "space": "Espacio usado en este dispositivo: {k} KB", "q": "Buscar un nombre, un lugar…", "f_d": "Todas las pruebas", "f_t": "Competiciones y entrenamientos", "f_y": "Todos los años", "o_new": "Más recientes primero", "o_old": "Más antiguos primero", "o_best": "Mejores puntuaciones primero", "o_name": "Por nombre", "selall": "Seleccionar todo", "nsel": "{n} seleccionado(s)", "delsel": "Borrar la selección", "confirm": "Confirmar", "expsel": "Exportar la selección", "open": "Abrir", "ana": "Analizar", "edit": "Modificar", "dele": "Borrar", "inc": "incompleto", "shots": "{n} disparos", "rec": "récord", "link": "Enlace SQ", "none": "Todavía no hay ningún match en la biblioteca.", "get": "Recuperar un match o un entrenamiento →", "nonef": "Ningún match corresponde a su búsqueda.", "showing": "{n} de {t}", "dup0": "Ningún duplicado: cada match aparece una sola vez.", "dupn": "{n} duplicado(s): el mismo match está guardado varias veces.", "dupbtn": "Quitar los duplicados (conservar un ejemplar)", "dupdone": "{n} duplicado(s) quitado(s).", "bak": "La biblioteca se guarda en este navegador: si borra sus datos o cambia de dispositivo, desaparece. Haga una copia de seguridad de vez en cuando y restáurela en el nuevo dispositivo.", "expj": "Exportar la copia (.json)", "expc": "Exportar como hoja de cálculo (.csv)", "imp": "Restaurar una copia", "clr": "Borrar todo", "clr2": "¿Borrar de verdad toda la biblioteca?", "impok": "{a} match(es) añadido(s), {b} ya presente(s).", "impko": "Archivo no reconocido: no es una copia de la biblioteca.", "cleared": "Biblioteca borrada.", "deleted": "{n} match(es) borrado(s).", "saved": "Cambios guardados.", "dlg": "Modificar el match", "fn": "Nombre", "fd": "Fecha", "ft": "Tipo", "fp": "Lugar", "fc": "Categoría", "ok": "Guardar", "cancel": "Cancelar", "acc": "La biblioteca está en este dispositivo. Cuando ha iniciado sesión, cada match recuperado también se guarda en su cuenta SQ: la lista de la cuenta, su exportación y el borrado de sus resultados están en «Gestionar tu cuenta». Borrar un match aquí no lo quita de su cuenta.", "l_acc": "Gestionar tu cuenta →", "l_mm": "Mis matches y mis gráficos →", "csv": ["fecha", "nombre", "tipo", "prueba", "categoría", "total", "disparos", "completo", "lugar", "enlace SQ"], "yes": "sí", "no": "no", "file": "biblioteca-matches", "unnamed": "Match sin nombre"},LB={"disc": {"std10": "Pistola estándar 10 m", "vit10": "Pistola velocidad 10 m", "v37": "Pistola tiro rápido 3/7 a 10 m", "c3x20": "Carabina 10 m 3 posiciones (3x20)", "cm10": "Blanco móvil 10 m", "p10": "Pistola de aire 10 m", "c10": "Carabina de aire 10 m", "p25": "Pistola 25 m", "pc25": "Pistola percusión central 25 m", "vo25": "Pistola tiro rápido 25 m", "std25": "Pistola estándar 25 m", "t830": "TAR Pistola / revólver, armas reglamentarias recientes", "t831": "TAR Velocidad reglamentaria", "t832": "TAR Pistola / revólver, armas reglamentarias históricas", "t810": "TAR Fusil de repetición manual", "t811": "TAR Fusil modificado gran calibre", "t812": "TAR Fusil modificado pequeño calibre", "t813": "TAR Fusil de cualquier tipo, sentado", "t815": "TAR Fusil semiautomático gran calibre", "t816": "TAR Fusil semiautomático pequeño calibre", "t820": "TAR Carabina militar de iniciación", "t821": "TAR Carabina semiautomática .22 LR", "t822": "TAR Carabina de iniciación, sentado", "t823": "TAR Carabina militar de match", "p50": "Pistola 50 m"}, "catn": {"PO": "Poussin", "BE": "Benjamín", "MI": "Minime", "CA": "Cadete", "JU": "Júnior", "S1": "Senior 1", "S2": "Senior 2", "S3": "Senior 3", "D1": "Dama 1", "D2": "Dama 2", "D3": "Dama 3"}, "typn": {"entrainement": "Entrenamiento", "match": "Competición"}, "dcode": {"t830": "830", "t831": "831", "t832": "832", "t810": "810", "t811": "811", "t812": "812", "t813": "813", "t815": "815", "t816": "816", "t820": "820", "t821": "821", "t822": "822", "t823": "823", "c3x20": "3x20", "cm10": "CM", "v37": "3/7", "p10": "100", "c10": "104", "vit10": "102", "std10": "103", "p25": "252", "pc25": "251", "vo25": "253", "std25": "250", "p50": "500"}},FEUILLE="mi-hoja";
+var T={"loc": "es-ES", "maj": "Actualizado el 15 de diciembre de 2026", "t": "Mi biblioteca de matches", "st": "Mi biblioteca de matches – MonTirSportif", "d": "Gestione todos sus matches y entrenamientos SQ guardados en este dispositivo: buscar, renombrar, borrar, quitar duplicados, hacer una copia de seguridad y restaurarla.", "lead": "Todos los matches y entrenamientos que recupera de la diana SQ se guardan en este dispositivo. Aquí puede encontrarlos, renombrarlos, ordenarlos, quitar los duplicados y hacer una copia de seguridad para conservarlos o pasarlos a otro dispositivo.", "hub": "Buscar, renombrar, borrar, hacer una copia y restaurarla", "s_sum": "Vista general", "s_list": "Todos mis matches", "s_dup": "Duplicados", "s_bak": "Copia de seguridad y restauración", "s_acc": "¿Y mi cuenta SQ?", "k_all": "Matches y entrenamientos", "k_m": "Competiciones", "k_e": "Entrenamientos", "k_d": "Pruebas", "range": "Del {a} al {b}", "space": "Espacio usado en este dispositivo: {k} KB", "q": "Buscar un nombre, un lugar…", "f_d": "Todas las pruebas", "f_t": "Competiciones y entrenamientos", "f_y": "Todos los años", "o_new": "Más recientes primero", "o_old": "Más antiguos primero", "o_best": "Mejores puntuaciones primero", "o_name": "Por nombre", "selall": "Seleccionar todo", "nsel": "{n} seleccionado(s)", "delsel": "Borrar la selección", "confirm": "Confirmar", "expsel": "Exportar la selección", "open": "Abrir", "ana": "Analizar", "edit": "Modificar", "dele": "Borrar", "inc": "incompleto", "shots": "{n} disparos", "rec": "récord", "link": "Enlace SQ", "none": "Todavía no hay ningún match en la biblioteca.", "get": "Recuperar un match o un entrenamiento →", "nonef": "Ningún match corresponde a su búsqueda.", "showing": "{n} de {t}", "dup0": "Ningún duplicado: cada match aparece una sola vez.", "dupn": "{n} duplicado(s): el mismo match está guardado varias veces.", "dupbtn": "Quitar los duplicados (conservar un ejemplar)", "dupdone": "{n} duplicado(s) quitado(s).", "bak": "La biblioteca se guarda en este navegador: si borra sus datos o cambia de dispositivo, desaparece. Haga una copia de seguridad de vez en cuando y restáurela en el nuevo dispositivo.", "expj": "Exportar la copia (.json)", "expc": "Exportar como hoja de cálculo (.csv)", "imp": "Restaurar una copia", "clr": "Borrar todo", "clr2": "¿Borrar de verdad toda la biblioteca?", "impok": "{a} match(es) añadido(s), {b} ya presente(s).", "impko": "Archivo no reconocido: no es una copia de la biblioteca.", "cleared": "Biblioteca borrada.", "deleted": "{n} match(es) borrado(s).", "saved": "Cambios guardados.", "dlg": "Modificar el match", "fn": "Nombre", "fd": "Fecha", "ft": "Tipo", "fp": "Lugar", "fc": "Categoría", "ok": "Guardar", "cancel": "Cancelar", "acc": "La biblioteca está en este dispositivo. Cuando ha iniciado sesión, cada match recuperado también se guarda en su cuenta SQ: la lista de la cuenta, su exportación y el borrado de sus resultados están en «Gestionar tu cuenta». Borrar un match aquí no lo quita de su cuenta.", "l_acc": "Gestionar tu cuenta →", "l_mm": "Mis matches y mis gráficos →", "csv": ["fecha", "nombre", "tipo", "prueba", "categoría", "total", "disparos", "completo", "lugar", "enlace SQ", "carpeta"], "yes": "sí", "no": "no", "file": "biblioteca-matches", "unnamed": "Match sin nombre", "s_fol": "Mis carpetas", "fol_lead": "Ordene sus matches en carpetas: una temporada, un campeonato, una preparación… Un match va en una sola carpeta. Borrar una carpeta no borra sus matches: vuelven a «Sin carpeta».", "k_f": "Carpetas", "f_all": "Todas las carpetas", "f_none": "Sin carpeta", "newf": "Nueva carpeta", "fname": "Nombre de la carpeta", "create": "Crear", "see": "Ver", "rename": "Renombrar", "delf": "Borrar", "delf2": "Confirmar", "fexists": "Ya existe una carpeta con este nombre.", "fcreated": "Carpeta «{n}» creada.", "frenamed": "Carpeta renombrada «{n}».", "fdeleted": "Carpeta «{n}» borrada; sus {k} match(es) se conservan, sin carpeta.", "fmoved": "{n} match(es) guardado(s) en «{f}».", "fout": "{n} match(es) sacado(s) de su carpeta.", "move": "Guardar la selección en…", "fcount": "{n} match(es)", "fempty": "Todavía no hay carpetas: cree la primera.", "fol": "Carpeta", "rentitle": "Renombrar la carpeta", "fneed": "Dé un nombre a la carpeta."},LB={"disc": {"std10": "Pistola estándar 10 m", "vit10": "Pistola velocidad 10 m", "v37": "Pistola tiro rápido 3/7 a 10 m", "c3x20": "Carabina 10 m 3 posiciones (3x20)", "cm10": "Blanco móvil 10 m", "p10": "Pistola de aire 10 m", "c10": "Carabina de aire 10 m", "p25": "Pistola 25 m", "pc25": "Pistola percusión central 25 m", "vo25": "Pistola tiro rápido 25 m", "std25": "Pistola estándar 25 m", "t830": "TAR Pistola / revólver, armas reglamentarias recientes", "t831": "TAR Velocidad reglamentaria", "t832": "TAR Pistola / revólver, armas reglamentarias históricas", "t810": "TAR Fusil de repetición manual", "t811": "TAR Fusil modificado gran calibre", "t812": "TAR Fusil modificado pequeño calibre", "t813": "TAR Fusil de cualquier tipo, sentado", "t815": "TAR Fusil semiautomático gran calibre", "t816": "TAR Fusil semiautomático pequeño calibre", "t820": "TAR Carabina militar de iniciación", "t821": "TAR Carabina semiautomática .22 LR", "t822": "TAR Carabina de iniciación, sentado", "t823": "TAR Carabina militar de match", "p50": "Pistola 50 m"}, "catn": {"PO": "Poussin", "BE": "Benjamín", "MI": "Minime", "CA": "Cadete", "JU": "Júnior", "S1": "Senior 1", "S2": "Senior 2", "S3": "Senior 3", "D1": "Dama 1", "D2": "Dama 2", "D3": "Dama 3"}, "typn": {"entrainement": "Entrenamiento", "match": "Competición"}, "dcode": {"t830": "830", "t831": "831", "t832": "832", "t810": "810", "t811": "811", "t812": "812", "t813": "813", "t815": "815", "t816": "816", "t820": "820", "t821": "821", "t822": "822", "t823": "823", "c3x20": "3x20", "cm10": "CM", "v37": "3/7", "p10": "100", "c10": "104", "vit10": "102", "std10": "103", "p25": "252", "pc25": "251", "vo25": "253", "std25": "250", "p50": "500"}},FEUILLE="mi-hoja";
 var $=function(s){return document.querySelector(s)};
 function fm(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function get(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 var H=get('mts-solo-hist',[]);if(!Array.isArray(H))H=[];
-var sel={},armed={};
+var sel={},armed={},FSEL='*';
+var D=get('mts-sq-dossiers',null);if(!D||!Array.isArray(D.f))D={f:[],a:{}};if(!D.a)D.a={};
+function saveD(){put('mts-sq-dossiers',D)}
+function fid(h){var x=D.a[String(h.saved)];return x&&D.f.some(function(f){return f.id===x})?x:''}
+function fname(id){var f=D.f.find(function(f){return f.id===id});return f?f.name:''}
+function fsorted(){return D.f.slice().sort(function(a,b){return a.name.localeCompare(b.name,T.loc)})}
+function fopts(cur,first){return (first||'')+'<option value="">'+esc(T.f_none)+'</option>'+fsorted().map(function(f){return'<option value="'+f.id+'"'+(f.id===cur?' selected':'')+'>'+esc(f.name)+'</option>'}).join('')}
 function saveH(){put('mts-solo-hist',H)}
 function dl(d){if(!d)return'';var x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString(T.loc)}
 function dn(h){return LB.disc[h.disc]||h.disc||''}
@@ -138,7 +153,7 @@ function renderSum(){
   var nm=H.filter(function(h){return h.type==='match'}).length,ne=H.length-nm,ds={};H.forEach(function(h){ds[h.disc]=1});
   var dates=H.map(function(h){return h.date}).filter(Boolean).sort();
   var kb=0;try{kb=Math.round(((localStorage.getItem('mts-solo-hist')||'').length*2)/1024)}catch(e){}
-  $('#bSum').innerHTML='<div><b>'+H.length+'</b><span>'+T.k_all+'</span></div><div><b>'+nm+'</b><span>'+T.k_m+'</span></div><div><b>'+ne+'</b><span>'+T.k_e+'</span></div><div><b>'+Object.keys(ds).length+'</b><span>'+T.k_d+'</span></div>';
+  $('#bSum').innerHTML='<div><b>'+H.length+'</b><span>'+T.k_all+'</span></div><div><b>'+nm+'</b><span>'+T.k_m+'</span></div><div><b>'+ne+'</b><span>'+T.k_e+'</span></div><div><b>'+Object.keys(ds).length+'</b><span>'+T.k_d+'</span></div><div><b>'+D.f.length+'</b><span>'+T.k_f+'</span></div>';
   $('#bRange').textContent=(dates.length?fm(T.range,{a:dl(dates[0]),b:dl(dates[dates.length-1])})+' · ':'')+fm(T.space,{k:kb});
 }
 /* ----- filtres ----- */
@@ -148,12 +163,14 @@ function fillFilters(){
   fd.innerHTML='<option value="">'+esc(T.f_d)+'</option>'+Object.keys(ds).sort(function(a,b){return dn({disc:a}).localeCompare(dn({disc:b}))}).map(function(k){return'<option value="'+k+'">'+esc(dn({disc:k}))+'</option>'}).join('');
   fy.innerHTML='<option value="">'+esc(T.f_y)+'</option>'+Object.keys(ys).sort().reverse().map(function(y){return'<option>'+y+'</option>'}).join('');
   if(ds[cd])fd.value=cd;if(ys[cy])fy.value=cy;
+  var ff=$('#fF');if(FSEL!=='*'&&FSEL!==''&&!D.f.some(function(f){return f.id===FSEL}))FSEL='*';ff.innerHTML='<option value="*">'+esc(T.f_all)+'</option>'+fopts('');ff.value=FSEL;
+  $('#bMove').innerHTML='<option value="-">'+esc(T.move)+'</option>'+fopts('');
 }
 function visible(){
-  var q=($('#fQ').value||'').trim().toLowerCase(),d=$('#fD').value,t=$('#fT').value,y=$('#fY').value,o=$('#fO').value;
+  var q=($('#fQ').value||'').trim().toLowerCase(),fo=$('#fF').value,d=$('#fD').value,t=$('#fT').value,y=$('#fY').value,o=$('#fO').value;
   var L=H.filter(function(h){
-    if(d&&h.disc!==d)return false;if(t&&(h.type||'entrainement')!==t)return false;if(y&&(h.date||'').slice(0,4)!==y)return false;
-    if(q&&((h.name||'')+' '+(h.place||'')+' '+dn(h)+' '+code(h)).toLowerCase().indexOf(q)<0)return false;return true});
+    if(fo!=='*'&&fid(h)!==fo)return false;if(d&&h.disc!==d)return false;if(t&&(h.type||'entrainement')!==t)return false;if(y&&(h.date||'').slice(0,4)!==y)return false;
+    if(q&&((h.name||'')+' '+(h.place||'')+' '+dn(h)+' '+code(h)+' '+fname(fid(h))).toLowerCase().indexOf(q)<0)return false;return true});
   L.sort(function(a,b){
     if(o==='old')return (a.date||'').localeCompare(b.date||'')||a.saved-b.saved;
     if(o==='best')return num(b.tot)-num(a.tot)||(b.date||'').localeCompare(a.date||'');
@@ -175,19 +192,22 @@ function renderList(){
     return '<div class="brow'+(sel[id]?' sel':'')+'" data-id="'+id+'"><input type="checkbox" aria-label="'+esc(h.name||T.unnamed)+'"'+(sel[id]?' checked':'')+'>'
       +'<div><div class="bname">'+esc(h.name||T.unnamed)+' <span class="pill">'+esc(LB.typn[h.type||'entrainement']||'')+'</span>'+(isRec?' <span class="pill up">'+esc(T.rec)+'</span>':'')+(h.complete?'':' <span class="pill inc">'+esc(T.inc)+'</span>')+'</div><div class="bmeta">'+meta+link+'</div></div>'
       +'<div class="btot">'+fmt(h.tot)+'</div>'
-      +'<div class="bact"><button type="button" class="bbtn pri" data-a="open">'+esc(T.open)+'</button><button type="button" class="bbtn" data-a="ana">'+esc(T.ana)+'</button><button type="button" class="bbtn" data-a="edit">'+esc(T.edit)+'</button><button type="button" class="bbtn warn" data-a="del">'+esc(T.dele)+'</button></div></div>'}).join('');
+      +'<div class="bact"><select class="bsel" data-a="fold" aria-label="'+esc(T.fol)+'">'+fopts(fid(h))+'</select><button type="button" class="bbtn pri" data-a="open">'+esc(T.open)+'</button><button type="button" class="bbtn" data-a="ana">'+esc(T.ana)+'</button><button type="button" class="bbtn" data-a="edit">'+esc(T.edit)+'</button><button type="button" class="bbtn warn" data-a="del">'+esc(T.dele)+'</button></div></div>'}).join('');
   var ns=Object.keys(sel).length;
   $('#bCount').textContent=(L.length!==H.length?fm(T.showing,{n:L.length,t:H.length})+' · ':'')+fm(T.nsel,{n:ns});
-  $('#bDelSel').disabled=!ns;$('#bExpSel').disabled=!ns;
+  $('#bDelSel').disabled=!ns;$('#bExpSel').disabled=!ns;$('#bMove').disabled=!ns;
   var all=$('#bAll');all.checked=L.length>0&&L.every(function(h){return sel[String(h.saved)]});all.disabled=!L.length;
 }
 /* ----- doublons ----- */
 function dups(){var seen={},out=[];H.slice().sort(function(a,b){return a.saved-b.saved}).forEach(function(h){var s=sig(h);if(seen[s])out.push(h);else seen[s]=1});return out}
 function renderDup(){var d=dups();$('#bDup').textContent=d.length?fm(T.dupn,{n:d.length}):T.dup0;$('#bDupBtn').hidden=!d.length}
-function all(){renderSum();fillFilters();renderList();renderDup()}
+function renderFold(){var c={};H.forEach(function(h){var x=fid(h);c[x]=(c[x]||0)+1});var cur=$('#fF').value;
+  var card=function(id,name,n,tools){return '<div class="bfc'+(cur===id?' on':'')+'" data-f="'+id+'"><b>'+esc(name)+'</b><span class="bmeta">'+fm(T.fcount,{n:n||0})+'</span><div class="bact"><button type="button" class="bbtn pri" data-fa="see">'+esc(T.see)+'</button>'+(tools?'<button type="button" class="bbtn" data-fa="ren">'+esc(T.rename)+'</button><button type="button" class="bbtn warn" data-fa="del">'+esc(T.delf)+'</button>':'')+'</div></div>'};
+  $('#bFold').innerHTML=fsorted().map(function(f){return card(f.id,f.name,c[f.id],true)}).join('')+(D.f.length?card('',T.f_none,c[''],false):'<p class="bmeta">'+esc(T.fempty)+'</p>')}
+function all(){renderSum();fillFilters();renderFold();renderList();renderDup()}
 /* ----- suppression ----- */
 function cur(){return get('mts-solo-cur',null)}
-function removeIds(ids){var set={};ids.forEach(function(i){set[i]=1});var n=H.length;H=H.filter(function(h){return !set[String(h.saved)]});n-=H.length;saveH();
+function removeIds(ids){var set={};ids.forEach(function(i){set[i]=1;delete D.a[i]});saveD();var n=H.length;H=H.filter(function(h){return !set[String(h.saved)]});n-=H.length;saveH();
   var c=cur();if(c&&c.from&&set[String(c.from)]){delete c.from;put('mts-solo-cur',c)}ids.forEach(function(i){delete sel[i]});return n}
 /* ----- ouvrir ----- */
 function openIn(h,page){var M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,type:h.type||'entrainement',place:h.place,goal:h.goal,shots:(h.shots||[]).map(function(s){return Object.assign({},s)}),sample:false,from:h.saved};
@@ -195,20 +215,38 @@ function openIn(h,page){var M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.na
 /* ----- export ----- */
 function download(name,type,text){var b=new Blob([text],{type:type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function expJson(L,suffix){download(T.file+(suffix||'')+'-'+today()+'.json','application/json',JSON.stringify({app:'mts-sq-bibliotheque',v:1,date:new Date().toISOString(),matchs:L},null,1))}
+function expJson(L,suffix){download(T.file+(suffix||'')+'-'+today()+'.json','application/json',JSON.stringify((function(){var ids={},a={};L.forEach(function(h){var x=fid(h);if(x){a[String(h.saved)]=x;ids[x]=1}});return{app:'mts-sq-bibliotheque',v:2,date:new Date().toISOString(),matchs:L,dossiers:D.f.filter(function(f){return L===H||ids[f.id]}),rangement:a}})(),null,1))}
 function csvCell(v){v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function expCsv(L){var rows=[T.csv].concat(L.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'')}).map(function(h){
-  return [h.date||'',h.name||'',LB.typn[h.type||'entrainement']||'',(code(h)?code(h)+' ':'')+dn(h),h.cat?(LB.catn[h.cat]||h.cat):'',String(num(h.tot)).replace('.',','),(h.shots||[]).length,h.complete?T.yes:T.no,h.place||'',h.sqv&&h.sqv.link?h.sqv.link.replace(/ /g,'+').replace(/\+/g,'%2B'):'']}));
+  return [h.date||'',h.name||'',LB.typn[h.type||'entrainement']||'',(code(h)?code(h)+' ':'')+dn(h),h.cat?(LB.catn[h.cat]||h.cat):'',String(num(h.tot)).replace('.',','),(h.shots||[]).length,h.complete?T.yes:T.no,h.place||'',h.sqv&&h.sqv.link?h.sqv.link.replace(/ /g,'+').replace(/\+/g,'%2B'):'',fname(fid(h))]}));
   download(T.file+'-'+today()+'.csv','text/csv;charset=utf-8','﻿'+rows.map(function(r){return r.map(csvCell).join(';')}).join('\r\n'))}
 /* ----- import ----- */
 function valid(h){return h&&typeof h==='object'&&typeof h.disc==='string'&&Array.isArray(h.shots)}
 function importText(txt){var d;try{d=JSON.parse(txt)}catch(e){flash(T.impko);return}
   var L=Array.isArray(d)?d:(d&&Array.isArray(d.matchs)?d.matchs:null);if(!L||!L.length||!L.every(valid)){flash(T.impko);return}
-  var have={},sv={},a=0,b=0;H.forEach(function(h){have[sig(h)]=1;sv[String(h.saved)]=1});
-  L.forEach(function(h){var s=sig(h);if(have[s]){b++;return}var x=Object.assign({},h);if(!x.saved||sv[String(x.saved)])x.saved=Date.now()+a;sv[String(x.saved)]=1;have[s]=1;H.push(x);a++});
-  saveH();all();flash(fm(T.impok,{a:a,b:b}))}
+  var have={},sv={},a=0,b=0,fmap={},rg=(d&&d.rangement)||{};H.forEach(function(h){have[sig(h)]=1;sv[String(h.saved)]=1});
+  ((d&&Array.isArray(d.dossiers))?d.dossiers:[]).forEach(function(f){if(!f||!f.id||!f.name)return;var ex=D.f.find(function(x){return x.name.toLowerCase()===String(f.name).toLowerCase()});if(ex)fmap[f.id]=ex.id;else{var nid='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);D.f.push({id:nid,name:String(f.name).slice(0,60)});fmap[f.id]=nid}});
+  L.forEach(function(h){var s=sig(h),old=String(h.saved),tgt=fmap[rg[old]];if(have[s]){b++;var ex=H.find(function(y){return sig(y)===s});if(ex&&tgt&&!fid(ex))D.a[String(ex.saved)]=tgt;return}var x=Object.assign({},h);if(!x.saved||sv[String(x.saved)])x.saved=Date.now()+a;sv[String(x.saved)]=1;have[s]=1;H.push(x);if(tgt)D.a[String(x.saved)]=tgt;a++});
+  saveH();saveD();all();flash(fm(T.impok,{a:a,b:b}))}
 /* ----- événements ----- */
 ['#fQ','#fD','#fT','#fY','#fO'].forEach(function(s){$(s).addEventListener(s==='#fQ'?'input':'change',renderList)});
+$('#fF').addEventListener('change',function(e){FSEL=e.target.value;renderFold();renderList()});
+function setFold(ids,to){ids.forEach(function(i){if(to)D.a[i]=to;else delete D.a[i]});saveD();all();flash(to?fm(T.fmoved,{n:ids.length,f:fname(to)}):fm(T.fout,{n:ids.length}))}
+$('#bMove').addEventListener('change',function(e){var v=e.target.value;if(v==='-')return;setFold(Object.keys(sel),v);e.target.value='-'});
+$('#bList').addEventListener('change',function(e){if(e.target.dataset.a!=='fold')return;var id=e.target.closest('.brow').dataset.id;setFold([id],e.target.value)});
+var fdlg=$('#fDlg'),fedit=null;
+function fflash(t){var m=$('#bMsgF');m.textContent=t;clearTimeout(fflash.t);fflash.t=setTimeout(function(){m.textContent=''},6000)}
+function fopen(f){fedit=f||null;$('#fDlgT').textContent=f?T.rentitle:T.newf;$('#fOk').textContent=f?T.ok:T.create;$('#fN').value=f?f.name:'';$('#fErr').textContent='';if(fdlg.showModal)fdlg.showModal();else fdlg.setAttribute('open','');$('#fN').focus()}
+$('#bNewF').addEventListener('click',function(){fopen(null)});
+$('#fCancel').addEventListener('click',function(){fdlg.close?fdlg.close():fdlg.removeAttribute('open')});
+$('#fForm').addEventListener('submit',function(e){e.preventDefault();var n=$('#fN').value.trim().replace(/\s+/g,' ');if(!n){$('#fErr').textContent=T.fneed;return}
+  if(D.f.some(function(f){return f!==fedit&&f.name.toLowerCase()===n.toLowerCase()})){$('#fErr').textContent=T.fexists;return}
+  if(fedit){fedit.name=n;fflash(fm(T.frenamed,{n:n}))}else{D.f.push({id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n});fflash(fm(T.fcreated,{n:n}))}
+  saveD();fdlg.close?fdlg.close():fdlg.removeAttribute('open');all()});
+$('#bFold').addEventListener('click',function(e){var b=e.target.closest('[data-fa]');if(!b)return;var id=b.closest('.bfc').dataset.f,f=D.f.find(function(x){return x.id===id});
+  if(b.dataset.fa==='see'){FSEL=id;$('#fF').value=id;renderFold();renderList();document.getElementById('bib-liste').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(b.dataset.fa==='ren'&&f)fopen(f);
+  else if(b.dataset.fa==='del'&&f)arm(b,T.delf2,function(){var k=0;Object.keys(D.a).forEach(function(m){if(D.a[m]===id){delete D.a[m];k++}});D.f=D.f.filter(function(x){return x.id!==id});saveD();if(FSEL===id)FSEL='*';all();fflash(fm(T.fdeleted,{n:f.name,k:k}))})});
 $('#bAll').addEventListener('change',function(e){visible().forEach(function(h){var id=String(h.saved);if(e.target.checked)sel[id]=1;else delete sel[id]});renderList()});
 $('#bList').addEventListener('change',function(e){var r=e.target.closest('.brow');if(!r||e.target.type!=='checkbox')return;if(e.target.checked)sel[r.dataset.id]=1;else delete sel[r.dataset.id];renderList()});
 $('#bList').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var id=b.closest('.brow').dataset.id,h=H.find(function(x){return String(x.saved)===id});if(!h)return;
@@ -236,7 +274,7 @@ $('#bForm').addEventListener('submit',function(e){e.preventDefault();if(!editing
   dlg.close?dlg.close():dlg.removeAttribute('open');all();flash(T.saved)});
 $('#eT').innerHTML=Object.keys(LB.typn).map(function(k){return'<option value="'+k+'">'+esc(LB.typn[k])+'</option>'}).join('');
 $('#eC').innerHTML=Object.keys(LB.catn).map(function(k){return'<option value="'+k+'">'+esc(LB.catn[k])+'</option>'}).join('');
-window.addEventListener('storage',function(e){if(e.key==='mts-solo-hist'){H=get('mts-solo-hist',[]);all()}});
+window.addEventListener('storage',function(e){if(e.key==='mts-solo-hist'){H=get('mts-solo-hist',[]);all()}if(e.key==='mts-sq-dossiers'){D=get('mts-sq-dossiers',{f:[],a:{}});all()}});
 all();
 })();
 </script>
