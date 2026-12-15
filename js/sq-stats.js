@@ -21,11 +21,7 @@
     .then(function (s) {
       if (!s || typeof s.comptes !== 'number') return;
       var avg = s.membres ? s.matchs / s.membres : 0;
-      el.textContent = T[0] + (LANG === 'fr' ? '\u00a0: ' : ': ') + [
-        T[1].replace('{m}', n(s.membres)).replace('{c}', n(s.comptes)),
-        T[2].replace('{r}', n(s.matchs)),
-        T[3].replace('{a}', n(avg, 1))
-      ].join(' · ');
+      el.textContent = n(s.membres) + ' / ' + n(s.comptes) + ' · ' + n(s.matchs) + ' · ' + n(avg, 1);
       el.hidden = false;
     })
     .catch(function () {});
