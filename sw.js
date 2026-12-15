@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-15-bib-compte';
+var VERSION = 'mts-sq-2026-12-15-nom-match';
 var PRECACHE = [
   "./",
   "img/icones.svg",
