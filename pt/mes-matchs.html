@@ -293,7 +293,7 @@
 <header><div class="bar"><a aria-label="MonTirSportif SQ Air — início" class="logo" href="index.html"><img alt="Meu Tiro Desportivo – MonTirSportif" src="../img/logo-pt.webp" width="1038" height="449"/></a>
 <nav id="nav"><a href="index.html">Início</a><a href="outils-entrainement.html">Ferramentas de treino</a><a href="tir-de-precision.html">Tiro de precisão</a><a href="jeux.html">Jogos</a><a href="suivi.html">Acompanhamento</a><a href="annonce.html">Anúncio do tiro</a><a href="groupe-utilisateurs.html">Grupo de utilizadores</a><a href="gerer-compte.html">A minha conta</a><a href="enregistrer-match.html" style="--navc:#e0601f">Registar</a><a href="a-propos.html">Sobre</a></nav><button aria-label="Pesquisar no site" class="srch-btn" id="srch-btn" title="Pesquisar (tecla /)" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" stroke-width="2.2"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.4" x1="15.5" x2="21" y1="15.5" y2="21"></line></svg><span>Pesquisar</span></button></div></header>
 <main class="view on" id="mes-matchs-sq" style="--acc:#e0601f">
-<div class="theme-head"><img class="th-illus" src="../img/illus/calendar-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="enregistrer-match.html">← As minhas provas SQ</a><div class="kicker">O grupo SQ</div><h1>As minhas provas</h1>
+<div class="theme-head"><img class="th-illus" src="../img/illus/calendar-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="enregistrer-match.html">← Análise das provas SQ</a><div class="kicker">O grupo SQ</div><h1>As minhas provas</h1>
 <p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-11">Atualizado em 11 de dezembro de 2026</time></p>
 <p class="lead">Todas as provas e treinos recuperados do alvo SQ, guardados neste dispositivo: a lista, os seus recordes e os gráficos de progressão (totais, distribuição dos tiros, pontos e tempo por série). Toque em «Abrir» para recuperar uma prova na sua folha.</p><p style="margin:.6rem 0 0"><a class="btn2 btnlink" href="enregistrer-match.html">Recuperar uma prova ou um treino →</a></p></div>
 
@@ -553,9 +553,9 @@ const fmt=(v,dec)=>v==null||isNaN(v)?'–':(dec?v.toFixed(1):String(Math.round(v
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- Méta ---------- */
-function syncTitle(){const D=d();$('#fmTitle').innerHTML=`As minhas provas SQ`;
+function syncTitle(){const D=d();$('#fmTitle').innerHTML=`Análise das provas SQ`;
   $('#fmtInfo').innerHTML=`<b>${D.n*D.shots} tiros</b> · ${D.n} séries de ${D.shots} ${D.kind==='hit'?'alvos':'tiros'} · ${esc(CATN[M.cat||'S1'])}${D.warn?` · <span class="warn">${esc(D.warn)}</span>`:''}`;
-  try{document.title=`As minhas provas SQ · ${D.code} ${D.label}`}catch(e){}}
+  try{if(0)document.title=`Análise das provas SQ · ${D.code} ${D.label}`}catch(e){}}
 const TYPN={entrainement:'Treino',match:'Prova'};
 function syncMeta(){$('#disc').value=M.disc;$('#cat').value=M.cat||'S1';syncTitle();$('#mDate').value=M.date||'';$('#mName').value=M.name||'';$('#mType').value=M.type||'entrainement';$('#sampleNote').hidden=!M.sample}
 $('#mType').addEventListener('change',e=>{M.type=e.target.value;save();render();
@@ -1095,7 +1095,7 @@ async function buildPDF(){
   const D=d(),S=stats(M),per=D.shots,W=210,mL=14,mR=14,cw=W-mL-mR;let y=16;
   const logo=await imgData('../img/logo.png');
   if(logo){const h=14,w=h*logo.w/logo.h;doc.addImage(logo.d,'PNG',W-mR-w,10,w,h)}
-  doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(27,36,48);doc.text('As minhas provas SQ',mL,y+4);
+  doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(27,36,48);doc.text('Análise das provas SQ',mL,y+4);
   doc.setFontSize(11);doc.setTextColor(229,71,61);doc.text(pdfTxt(`${D.code} · ${D.label}`),mL,y+11);
   y+=20;doc.setFont('helvetica','normal');doc.setTextColor(60,70,85);doc.setFontSize(10);
   const meta=[['Prova ou treino',M.name||'-'],['Tipo',TYPN[M.type||'entrainement']],['Categoria',CATN[M.cat||'S1']],['Data',M.date?new Date(M.date).toLocaleDateString('pt-PT'):'-'],['Formato',`${N()} tiros · ${D.n} séries de ${per}`]];
