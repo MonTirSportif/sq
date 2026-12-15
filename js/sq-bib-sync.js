@@ -15,7 +15,7 @@
   }
   function hash(o) { var s = stable(o), h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + '.' + s.length; }
   function num(v) { return Math.round((+v || 0) * 10) / 10; }
-  function sig(h) { return (h.disc || '') + '|' + (h.sqv && h.sqv.start ? 's' + h.sqv.start : (h.date || '') + '|' + num(h.tot) + '|' + (h.shots || []).map(function (z) { return z && z.v; }).join(',')); }
+  function sig(h) { return (h.disc || '') + '|' + (h.manuel && !(h.shots || []).length ? 'm' + h.saved : h.sqv && h.sqv.start ? 's' + h.sqv.start : (h.date || '') + '|' + num(h.tot) + '|' + (h.shots || []).map(function (z) { return z && z.v; }).join(',')); }
 
   var sb = null;
   function client() {

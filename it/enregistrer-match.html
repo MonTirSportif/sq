@@ -916,6 +916,9 @@ async function sqLinkImport(link){sqLastLink='';
   sqApply(shots,'','il link SQ',all,start);
 }
 $('#sqLinkBtn').addEventListener('click',()=>{const v=$('#sqLink').value;if(!v.trim()){flash('Incolla prima il link SQ nel campo.');return}sqLinkImport(v).then(()=>{$('#sqLink').value=''}).catch(()=>flash('Importazione non riuscita: link SQ illeggibile.'))});
+
+/* Lien SQ reçu dans l'adresse (?lien=…), par exemple depuis « Ma bibliothèque de matchs » : récupération automatique */
+try{const _lk=new URLSearchParams(location.search).get('lien');if(_lk&&/^https:\/\/sqm\.app\//.test(_lk)){history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>{sqLinkImport(_lk).then(()=>{const b=$('#blkShow');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})}).catch(()=>{})},400)}}catch(e){}
 /* ---------- Scanner le QR code de la SQ (appareil photo) ---------- */
 let scanStream=null,scanRaf=0,scanDet=null,jsqrP=null;
 function loadJsQR(){if(window.jsQR)return Promise.resolve();if(jsqrP)return jsqrP;
@@ -1357,7 +1360,7 @@ if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 <script src="../js/vendor/supabase-2.120.0.js" defer></script>
 <script src="../js/sq-groupe.js?v=20261215bib" defer></script>
-<script src="../js/sq-bib-sync.js?v=20261215" defer></script>
+<script src="../js/sq-bib-sync.js?v=20261215m" defer></script>
 <script src="../js/share.js?v=20261207ptq14"></script>
 <script src="../js/sq-statut.js?v=20261208off" defer></script>
 <script defer="" src="../js/nav.js?v=20261215pn"></script>
