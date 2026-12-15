@@ -14,6 +14,7 @@
     removeItem: function (k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} }
   };
   var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: STORE } });
+  window.MTS_SQG_SB = sb; /* partagé avec js/sq-bib-sync.js (sauvegarde de la bibliothèque) */
   var PAGE = root.getAttribute('data-page'); /* compte | match */
   var LANG = (document.documentElement.lang || 'fr').slice(0, 2);
   var BASE = root.getAttribute('data-base') || '';
@@ -344,11 +345,11 @@
     if (OFF) { Array.prototype.forEach.call(root.querySelectorAll('#sqg-prof input,#sqg-prof select,#sqg-prof button,button[form=sqg-prof],#sqg-txt,#sqg-exp,#sqg-del'), function (x) { x.disabled = true; }); var pf = $('#sqg-prof'); if (pf) pf.insertAdjacentHTML('beforebegin', '<p class="sqg-msg ko">' + esc(K.off_prof) + '</p>'); }
     if (!membre) return;
     function getAll() {
-      return Promise.all([sb.from('membres').select('*').eq('id', user.id), sb.from('resultats').select('*').eq('membre_id', user.id).order('jour'), sb.from('suggestions').select('*').eq('membre_id', user.id), sb.from('tirages').select('*')]);
+      return Promise.all([sb.from('membres').select('*').eq('id', user.id), sb.from('resultats').select('*').eq('membre_id', user.id).order('jour'), sb.from('suggestions').select('*').eq('membre_id', user.id), sb.from('tirages').select('*'), sb.from('bibliotheques').select('donnees, maj').eq('membre_id', user.id)]);
     }
     $('#sqg-exp').addEventListener('click', function () {
       getAll().then(function (r) {
-        download('mes-donnees-groupe-sq-air.json', JSON.stringify({ compte: { email: user.email, cree_le: user.created_at }, membre: r[0].data, resultats: r[1].data, suggestions: r[2].data, tirages: r[3].data }, null, 2), 'application/json');
+        download('mes-donnees-groupe-sq-air.json', JSON.stringify({ compte: { email: user.email, cree_le: user.created_at }, membre: r[0].data, resultats: r[1].data, suggestions: r[2].data, tirages: r[3].data, bibliotheque: (r[4] && !r[4].error && r[4].data && r[4].data[0]) || null }, null, 2), 'application/json');
       });
     });
     $('#sqg-txt').addEventListener('click', function () {

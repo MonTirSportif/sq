@@ -517,6 +517,7 @@ let M=store.get('mts-solo-cur',null);
 if(!M||M.sample)M={cat:store.get('mts-solo-cat','S1'),disc:'std10',date:today(),name:'',place:'',shots:[],sample:false};
 if(!M.date||(!M.shots.length&&!M.from))M.date=today(); /* date du jour par défaut */
 let H=store.get('mts-solo-hist',[]);
+window.addEventListener('mts-bib-synced',()=>{H=store.get('mts-solo-hist',[]);try{renderHist()}catch(e){}});window.addEventListener('storage',e=>{if(e.key==='mts-solo-hist'){H=store.get('mts-solo-hist',[]);try{renderHist()}catch(x){}}});
 let sel=null,pendingInt=null,wantDisc=null;
 const DCODE={t830:'830',t831:'831',t832:'832',t810:'810',t811:'811',t812:'812',t813:'813',t815:'815',t816:'816',t820:'820',t821:'821',t822:'822',t823:'823',c3x20:'3x20',cm10:'CM',v37:'3/7',p10:'100',c10:'104',vit10:'102',std10:'103',p25:'252',pc25:'251',vo25:'253',std25:'250',p50:'500'};
 const EDT=['PO','BE','MI'];
@@ -1342,7 +1343,8 @@ document.addEventListener("click",function(e){var a=e.target.closest("a.back");i
 if(n>0){e.preventDefault();history.back();return;}
 try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&r.pathname!==location.pathname){e.preventDefault();history.back();}}catch(x){}});})();</script>
 <script src="../js/vendor/supabase-2.120.0.js" defer></script>
-<script src="../js/sq-groupe.js?v=20261211liste" defer></script>
+<script src="../js/sq-groupe.js?v=20261215bib" defer></script>
+<script src="../js/sq-bib-sync.js?v=20261215" defer></script>
 <script src="../js/share.js?v=20261207ptq14"></script>
 <script src="../js/i18n-de.js?v=20261208mce"></script>
 <script src="../js/sq-statut.js?v=20261208off" defer></script>
