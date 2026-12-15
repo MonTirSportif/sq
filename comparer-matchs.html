@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr" data-mts-site="sq">
+<head>
+<meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var c=null;try{c=JSON.parse(localStorage.getItem('mts-consent')||'null');}catch(e){}var ok=true;window.MTS_CONSENT=c;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});window.mtsLoadGTM=function(){if(window.mtsGTM)return;window.mtsGTM=1;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5FBNSMQH';document.head.appendChild(s);};if(ok)window.mtsLoadGTM();})();</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparer mes matchs – MonTirSportif</title>
+<meta name="description" content="Comparez un match SQ avec vos autres matchs de la même épreuve : total, points par coup, régularité, répartition des coups, temps et groupement.">
+<link rel="canonical" href="https://sq.montirsportif.com/comparer-matchs.html">
+<link rel="alternate" hreflang="fr" href="https://sq.montirsportif.com/comparer-matchs.html">
+<link rel="alternate" hreflang="en" href="https://sq.montirsportif.com/en/comparer-matchs.html"><link href="https://sq.montirsportif.com/es/comparer-matchs.html" hreflang="es" rel="alternate"/><link href="https://sq.montirsportif.com/it/comparer-matchs.html" hreflang="it" rel="alternate"/><link href="https://sq.montirsportif.com/pt/comparer-matchs.html" hreflang="pt" rel="alternate"/>
+<link href="https://sq.montirsportif.com/de/comparer-matchs.html" hreflang="de" rel="alternate"/><link rel="alternate" hreflang="x-default" href="https://sq.montirsportif.com/comparer-matchs.html">
+<link rel="icon" type="image/png" href="img/coeur.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="SQ">
+<meta name="theme-color" content="#e9ecf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon-v2.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comparer mes matchs – MonTirSportif">
+<meta property="og:description" content="Comparez un match SQ avec vos autres matchs de la même épreuve : total, points par coup, régularité, répartition des coups, temps et groupement.">
+<meta property="og:url" content="https://sq.montirsportif.com/comparer-matchs.html">
+<meta property="og:image" content="https://sq.montirsportif.com/img/sqair/ludique-jeux.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="preload" href="https://pistol.montirsportif.com/fonts/luciole-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=20261213stab2">
+<style>.home-tools{margin:0 0 1rem}.home-tools .print-btn{margin-left:0;display:inline-block;text-decoration:none}.nav-site-btn{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;font-weight:600}@media print{.home-tools{display:none}}</style>
+<style>.tile .soon{margin-top:.3rem;font-weight:700;color:var(--t);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}.nav-ext{margin-left:auto}</style>
+<style>#lib-btn{font:inherit;font-size:.9rem;color:var(--mut);background:none;border:0;padding:.35rem .65rem;border-radius:99px;cursor:pointer;white-space:nowrap}#lib-btn:hover,#lib-btn[aria-expanded="true"]{background:var(--card);color:var(--txt)}#lib-btn.on,#prep-btn.on{color:#fff;background:var(--navc)}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MonTirSportif – SQ","item":"https://sq.montirsportif.com/"},{"@type":"ListItem","position":2,"name":"Comparer mes matchs","item":"https://sq.montirsportif.com/comparer-matchs.html"}]}</script>
+<link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
+<style>
+/* Comparer mes matchs – charte : couleur unique du site, 44 px, rayon 8 px, pas de 8 px, mode sombre */
+#comparer-matchs{--c-r:8px;--c-t:var(--mts-cible,44px);--c-ok:#08705F;--c-ko:#b3261e;--c-oth:#AEB9C6}
+@media (prefers-color-scheme:dark){#comparer-matchs{--c-ok:#8AF2DF;--c-ko:#ff8a80;--c-oth:#56606d}}
+#comparer-matchs [hidden]{display:none!important}
+#comparer-matchs .cmeta{font-size:.875rem;color:var(--mut);margin:0}
+#comparer-matchs .cfld{display:flex;flex-direction:column;gap:4px;font-size:.95rem;font-weight:600;max-width:640px}
+#comparer-matchs .cfld select{font:inherit;font-weight:400;min-height:var(--c-t);padding:6px 10px;border:1px solid var(--line);border-radius:var(--c-r);background:var(--card);color:var(--txt);max-width:100%}
+#comparer-matchs .cgrp{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#comparer-matchs fieldset{border:0;margin:0;padding:0}
+#comparer-matchs .cmode{display:flex;flex-wrap:wrap;gap:8px}
+#comparer-matchs .cmode label{display:inline-flex;align-items:center;gap:8px;min-height:var(--c-t);padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
+#comparer-matchs .cmode input{width:20px;height:20px;accent-color:#08705F;margin:0}
+#comparer-matchs .cmode label:has(input:checked){background:#14E5BF;border-color:#14E5BF;color:#0B2B26;font-weight:700}
+#comparer-matchs .cpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin:8px 0;padding:0;list-style:none}
+#comparer-matchs .cpick label{display:flex;align-items:center;gap:8px;min-height:var(--c-t);padding:6px 10px;border:1px solid var(--line);border-radius:var(--c-r);background:var(--card);cursor:pointer}
+#comparer-matchs .cpick input{width:20px;height:20px;accent-color:#08705F;margin:0;flex:none}
+#comparer-matchs .cpick b{margin-left:auto}
+#comparer-matchs .ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0;padding:0;list-style:none}
+#comparer-matchs .ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--c-r);padding:12px}
+#comparer-matchs .ccard h3{font-size:1rem;margin:0 0 4px}
+#comparer-matchs .ccard .v{font-size:1.75rem;font-weight:700;line-height:1.1;color:var(--txt)}
+#comparer-matchs .ccard .a{font-size:.875rem;color:var(--mut)}
+#comparer-matchs .ccard .d{font-weight:700;margin-top:4px}
+#comparer-matchs .ccard .d.ok{color:var(--c-ok)}#comparer-matchs .ccard .d.ko{color:var(--c-ko)}
+#comparer-matchs .ccard .h{font-size:.875rem;color:var(--mut);margin-top:4px}
+#comparer-matchs .chart{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--c-r);margin:8px 0}
+#comparer-matchs .clegend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.875rem;color:var(--mut);margin:4px 0 0;padding:0;list-style:none}
+#comparer-matchs .clegend i{display:inline-block;width:22px;height:0;border-top:3px solid #08705F;vertical-align:middle;margin-right:6px}
+#comparer-matchs .clegend i.o{border-top-color:var(--c-oth)}#comparer-matchs .clegend i.m{border-top:3px dashed var(--txt)}
+#comparer-matchs .cscroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--c-r);background:var(--card)}
+#comparer-matchs table{border-collapse:collapse;width:100%;font-size:.95rem}
+#comparer-matchs th,#comparer-matchs td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+#comparer-matchs th:nth-child(-n+2),#comparer-matchs td:nth-child(-n+2){text-align:left}
+#comparer-matchs thead th{position:sticky;top:0;background:var(--bg2);font-size:.875rem}
+#comparer-matchs tr.ref td{font-weight:700;background:color-mix(in srgb,#14E5BF 18%,var(--card))}
+#comparer-matchs td .cbtn{font:inherit;font-size:.875rem;min-height:36px;padding:4px 10px;border-radius:var(--c-r);border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+#comparer-matchs .cbtn.pri{background:#14E5BF;border-color:#14E5BF;color:#0B2B26;font-weight:700;min-height:var(--c-t);padding:8px 16px;font-size:1rem}
+#comparer-matchs .cnote{background:var(--bg2);border-left:4px solid #14E5BF;border-radius:var(--c-r);padding:8px 12px;margin:8px 0}
+@media print{#comparer-matchs .cmode,#comparer-matchs .cpick,#comparer-matchs td .cbtn{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#comparer-matchs">Aller au contenu</a>
+<header><div class="bar"><a class="logo" href="index.html" aria-label="MonTirSportif SQ Air — accueil"><img src="img/logo.webp" alt="MonTirSportif" width="700" height="449"></a>
+<nav id="nav"><a href="index.html">Accueil</a><a href="outils-entrainement.html">Outils d'entraînement</a><a href="tir-de-precision.html">Tir de précision</a><a href="jeux.html">Les jeux</a><a href="suivi.html">Suivi</a><a href="annonce.html">Mon annonce</a><a href="groupe-utilisateurs.html">Le groupe</a><a href="gerer-compte.html">Mon compte</a><a href="enregistrer-match.html">Enregistrer</a><a href="a-propos.html">À propos</a></nav><button type="button" class="srch-btn" id="srch-btn" aria-label="Rechercher dans le site" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Rechercher</span></button></div></header>
+<style>.sq-logo{display:block;width:140px;height:auto;margin:.2rem 0 .8rem}</style>
+<main class="view on" id="comparer-matchs" style="--acc:#e0601f">
+<div class="theme-head"><img class="th-illus" src="img/illus/scatt-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← Retour</a><div class="kicker">Le groupe SQ</div><h1>Comparer mes matchs</h1>
+<p class="maj" style="font-size:.875rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-15">Mis à jour le 15 décembre 2026</time></p>
+<p class="lead">Choisissez un match, puis les matchs auxquels le comparer. Vous voyez tout de suite où il est meilleur, où il l’est moins, et de combien.</p>
+<nav class="somm" aria-label="Sommaire"><p class="somm-t">Sommaire</p><ul><li><a href="#cmp-ref">Le match à comparer</a></li><li><a href="#cmp-avec">Comparer avec</a></li><li><a href="#cmp-resume">En résumé</a></li><li><a href="#cmp-series">Points par série</a></li><li><a href="#cmp-repartition">Répartition des coups</a></li><li><a href="#cmp-temps">Temps par série</a></li><li><a href="#cmp-tableau">Tous les matchs comparés</a></li></ul></nav></div>
+<div id="cNone" hidden data-no-i18n><section class="first"><p class="cnote">Il faut au moins deux matchs de la même épreuve dans votre bibliothèque pour comparer.</p><div class="cgrp"><a class="btn2 btnlink" href="enregistrer-match.html">Récupérer un match →</a><a class="btn2 btnlink" href="bibliotheque-matchs.html">Ma bibliothèque de matchs →</a></div></section></div>
+<div id="cBody" data-no-i18n>
+<section class="first" id="cmp-ref"><h2>Le match à comparer</h2><label class="cfld" for="cRef">Match<select id="cRef"></select></label>
+<div class="cgrp"><button type="button" class="cbtn pri" id="cAna">Analyser ce match →</button><a class="btn2 btnlink" href="bibliotheque-matchs.html">Ma bibliothèque de matchs →</a></div></section>
+<section id="cmp-avec"><h2>Comparer avec</h2><fieldset id="cModes"><legend class="cmeta" id="cN" style="margin-bottom:8px"></legend><div class="cmode">
+<label><input type="radio" name="cm" value="all" checked>Tous les matchs de la même épreuve</label><label><input type="radio" name="cm" value="last">Les 5 derniers de la même épreuve</label><label id="cModeFol"><input type="radio" name="cm" value="fol">Un dossier</label><label><input type="radio" name="cm" value="pick">Choisir les matchs</label></div></fieldset>
+<label class="cfld" id="cFolF" for="cFol" style="margin-top:8px">Dossier<select id="cFol"></select></label>
+<ul class="cpick" id="cPick" hidden></ul></section>
+<p class="cnote" id="cNothing" hidden>Aucun autre match ne correspond à ce choix.</p>
+<div id="cRes">
+<section id="cmp-resume"><h2>En résumé</h2><ul class="ccards" id="cCards"></ul></section>
+<section id="cmp-series"><h2>Points par série</h2><svg id="cSer" class="chart" role="img" aria-label="Points par série"></svg><ul class="clegend"><li><i></i>Ce match</li><li><i class="o"></i>Autres matchs</li><li><i class="m"></i>Moyenne des autres</li></ul></section>
+<section id="cmp-repartition"><h2>Répartition des coups</h2><svg id="cDist" class="chart" role="img" aria-label="Répartition des coups"></svg></section>
+<section id="cmp-temps"><h2>Temps par série</h2><svg id="cTime" class="chart" role="img" aria-label="Temps par série"></svg><ul class="clegend"><li><i></i>Ce match</li><li><i class="o"></i>Autres matchs</li><li><i class="m"></i>Moyenne des autres</li></ul></section>
+<section id="cmp-tableau"><h2>Tous les matchs comparés</h2><div class="cscroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Match</th><th scope="col">Total</th><th scope="col">Écart</th><th scope="col">Pts/coup</th><th scope="col">Meilleure série</th><th scope="col">Régularité</th><th scope="col">Temps/coup</th><th scope="col"><span class="sr-only" style="position:absolute;left:-9999px">Prendre comme référence</span></th></tr></thead><tbody id="cTab"></tbody></table></div>
+<div class="cgrp"><a class="btn2 btnlink" href="enregistrer-match.html">Analyse des matchs SQ →</a></div><p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Haut de page</a></p></section>
+</div></div>
+<p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://sq.montirsportif.com/comparer-matchs.html</p>
+</main>
+
+<footer> <img class="footlogo" src="img/logo.webp" alt="MonTirSportif" width="700" height="449"> <p><b>MonTirSportif</b> — La passion du tir et du partage. Nous écrire : <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
+<p class="foot-links"><a href="c-est-nouveau.html">C’est nouveau</a> · <a href="groupe-utilisateurs.html">Le groupe SQ Air</a> · <a href="plan-du-site.html">Plan du site</a> · <a href="a-propos.html">À propos</a> · <a href="https://pistol.montirsportif.com/bensport.html" target="_blank" rel="noopener">bensport</a></p>
+<div id="mts-footer-commun"><p class="foot-links"><a href="https://pistol.montirsportif.com/mentions-legales.html">Mentions légales</a> · <a href="https://pistol.montirsportif.com/confidentialite.html">Confidentialité et cookies</a></p></div>
+<script src="https://pistol.montirsportif.com/js/footer-commun.js" defer></script>
+</footer>
+
+<script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Vidéo";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
+<script>
+(function(){
+var T={"loc": "fr-FR", "maj": "Mis à jour le 15 décembre 2026", "t": "Comparer mes matchs", "st": "Comparer mes matchs – MonTirSportif", "d": "Comparez un match SQ avec vos autres matchs de la même épreuve : total, points par coup, régularité, répartition des coups, temps et groupement.", "lead": "Choisissez un match, puis les matchs auxquels le comparer. Vous voyez tout de suite où il est meilleur, où il l’est moins, et de combien.", "hub": "Un match face à vos autres matchs de la même épreuve", "s_ref": "Le match à comparer", "s_with": "Comparer avec", "s_sum": "En résumé", "s_ser": "Points par série", "s_dist": "Répartition des coups", "s_time": "Temps par série", "s_tab": "Tous les matchs comparés", "ref_l": "Match", "w_all": "Tous les matchs de la même épreuve", "w_last": "Les {n} derniers de la même épreuve", "w_fol": "Un dossier", "w_pick": "Choisir les matchs", "fol_l": "Dossier", "none": "Il faut au moins deux matchs de la même épreuve dans votre bibliothèque pour comparer.", "get": "Récupérer un match →", "lib": "Ma bibliothèque de matchs →", "ana": "Analyser ce match →", "mm": "Analyse des matchs SQ →", "nothing": "Aucun autre match ne correspond à ce choix.", "n_cmp": "Comparé à {n} match(s)", "k_tot": "Total", "k_ppc": "Points par coup", "k_reg": "Régularité des séries", "k_reg_h": "écart type entre séries : plus il est petit, plus le match est régulier", "k_ten": "Coups à 10 et plus", "k_time": "Temps moyen par coup", "k_grp": "Groupement", "k_grp_h": "rayon moyen autour du centre du groupe", "ref": "Ce match", "avg": "Moyenne des autres", "rank": "{r}e sur {n}", "rank1": "1er sur {n}", "better": "mieux", "worse": "moins bien", "same": "identique", "sec": "s", "mm_u": "mm", "pct": "%", "ser": "S{n}", "legend_ref": "Ce match", "legend_oth": "Autres matchs", "legend_avg": "Moyenne des autres", "nodata": "Pas de détail des coups pour ce match (saisi à la main).", "notime": "Les temps ne sont connus que pour les matchs récupérés depuis la cible SQ.", "c_date": "Date", "c_name": "Match", "c_tot": "Total", "c_diff": "Écart", "c_ppc": "Pts/coup", "c_best": "Meilleure série", "c_reg": "Régularité", "c_time": "Temps/coup", "c_set": "Prendre comme référence", "unnamed": "Match sans nom"},LB={"disc": {"std10": "Pistolet Standard 10 m", "vit10": "Pistolet Vitesse 10 m", "v37": "Pistolet vitesse 3/7 10 m", "c3x20": "Carabine 3 positions 10 m (3x20)", "cm10": "Cible mobile 10 m", "p10": "Pistolet 10 m", "c10": "Carabine 10 m", "p25": "Pistolet 25 m", "pc25": "Pistolet 25 m percussion centrale", "vo25": "Pistolet vitesse olympique 25 m", "std25": "Pistolet standard 25 m", "t830": "TAR Pistolet / revolver armes récentes", "t831": "TAR Vitesse réglementaire", "t832": "TAR Pistolet / revolver authentiques", "t810": "TAR Fusil à répétition manuelle", "t811": "TAR Fusil modifié gros calibre", "t812": "TAR Fusil modifié petit calibre", "t813": "TAR Fusil tout type assis", "t815": "TAR Fusil semi-automatique gros calibre", "t816": "TAR Fusil semi-automatique petit calibre", "t820": "TAR Carabine militaire d’initiation", "t821": "TAR Carabine semi-automatique .22 LR", "t822": "TAR Carabine d’initiation assis", "t823": "TAR Carabine militaire de match", "p50": "Pistolet 50 m"}, "catn": {"PO": "Poussin", "BE": "Benjamin", "MI": "Minime", "CA": "Cadet", "JU": "Junior", "S1": "Senior 1", "S2": "Senior 2", "S3": "Senior 3", "D1": "Dame 1", "D2": "Dame 2", "D3": "Dame 3"}, "typn": {"entrainement": "Entraînement", "match": "Match"}, "dcode": {"t830": "830", "t831": "831", "t832": "832", "t810": "810", "t811": "811", "t812": "812", "t813": "813", "t815": "815", "t816": "816", "t820": "820", "t821": "821", "t822": "822", "t823": "823", "c3x20": "3x20", "cm10": "CM", "v37": "3/7", "p10": "100", "c10": "104", "vit10": "102", "std10": "103", "p25": "252", "pc25": "251", "vo25": "253", "std25": "250", "p50": "500"}, "spec": {"std10": [40, 10.0, false, 5, "int"], "vit10": [40, 1.0, false, 5, "hit"], "v37": [30, 10.0, false, 5, "int"], "c3x20": [60, 10.0, false, 10, "int"], "cm10": [40, 10.0, false, 10, "int"], "p10": [60, 10.0, false, 10, "int"], "c10": [60, 10.9, true, 10, "dec"], "p25": [60, 10.0, false, 5, "int"], "pc25": [60, 10.0, false, 5, "int"], "vo25": [60, 10.0, false, 5, "int"], "std25": [60, 10.0, false, 5, "int"], "t830": [30, 10.0, false, 5, "int"], "t831": [20, 10.0, false, 5, "int"], "t832": [30, 10.0, false, 5, "int"], "t810": [20, 10.0, false, 5, "int"], "t811": [20, 10.0, false, 5, "int"], "t812": [20, 10.0, false, 5, "int"], "t813": [20, 10.0, false, 5, "int"], "t815": [20, 10.0, false, 5, "int"], "t816": [20, 10.0, false, 5, "int"], "t820": [20, 10.0, false, 5, "int"], "t821": [40, 10.0, false, 10, "int"], "t822": [20, 10.0, false, 5, "int"], "t823": [20, 10.0, false, 5, "int"], "p50": [60, 10.0, false, 10, "int"]}};
+var $=function(s){return document.querySelector(s)};
+function fm(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888'}
+var H=[],D={f:[],a:{}},REF=null,MODE='all',FOL='',PICK=null;
+function load(){H=get('mts-solo-hist',[]);if(!Array.isArray(H))H=[];D=get('mts-sq-dossiers',null);if(!D||!Array.isArray(D.f))D={f:[],a:{}};if(!D.a)D.a={}}
+function num(v){return Math.round((+v||0)*10)/10}
+function nf(v,d){return (+v).toLocaleString(T.loc,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function dl(d){if(!d)return'';var x=new Date(d+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString(T.loc)}
+function dn(k){return (LB.dcode[k]?LB.dcode[k]+' · ':'')+(LB.disc[k]||k)}
+function sp(h){return LB.spec[h.disc]||[60,10.9,true,10,'int']}
+function dec(h){return sp(h)[2]}
+function fmt(h,v){return nf(v,dec(h)&&Math.round(v)!==v?1:0)}
+function nm(h){return h.name||T.unnamed}
+function fid(h){var x=D.a[String(h.saved)];return x&&D.f.some(function(f){return f.id===x})?x:''}
+/* ----- mesures d'un match ----- */
+var CAT=[['X',function(z){return !!z.x}],['10',function(z){return !z.x&&Math.floor(z.v+1e-9)>=10}],['9',function(z){return Math.floor(z.v+1e-9)===9}],['8',function(z){return Math.floor(z.v+1e-9)===8}],['7',function(z){return Math.floor(z.v+1e-9)===7}],['≤ 6',function(z){return Math.floor(z.v+1e-9)<=6}]];
+var COL=['#0B2B26','#08705F','#14E5BF','#8AF2DF','#C9D3DC','#EEF1F4'],INK=['#fff','#fff','#0B2B26','#0B2B26','#0B2B26','#0B2B26'];
+function stats(h){
+  var s=sp(h),per=s[3]||10,sh=(h.shots||[]).filter(function(z){return z&&z.v!=null&&!isNaN(z.v)}),n=sh.length||h.nbc||0,o={h:h,n:n,tot:num(h.tot),hasShots:sh.length>0};
+  o.ppc=n?o.tot/n:null;
+  if(sh.length){
+    var ser=[];for(var i=0;i<sh.length;i+=per){var c=sh.slice(i,i+per);if(c.length===per)ser.push(c.reduce(function(a,z){return a+(+z.v)},0))}
+    o.ser=ser;if(ser.length>1){var m=ser.reduce(function(a,b){return a+b},0)/ser.length;o.reg=Math.sqrt(ser.reduce(function(a,b){return a+(b-m)*(b-m)},0)/ser.length)}
+    o.best=ser.length?Math.max.apply(null,ser):null;
+    if(s[4]!=='hit'){o.ten=100*sh.filter(function(z){return z.x||Math.floor(z.v+1e-9)>=10}).length/sh.length;o.dist=CAT.map(function(c){return sh.filter(c[1]).length/sh.length})}
+  }
+  var q=h.sqv&&h.sqv.shots;
+  if(q&&q.length){
+    var all=q.filter(function(z){return !isNaN(z.t)}).slice().sort(function(a,b){return a.t-b.t}),ms=all.filter(function(z){return !z.e});
+    var k=Math.max.apply(null,all.map(function(z){return z.t}))>1e11?1000:1;
+    if(ms.length>1)o.tps=(ms[ms.length-1].t-ms[0].t)/k/(ms.length-1);
+    var by={};ms.forEach(function(z){(by[z.s]=by[z.s]||[]).push(z)});var ks=Object.keys(by).map(Number).sort(function(a,b){return a-b});
+    var sights=all.filter(function(z){return z.e}),prev=sights.length&&ms.length&&sights[sights.length-1].t<ms[0].t?sights[sights.length-1].t:null;
+    o.dur=ks.map(function(s){var L=by[s],end=L[L.length-1].t,start=prev!=null?prev:L[0].t;prev=end;return (end-start)/k});
+    var xy=ms.filter(function(z){return isFinite(z.x)&&isFinite(z.y)});
+    if(xy.length>=5){var cx=0,cy=0;xy.forEach(function(z){cx+=z.x;cy+=z.y});cx/=xy.length;cy/=xy.length;o.grp=xy.reduce(function(a,z){return a+Math.hypot(z.x-cx,z.y-cy)},0)/xy.length}
+  }
+  return o}
+function mean(a){a=a.filter(function(v){return v!=null&&isFinite(v)});return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
+/* ----- choix ----- */
+function groups(){var G={};H.forEach(function(h){(G[h.disc]=G[h.disc]||[]).push(h)});return G}
+function others(){if(!REF)return[];var L=H.filter(function(h){return h.disc===REF.disc&&h!==REF});
+  L.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b.saved-a.saved});
+  if(MODE==='last')L=L.slice(0,5);else if(MODE==='fol')L=L.filter(function(h){return FOL&&fid(h)===FOL});else if(MODE==='pick')L=L.filter(function(h){return PICK&&PICK[String(h.saved)]});
+  return L}
+function pickRef(){var p=new URLSearchParams(location.search).get('ref'),c=get('mts-solo-cur',null),G=groups();
+  function ok(h){return h&&(G[h.disc]||[]).length>1}
+  var r=p&&H.find(function(h){return String(h.saved)===p});if(ok(r))return r;
+  r=c&&c.from&&H.find(function(h){return String(h.saved)===String(c.from)});if(ok(r))return r;
+  var S=H.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b.saved-a.saved});return S.find(function(h){return ok(h)&&(h.shots||[]).length})||S.find(ok)||null}
+function fillRef(){var G=groups(),ks=Object.keys(G).filter(function(k){return G[k].length>1}).sort(function(a,b){return G[b].length-G[a].length});
+  $('#cRef').innerHTML=ks.map(function(k){return '<optgroup label="'+esc(dn(k))+'">'+G[k].slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b.saved-a.saved}).map(function(h){return '<option value="'+h.saved+'"'+(h===REF?' selected':'')+'>'+esc(dl(h.date)+' · '+nm(h)+' · '+fmt(h,num(h.tot)))+'</option>'}).join('')+'</optgroup>'}).join('');
+  $('#cFol').innerHTML=D.f.slice().sort(function(a,b){return a.name.localeCompare(b.name,T.loc)}).map(function(f){return '<option value="'+f.id+'"'+(f.id===FOL?' selected':'')+'>'+esc(f.name)+'</option>'}).join('');
+  $('#cModeFol').hidden=!D.f.length;if(!FOL&&D.f.length)FOL=D.f[0].id}
+function fillPick(){$('#cFolF').hidden=MODE!=='fol';var w=$('#cPick');if(MODE!=='pick'){w.hidden=true;return}w.hidden=false;var L=H.filter(function(h){return h.disc===REF.disc&&h!==REF}).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+  if(!PICK){PICK={};L.forEach(function(h){PICK[String(h.saved)]=1})}
+  w.innerHTML=L.map(function(h){var id=String(h.saved);return '<li><label><input type="checkbox" data-p="'+id+'"'+(PICK[id]?' checked':'')+'>'+esc(dl(h.date)+' · '+nm(h))+'<b>'+fmt(h,num(h.tot))+'</b></label></li>'}).join('')}
+/* ----- rendu ----- */
+function card(title,refv,avgv,fmtv,dir,help,rank){
+  var d='',cls='';if(refv!=null&&avgv!=null){var diff=refv-avgv,eps=1e-9;var good=dir===0?null:(dir>0?diff>eps:diff<-eps),bad=dir===0?null:(dir>0?diff<-eps:diff>eps);
+    d=(diff>0?'▲ +':diff<0?'▼ −':'= ')+fmtv(Math.abs(diff))+(dir===0?'':' · '+(good?T.better:bad?T.worse:T.same));cls=good?'ok':bad?'ko':''}
+  return '<li class="ccard"><h3>'+esc(title)+'</h3><div class="v">'+(refv==null?'—':fmtv(refv))+'</div><div class="a">'+esc(T.avg)+' : '+(avgv==null?'—':fmtv(avgv))+(rank?' · '+rank:'')+'</div>'+(d?'<div class="d '+cls+'">'+d+'</div>':'')+(help?'<div class="h">'+esc(help)+'</div>':'')+'</li>'}
+function noData(el,msg){var p=document.createElement('p');p.className='cmeta cnodata';p.id=el.id;p.textContent=msg;el.replaceWith(p)}
+function lineChart(el,R,O,key,unit,d1){
+  var rs=R[key],os=O.map(function(o){return o[key]}).filter(function(a){return a&&a.length});
+  if(!rs||!rs.length){noData(el,key==='dur'?T.notime:T.nodata);return}
+  var n=Math.max(rs.length,Math.max.apply(null,os.map(function(a){return a.length}).concat([0]))),avg=[];
+  for(var i=0;i<n;i++)avg.push(mean(os.map(function(a){return a[i]})));
+  var vals=[].concat(rs,avg.filter(function(v){return v!=null}),[].concat.apply([],os)),lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),pad=Math.max(1,(hi-lo)*.12);lo-=pad;hi+=pad;
+  var W=640,Hh=240,L=52,Rr=34,Tt=16,Bb=30,x=function(i){return L+(W-L-Rr)*(n>1?i/(n-1):.5)},y=function(v){return Tt+(Hh-Tt-Bb)*(1-(v-lo)/(hi-lo))};
+  var g='',ln=css('--line'),mu=css('--mut'),tx=css('--txt');
+  [lo+pad,(lo+hi)/2,hi-pad].forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+ln+'"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="12" fill="'+mu+'">'+nf(v,d1?1:0)+(unit?' '+unit:'')+'</text>'});
+  for(var i=0;i<n;i++)g+='<text x="'+x(i)+'" y="'+(Hh-8)+'" text-anchor="middle" font-size="12" fill="'+mu+'">'+fm(T.ser,{n:i+1})+'</text>';
+  var pl=function(a,st){var p=a.map(function(v,i){return v==null?null:x(i)+','+y(v)}).filter(Boolean).join(' ');return p?'<polyline points="'+p+'" fill="none" '+st+'/>':''};
+  os.forEach(function(a){g+=pl(a,'stroke="'+css('--c-oth')+'" stroke-width="1.5"')});
+  if(os.length)g+=pl(avg,'stroke="'+tx+'" stroke-width="2" stroke-dasharray="6 5"');
+  g+=pl(rs,'stroke="#08705F" stroke-width="3.5"');
+  rs.forEach(function(v,i){g+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4.5" fill="#14E5BF" stroke="#08705F" stroke-width="2"/><text x="'+x(i)+'" y="'+(y(v)-10)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+tx+'">'+nf(v,d1?1:0)+(unit?' '+unit:'')+'</text>'});
+  el.setAttribute('viewBox','0 0 '+W+' '+Hh);el.innerHTML=g}
+function distChart(el,R,O){
+  var od=O.map(function(o){return o.dist}).filter(Boolean);
+  if(!R.dist){noData(el,T.nodata);return}
+  var rows=[[T.ref,R.dist]];if(od.length)rows.push([T.avg,CAT.map(function(_,j){return mean(od.map(function(d){return d[j]}))})]);
+  var W=640,rh=44,L=150,Rr=12,Hh=rows.length*(rh+12)+34,g='',tx=css('--txt'),mu=css('--mut');
+  rows.forEach(function(r,i){var y0=8+i*(rh+12),x0=L;g+='<text x="'+(L-8)+'" y="'+(y0+rh/2+5)+'" text-anchor="end" font-size="13" font-weight="'+(i?400:700)+'" fill="'+tx+'">'+esc(r[0])+'</text>';
+    r[1].forEach(function(p,j){var w=(W-L-Rr)*p;if(w<=0)return;g+='<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+rh+'" fill="'+COL[j]+'" stroke="'+css('--card')+'"/>';if(w>34)g+='<text x="'+(x0+w/2)+'" y="'+(y0+rh/2+5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+INK[j]+'">'+Math.round(p*100)+' %</text>';x0+=w})});
+  var lx=L,ly=Hh-12;CAT.forEach(function(c,j){g+='<rect x="'+lx+'" y="'+(ly-11)+'" width="14" height="14" fill="'+COL[j]+'" stroke="'+mu+'" stroke-width=".5"/><text x="'+(lx+19)+'" y="'+ly+'" font-size="12" fill="'+mu+'">'+esc(c[0])+'</text>';lx+=64});
+  el.setAttribute('viewBox','0 0 '+W+' '+Hh);el.innerHTML=g}
+function render(){
+  load();var G=groups(),can=Object.keys(G).some(function(k){return G[k].length>1});
+  $('#cNone').hidden=can;$('#cBody').hidden=!can;if(!can)return;
+  if(!REF||H.indexOf(REF)<0){var keep=REF&&REF.saved;REF=(keep&&H.find(function(h){return h.saved===keep}))||pickRef()}
+  fillRef();fillPick();
+  $('#cAna').hidden=!(REF.shots||[]).length;
+  var O=others(),Rs=stats(REF),Os=O.map(stats);
+  $('#cN').textContent=fm(T.n_cmp,{n:O.length});
+  $('#cRes').hidden=!O.length;$('#cNothing').hidden=!!O.length;if(!O.length)return;
+  var all=[Rs].concat(Os),d1=dec(REF);
+  var rank=function(key,dir){var v=Rs[key];if(v==null)return '';var L=all.map(function(o){return o[key]}).filter(function(x){return x!=null});var r=1+L.filter(function(x){return dir>0?x>v+1e-9:x<v-1e-9}).length;return r===1?fm(T.rank1,{n:L.length}):fm(T.rank,{r:r,n:L.length})};
+  var fT=function(v){return nf(v,d1?1:0)},f2=function(v){return nf(v,2)},f1=function(v){return nf(v,1)},fP=function(v){return nf(v,0)+' '+T.pct},fS=function(v){return nf(v,1)+' '+T.sec},fM=function(v){return nf(v,1)+' '+T.mm_u};
+  var c=card(T.k_tot,Rs.tot,mean(Os.map(function(o){return o.tot})),fT,1,'',rank('tot',1))+card(T.k_ppc,Rs.ppc,mean(Os.map(function(o){return o.ppc})),f2,1,'',rank('ppc',1));
+  if(Rs.reg!=null)c+=card(T.k_reg,Rs.reg,mean(Os.map(function(o){return o.reg})),f1,-1,T.k_reg_h,rank('reg',-1));
+  if(Rs.ten!=null)c+=card(T.k_ten,Rs.ten,mean(Os.map(function(o){return o.ten})),fP,1,'',rank('ten',1));
+  if(Rs.tps!=null)c+=card(T.k_time,Rs.tps,mean(Os.map(function(o){return o.tps})),fS,0,'','');
+  if(Rs.grp!=null)c+=card(T.k_grp,Rs.grp,mean(Os.map(function(o){return o.grp})),fM,-1,T.k_grp_h,rank('grp',-1));
+  $('#cCards').innerHTML=c;
+  ['cSer','cDist','cTime'].forEach(function(id){var e=document.getElementById(id);if(e&&e.tagName!=='svg'){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.id=id;s.setAttribute('class','chart');s.setAttribute('role','img');s.setAttribute('aria-label',e.dataset.l||'');e.replaceWith(s)}});
+  lineChart($('#cSer'),Rs,Os,'ser','',d1);distChart($('#cDist'),Rs,Os);lineChart($('#cTime'),Rs,Os,'dur',T.sec,false);
+  document.querySelectorAll('#comparer-matchs .clegend').forEach(function(l){var c=l.previousElementSibling;l.hidden=!!(c&&c.classList.contains('cnodata'))});
+  var rows=all.slice().sort(function(a,b){return (b.h.date||'').localeCompare(a.h.date||'')});
+  $('#cTab').innerHTML=rows.map(function(o){var r=o===Rs,df=o.tot-Rs.tot;
+    return '<tr'+(r?' class="ref"':'')+'><td>'+esc(dl(o.h.date))+'</td><td>'+esc(nm(o.h))+(r?' ('+esc(T.ref)+')':'')+'</td><td>'+fT(o.tot)+'</td><td>'+(r?'—':(df>0?'+':df<0?'−':'')+fT(Math.abs(df)))+'</td><td>'+(o.ppc!=null?f2(o.ppc):'—')+'</td><td>'+(o.best!=null?fT(o.best):'—')+'</td><td>'+(o.reg!=null?f1(o.reg):'—')+'</td><td>'+(o.tps!=null?fS(o.tps):'—')+'</td><td>'+(r?'':'<button type="button" class="cbtn" data-ref="'+o.h.saved+'">'+esc(T.c_set)+'</button>')+'</td></tr>'}).join('');
+}
+function setRef(id){var h=H.find(function(x){return String(x.saved)===String(id)});if(!h)return;REF=h;PICK=null;try{history.replaceState(null,'','?ref='+h.saved+location.hash)}catch(e){}render()}
+$('#cRef').addEventListener('change',function(e){setRef(e.target.value)});
+$('#cModes').addEventListener('change',function(e){if(e.target.name==='cm'){MODE=e.target.value;render()}});
+$('#cFol').addEventListener('change',function(e){FOL=e.target.value;if(MODE!=='fol'){MODE='fol';$('#cModes input[value=fol]').checked=true}render()});
+$('#cPick').addEventListener('change',function(e){var id=e.target.dataset.p;if(!id)return;if(e.target.checked)PICK[id]=1;else delete PICK[id];render()});
+$('#cTab').addEventListener('click',function(e){var b=e.target.closest('[data-ref]');if(b){setRef(b.dataset.ref);document.getElementById('cmp-ref').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#cAna').addEventListener('click',function(){if(!REF)return;var h=REF,M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,type:h.type||'entrainement',place:h.place,goal:h.goal,shots:(h.shots||[]).map(function(s){return Object.assign({},s)}),sample:false,from:h.saved};if(h.sqv){M.sqv=h.sqv;try{localStorage.setItem('mts-sq-view',JSON.stringify(h.sqv))}catch(e){}}try{localStorage.setItem('mts-solo-cur',JSON.stringify(M))}catch(e){}location.href='analyse-match.html'});
+window.addEventListener('mts-bib-synced',render);
+window.addEventListener('storage',function(e){if(e.key==='mts-solo-hist'||e.key==='mts-sq-dossiers')render()});
+render();
+})();
+</script>
+<script src="js/vendor/supabase-2.120.0.js" defer></script>
+<script src="js/sq-bib-sync.js?v=20261215m" defer></script>
+<script src="js/share.js?v=20261207ptq14"></script>
+<script src="js/sq-statut.js?v=20261208off" defer></script>
+<script src="js/sq-stats.js?v=20261215nv" defer></script>
+<script src="js/nav.js?v=20261215pn" defer></script>
+<script src="js/search.js?v=20261207ptq14" data-base=""></script>
+<script src="js/listen.js?v=20261207pt"></script>
+</body>
+</html>
