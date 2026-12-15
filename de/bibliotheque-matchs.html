@@ -273,7 +273,7 @@ function renderList(){
     $('#bList').innerHTML=order.map(function(k,gi){var g=G[k],c={};g.forEach(function(h){var n=nShots(h);c[n]=(c[n]||0)+1});
       var main=+Object.keys(c).sort(function(a,b){return c[b]-c[a]})[0],best=null;g.forEach(function(h){if(h.complete&&nShots(h)===main&&(best==null||num(h.tot)>best))best=num(h.tot)});
       var cd=LB.dcode[k]||'',lbl=(cd?cd+' · ':'')+dn({disc:k});
-      return '<section class="bdisc" aria-labelledby="bg'+gi+'"><h3 id="bg'+gi+'">'+esc(lbl)+' <small>'+fm(T.g_n,{n:g.length})+(best!=null?' · '+fm(T.g_best,{s:fmt(best)}):'')+'</small></h3><ul class="blist">'+g.map(function(h){return rowHTML(h,rec)}).join('')+'</ul></section>'}).join('');
+      return '<div class="bdisc" role="group" aria-labelledby="bg'+gi+'"><h3 id="bg'+gi+'">'+esc(lbl)+' <small>'+fm(T.g_n,{n:g.length})+(best!=null?' · '+fm(T.g_best,{s:fmt(best)}):'')+'</small></h3><ul class="blist">'+g.map(function(h){return rowHTML(h,rec)}).join('')+'</ul></div>'}).join('');
   }
   var ns=Object.keys(sel).length;
   $('#bCount').textContent=L.length!==H.length?fm(T.showing,{n:L.length,t:H.length}):'';
