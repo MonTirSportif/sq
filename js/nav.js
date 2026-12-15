@@ -37,6 +37,9 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
 
   var T = {
     'index.html': ['Accueil', null],
+    'bien-demarrer.html': ["Bien démarrer", 'index.html'],
+    'la-sq-air.html': ["La SQ Air et son appli", 'index.html'],
+    'questions-frequentes.html': ["Questions fréquentes", 'index.html'],
     'outils-entrainement.html': ["Outils d'entraînement", 'index.html'],
     'analyser-seance.html': ["Analyser ma séance", 'outils-entrainement.html'],
     'reglage-clics.html': ["Simulateur de clics", 'outils-entrainement.html'],
@@ -61,6 +64,9 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
   };
   if (EN) T = {
     'index.html': ['Home', null],
+    'bien-demarrer.html': ["Getting started", 'index.html'],
+    'la-sq-air.html': ["The SQ Air and its app", 'index.html'],
+    'questions-frequentes.html': ["Frequently asked questions", 'index.html'],
     'outils-entrainement.html': ['Training tools', 'index.html'],
     'analyser-seance.html': ["Analyse my session", 'outils-entrainement.html'],
     'reglage-clics.html': ["Sight click simulator", 'outils-entrainement.html'],
