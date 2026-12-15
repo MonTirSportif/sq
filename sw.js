@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-13-stab2-qcm-secul-favoris';
+var VERSION = 'mts-sq-2026-12-15-mes-matchs';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -8,6 +8,7 @@ var PRECACHE = [
   "annonce.html",
   "c-est-nouveau.html",
   "enregistrer-match.html",
+  "mes-matchs.html",
   "js/sq-analyse.js",
   "analyse-match.html",
   "gerer-compte.html",
@@ -17,18 +18,23 @@ var PRECACHE = [
   "js/clubs-fftir.js?v=20261209cp",
   "en/gerer-compte.html",
   "en/enregistrer-match.html",
+  "en/mes-matchs.html",
   "en/analyse-match.html",
   "de/gerer-compte.html",
   "de/enregistrer-match.html",
+  "de/mes-matchs.html",
   "de/analyse-match.html",
   "es/gerer-compte.html",
   "es/enregistrer-match.html",
+  "es/mes-matchs.html",
   "es/analyse-match.html",
   "it/gerer-compte.html",
   "it/enregistrer-match.html",
+  "it/mes-matchs.html",
   "it/analyse-match.html",
   "pt/gerer-compte.html",
   "pt/enregistrer-match.html",
+  "pt/mes-matchs.html",
   "pt/analyse-match.html",
   "groupe-utilisateurs.html",
   "index.html",
