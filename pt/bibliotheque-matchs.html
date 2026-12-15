@@ -36,53 +36,84 @@
 <script src="../js/i18n-pt.js?v=20261208mce"></script>
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 <style>
-#bibliotheque-matchs .bsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin:.4rem 0 .6rem}
-#bibliotheque-matchs .bsum div{background:var(--card,#fff);border:1px solid var(--line,#d8dee6);border-radius:12px;padding:.7rem .8rem}
-#bibliotheque-matchs .bsum b{display:block;font-size:1.6rem;line-height:1.1;color:var(--accent,#08705F)}
-#bibliotheque-matchs .bsum span{font-size:.85rem;color:var(--muted,#5a6676)}
-#bibliotheque-matchs .bfil{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 .6rem}
-#bibliotheque-matchs .bfil input,#bibliotheque-matchs .bfil select{font:inherit;font-size:.95rem;min-height:40px;padding:.3rem .6rem;border:1px solid var(--line,#d8dee6);border-radius:10px;background:var(--card,#fff);color:inherit}
-#bibliotheque-matchs .bfil input{flex:1 1 220px}
-#bibliotheque-matchs .bbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.3rem 0 .5rem;font-size:.92rem}
-#bibliotheque-matchs .bbtn{font:inherit;font-size:.9rem;min-height:36px;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--line,#d8dee6);background:var(--card,#fff);color:inherit;cursor:pointer}
-#bibliotheque-matchs .bbtn:hover{border-color:var(--accent,#08705F)}
-#bibliotheque-matchs .bbtn.pri{background:var(--accent,#08705F);border-color:var(--accent,#08705F);color:#fff;font-weight:600}
-#bibliotheque-matchs .bbtn.warn{border-color:#c0392b;color:#c0392b}
-#bibliotheque-matchs .bbtn.warn.armed{background:#c0392b;color:#fff}
-#bibliotheque-matchs .bbtn[disabled]{opacity:.45;cursor:default}
-#bibliotheque-matchs .blist{display:flex;flex-direction:column;gap:.45rem}
-#bibliotheque-matchs .brow{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .7rem;align-items:center;background:var(--card,#fff);border:1px solid var(--line,#d8dee6);border-radius:12px;padding:.55rem .7rem}
-#bibliotheque-matchs .brow.sel{border-color:var(--accent,#08705F);box-shadow:0 0 0 1px var(--accent,#08705F) inset}
-#bibliotheque-matchs .brow input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent,#08705F)}
-#bibliotheque-matchs .bname{font-weight:600}
-#bibliotheque-matchs .bnm{font:inherit;font-weight:600;color:inherit;background:none;border:0;border-bottom:1px dashed transparent;padding:0;cursor:text;text-align:left}
-#bibliotheque-matchs .bnm:hover,#bibliotheque-matchs .bnm:focus-visible{border-bottom-color:var(--accent,#08705F)}
-#bibliotheque-matchs .bpen{margin-left:.35rem;font-size:.85em;color:var(--accent,#08705F);opacity:.7}
-#bibliotheque-matchs .bnmi{font:inherit;font-weight:600;min-height:34px;width:min(100%,340px);padding:.15rem .5rem;border:1px solid var(--accent,#08705F);border-radius:8px;background:var(--card,#fff);color:inherit}
-@media print{#bibliotheque-matchs .bpen{display:none}}
-#bibliotheque-matchs .bmeta{font-size:.85rem;color:var(--muted,#5a6676)}
-#bibliotheque-matchs .btot{font-size:1.25rem;font-weight:700;text-align:right}
-#bibliotheque-matchs .bact{grid-column:2/4;display:flex;flex-wrap:wrap;gap:.35rem}
-#bibliotheque-matchs .bact .bbtn{min-height:32px;font-size:.85rem;padding:.2rem .7rem}
-#bibliotheque-matchs .pill{display:inline-block;font-size:.72rem;font-weight:600;padding:.05rem .5rem;border-radius:999px;background:#E6FBF7;color:#08705F;margin-left:.3rem;vertical-align:middle}
+/* Ma bibliothèque de matchs – charte MonTirSportif : couleur unique du site, zones à toucher de 44 px, rayon 8 px, pas de 8 px, mode sombre */
+#bibliotheque-matchs{--b-ok-bg:#E6FBF7;--b-ok-bd:#8AF2DF;--b-ok-tx:#08705F;--b-warn-bg:#fff7e6;--b-warn-bd:#f0c674;--b-warn-tx:#6b4800;--b-dan:#b3261e;--b-r:8px;--b-t:var(--mts-cible,44px)}
+@media (prefers-color-scheme:dark){#bibliotheque-matchs{--b-ok-bg:#0f2f2a;--b-ok-bd:#1d6b5e;--b-ok-tx:#8AF2DF;--b-warn-bg:#2e2614;--b-warn-bd:#6b5418;--b-warn-tx:#f0c674;--b-dan:#ff8a80}}
+#bibliotheque-matchs .bmeta{font-size:.875rem;color:var(--mut);margin:0}
+#bibliotheque-matchs .bstat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+#bibliotheque-matchs .bstat li{display:flex;align-items:baseline;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--b-r);padding:8px 12px;font-size:.875rem;color:var(--mut)}
+#bibliotheque-matchs .bstat b{font-size:1.25rem;color:var(--txt)}
+#bibliotheque-matchs .bcloud{border-radius:var(--b-r);padding:8px 12px;margin:8px 0;font-weight:600;background:var(--b-ok-bg);border:1px solid var(--b-ok-bd);color:var(--b-ok-tx)}
+#bibliotheque-matchs .bcloud.err,#bibliotheque-matchs .bcloud.indispo,#bibliotheque-matchs .bcloud.horsligne{background:var(--b-warn-bg);border-color:var(--b-warn-bd);color:var(--b-warn-tx)}
+#bibliotheque-matchs .bcloud.login{background:var(--card);border-color:var(--line);color:var(--txt);font-weight:400}
+#bibliotheque-matchs .bcloud a{color:inherit;font-weight:600}
+#bibliotheque-matchs .bbtn{font:inherit;font-size:1rem;min-height:var(--b-t);padding:8px 16px;border-radius:var(--b-r);border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#bibliotheque-matchs .bbtn:hover{border-color:var(--acc)}
+#bibliotheque-matchs .bbtn:active{transform:translateY(1px)}
+#bibliotheque-matchs .bbtn.pri{background:#14E5BF;border-color:#14E5BF;color:#0B2B26;font-weight:700}
+#bibliotheque-matchs .bbtn.warn{border-color:var(--b-dan);color:var(--b-dan);background:var(--card)}
+#bibliotheque-matchs .bbtn.warn.armed{background:var(--b-dan);color:#fff}
+#bibliotheque-matchs .bbtn[disabled]{opacity:.5;cursor:default;transform:none}
+#bibliotheque-matchs .bchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#bibliotheque-matchs .bchip{font:inherit;font-size:.95rem;min-height:var(--b-t);padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+#bibliotheque-matchs .bchip small{color:var(--mut);margin-left:4px;font-size:.875rem}
+#bibliotheque-matchs .bchip[aria-pressed="true"]{background:#14E5BF;border-color:#14E5BF;color:#0B2B26;font-weight:700}
+#bibliotheque-matchs .bchip[aria-pressed="true"] small{color:#0B2B26}
+#bibliotheque-matchs .bchip.add{border-style:dashed;color:var(--acc);font-weight:600}
+#bibliotheque-matchs .btool{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:8px 0}
+#bibliotheque-matchs .bfld{display:flex;flex-direction:column;gap:4px;font-size:.875rem;font-weight:600;color:var(--txt)}
+#bibliotheque-matchs .bfld.grow{flex:1 1 240px}
+#bibliotheque-matchs .bfld input,#bibliotheque-matchs .bfld select,#bibliotheque-matchs .bsel{font:inherit;font-size:1rem;font-weight:400;min-height:var(--b-t);padding:6px 10px;border:1px solid var(--line);border-radius:var(--b-r);background:var(--card);color:var(--txt);max-width:100%}
+#bibliotheque-matchs details.bfilt{margin:0 0 8px}
+#bibliotheque-matchs details.bfilt>summary,#bibliotheque-matchs details.bmore>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:var(--b-t);padding:6px 14px;border:1px solid var(--line);border-radius:var(--b-r);background:var(--card);font-weight:600;color:var(--txt)}
+#bibliotheque-matchs details>summary::-webkit-details-marker{display:none}
+#bibliotheque-matchs details.bfilt>summary::after,#bibliotheque-matchs details.bmore>summary::after{content:"▾";font-size:.8em}
+#bibliotheque-matchs details[open]>summary::after{content:"▴"}
+#bibliotheque-matchs .bfilt .btool{padding:8px 0 0}
+#bibliotheque-matchs .bselall{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0}
+#bibliotheque-matchs .bselall label{display:inline-flex;align-items:center;gap:8px;min-height:var(--b-t);cursor:pointer;font-weight:600}
+#bibliotheque-matchs input[type=checkbox]{width:22px;height:22px;accent-color:#08705F;margin:0}
+#bibliotheque-matchs .blist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+#bibliotheque-matchs .brow{display:grid;grid-template-columns:var(--b-t) 1fr auto;gap:4px 8px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--b-r);padding:8px 12px 12px 4px}
+#bibliotheque-matchs .brow.sel{border-color:#08705F;box-shadow:inset 0 0 0 2px #14E5BF}
+#bibliotheque-matchs .bchk{display:flex;align-items:center;justify-content:center;min-width:var(--b-t);min-height:var(--b-t);cursor:pointer}
+#bibliotheque-matchs .bname{font-weight:700;padding-top:8px}
+#bibliotheque-matchs .bnm{font:inherit;font-weight:700;color:var(--txt);background:none;border:0;border-bottom:1px dashed var(--line);padding:2px 0;cursor:text;text-align:left;min-height:32px}
+#bibliotheque-matchs .bnm:hover,#bibliotheque-matchs .bnm:focus-visible{border-bottom-color:var(--acc)}
+#bibliotheque-matchs .bpen{margin-left:6px;color:var(--acc)}
+#bibliotheque-matchs .bnmi{font:inherit;font-weight:700;min-height:var(--b-t);width:min(100%,360px);padding:4px 8px;border:2px solid var(--acc);border-radius:var(--b-r);background:var(--card);color:var(--txt)}
+#bibliotheque-matchs .btot{font-size:1.5rem;font-weight:700;text-align:right;padding-top:6px;color:var(--txt)}
+#bibliotheque-matchs .bact{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:4px}
+#bibliotheque-matchs details.bmore{position:relative}
+#bibliotheque-matchs details.bmore[open]>.bmenu{display:flex}
+#bibliotheque-matchs .bmenu{display:none;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:var(--b-r);background:var(--bg2)}
+#bibliotheque-matchs .pill{display:inline-block;font-size:.875rem;font-weight:600;padding:0 8px;border-radius:999px;background:var(--b-ok-bg);color:var(--b-ok-tx);margin-left:4px;vertical-align:middle;line-height:1.6}
 #bibliotheque-matchs .pill.up{background:#08705F;color:#fff}
-#bibliotheque-matchs .pill.inc{background:#fdecea;color:#a93226}
-#bibliotheque-matchs .bcloud{background:#E6FBF7;border:1px solid #8AF2DF;border-radius:12px;padding:.6rem .8rem;font-weight:600;color:#08705F}#bibliotheque-matchs .bcloud.err,#bibliotheque-matchs .bcloud.indispo,#bibliotheque-matchs .bcloud.horsligne{background:#fff7e6;border-color:#f0c674;color:#7a5200}#bibliotheque-matchs .bcloud.login{background:var(--card,#fff);border-color:var(--line,#d8dee6);color:inherit;font-weight:500}
-#bibliotheque-matchs .bmsg{min-height:1.4em;font-weight:600;color:var(--accent,#08705F);margin:.4rem 0}
-#bibliotheque-matchs .brow-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
-#bDlg,#fDlg{border:1px solid var(--line,#d8dee6);border-radius:14px;padding:1rem 1.1rem;max-width:420px;width:calc(100% - 2rem);background:var(--card,#fff);color:inherit}
-#bDlg::backdrop,#fDlg::backdrop{background:rgba(11,43,38,.45)}
-#bDlg label,#fDlg label{display:block;font-size:.9rem;font-weight:600;margin:.55rem 0 .2rem}
-#bDlg input,#bDlg select,#fDlg input{font:inherit;width:100%;box-sizing:border-box;min-height:40px;padding:.3rem .6rem;border:1px solid var(--line,#d8dee6);border-radius:10px;background:var(--bg,#fff);color:inherit}
-#bDlg .row,#fDlg .row{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
-#bibliotheque-matchs .bfold{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem;margin:.6rem 0}
-#bibliotheque-matchs .bfc{background:var(--card,#fff);border:1px solid var(--line,#d8dee6);border-left:5px solid var(--accent,#08705F);border-radius:12px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.35rem}
-#bibliotheque-matchs .bfc.on{box-shadow:0 0 0 2px var(--accent,#08705F) inset}
+#bibliotheque-matchs .pill.inc{background:var(--b-warn-bg);color:var(--b-warn-tx)}
+#bibliotheque-matchs .pill.fol{background:var(--bg2);color:var(--txt);border:1px solid var(--line)}
+#bibliotheque-matchs .bfold{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:8px 0}
+#bibliotheque-matchs .bfc{background:var(--card);border:1px solid var(--line);border-left:6px solid #14E5BF;border-radius:var(--b-r);padding:8px 12px;display:flex;flex-direction:column;gap:4px}
 #bibliotheque-matchs .bfc b{font-size:1.05rem;word-break:break-word}
-#bibliotheque-matchs .bfc .bact{grid-column:auto}
-#bibliotheque-matchs .bsel{font:inherit;font-size:.85rem;min-height:32px;padding:.15rem .5rem;border:1px solid var(--line,#d8dee6);border-radius:999px;background:var(--card,#fff);color:inherit;max-width:220px}
-@media (max-width:560px){#bibliotheque-matchs .bact{grid-column:1/4}}
-@media print{#bibliotheque-matchs .bfil,#bibliotheque-matchs .bbar,#bibliotheque-matchs .bact,#bibliotheque-matchs .brow input,#bib-sauvegarde,#bib-doublons,#bib-dossiers .bact,#bNewF{display:none!important}}
+#bibliotheque-matchs .bfc .bact{grid-column:auto;margin-top:4px}
+#bibliotheque-matchs .bgrp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#bibliotheque-matchs .bdanger{margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}
+#bibliotheque-matchs .bdanger p{font-weight:700;margin:0 0 8px;color:var(--b-dan)}
+#bBar{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px -8px 0;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--b-r) var(--b-r) 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+#bBar[hidden]{display:none}
+#bBar .bn{font-weight:700;margin-right:auto}
+#bToast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;max-width:min(92vw,560px);background:#0B2B26;color:#fff;border-radius:var(--b-r);padding:12px 16px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+#bToast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#bToast{transition:none}#bibliotheque-matchs .bbtn:active{transform:none}}
+#bDlg,#fDlg{border:1px solid var(--line);border-radius:var(--b-r);padding:16px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--txt)}
+#bDlg::backdrop,#fDlg::backdrop{background:rgba(11,43,38,.5)}
+#bDlg label,#fDlg label{display:block;font-size:.95rem;font-weight:600;margin:12px 0 4px}
+#bDlg input,#bDlg select,#fDlg input{font:inherit;width:100%;box-sizing:border-box;min-height:var(--b-t);padding:6px 10px;border:1px solid var(--line);border-radius:var(--b-r);background:var(--bg2);color:var(--txt)}
+#bDlg .row,#fDlg .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
+#bDlg .bbtn,#fDlg .bbtn{font:inherit;min-height:var(--b-t);padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+#bDlg .bbtn.pri,#fDlg .bbtn.pri{background:#14E5BF;border-color:#14E5BF;color:#0B2B26;font-weight:700}
+@media (max-width:560px){#bBar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px -16px 0;border-radius:0}#bBar .bn{grid-row:1;grid-column:1;align-self:center;margin:0}#bBar #bUnsel{grid-row:1;grid-column:2;justify-self:end;font-size:.9rem;padding:8px 12px}#bBar #bMove{grid-row:2;grid-column:1/3;width:100%}#bBar #bExpSel{grid-row:3;grid-column:1}#bBar #bDelSel{grid-row:3;grid-column:2}#bBar #bExpSel,#bBar #bDelSel{width:100%;justify-content:center;font-size:.9rem;padding:8px}}
+@media (max-width:560px){#bibliotheque-matchs .brow{grid-template-columns:var(--b-t) 1fr}#bibliotheque-matchs .btot{grid-column:2;text-align:left;padding-top:0}#bibliotheque-matchs .bact{grid-column:1/3}}
+@media print{#bibliotheque-matchs .btool,#bibliotheque-matchs .bfilt,#bibliotheque-matchs .bchips,#bibliotheque-matchs .bselall,#bibliotheque-matchs .bact,#bibliotheque-matchs .bchk,#bBar,#bToast,#bib-sauvegarde,#bib-doublons,#bib-dossiers,#bibliotheque-matchs .bpen{display:none!important}#bibliotheque-matchs .brow{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -92,26 +123,35 @@
 <style>.sq-logo{display:block;width:140px;height:auto;margin:.2rem 0 .8rem}</style>
 <main class="view on" id="bibliotheque-matchs" style="--acc:#e0601f">
 <div class="theme-head"><img class="th-illus" src="../img/illus/trophy-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← Voltar</a><div class="kicker">O grupo SQ</div><h1>A minha biblioteca de provas</h1>
-<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-15">Atualizado em 15 de dezembro de 2026</time></p>
-<p class="lead">Todas as provas e treinos recuperados do alvo SQ ficam guardados neste dispositivo. Aqui pode encontrá-los, mudar-lhes o nome, ordená-los, retirar os duplicados e fazer uma cópia de segurança para os guardar ou passar para outro dispositivo.</p>
-<nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#bib-resume">Visão geral</a></li><li><a href="#bib-dossiers">As minhas pastas</a></li><li><a href="#bib-liste">Todas as minhas provas</a></li><li><a href="#bib-doublons">Duplicados</a></li><li><a href="#bib-sauvegarde">Cópia de segurança e restauro</a></li><li><a href="#bib-compte">E a minha conta SQ?</a></li></ul></nav></div>
-<section class="first" id="bib-resume" data-no-i18n><h2>Visão geral</h2><div class="bsum" id="bSum"></div><p class="bmeta" id="bRange" style="margin:0"></p><p class="bmeta" id="bCloudTop" style="margin:.3rem 0 0;color:var(--accent,#08705F);font-weight:600"></p></section>
-<section id="bib-dossiers" data-no-i18n><h2>As minhas pastas</h2><p>Arrume as suas provas em pastas: uma época, um campeonato, uma preparação… Uma prova vai para uma só pasta. Apagar uma pasta não apaga as suas provas: voltam para «Sem pasta».</p><button type="button" class="bbtn pri" id="bNewF">+ Nova pasta</button><div class="bfold" id="bFold"></div><div class="bmsg" id="bMsgF" aria-live="polite"></div></section>
-<section id="bib-liste" data-no-i18n><h2>Todas as minhas provas</h2>
-<div class="bfil"><input type="search" id="fQ" placeholder="Procurar um nome, um local…" aria-label="Procurar um nome, um local…"><select id="fF" aria-label="Todas as pastas"></select><select id="fD" aria-label="Todas as disciplinas"></select><select id="fT" aria-label="Provas e treinos"><option value="">Provas e treinos</option><option value="entrainement">Treino</option><option value="match">Prova</option></select><select id="fY" aria-label="Todos os anos"></select><select id="fO" aria-label="Mais recentes primeiro"><option value="new">Mais recentes primeiro</option><option value="old">Mais antigas primeiro</option><option value="best">Melhores pontuações primeiro</option><option value="name">Por nome</option></select></div>
-<div class="bbar"><label style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer"><input type="checkbox" id="bAll" style="width:20px;height:20px">Selecionar tudo</label><span class="bmeta" id="bCount"></span><button type="button" class="bbtn warn" id="bDelSel" disabled>Apagar a seleção</button><button type="button" class="bbtn" id="bExpSel" disabled>Exportar a seleção</button><select class="bsel" id="bMove" disabled aria-label="Arrumar a seleção em…"></select></div>
-<p class="bmeta" style="margin:.2rem 0 0">Toque no nome de uma prova para o mudar.</p><div class="bmsg" id="bMsg" aria-live="polite"></div>
-<div class="blist" id="bList"></div>
+<p class="maj" style="font-size:.875rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-15">Atualizado em 15 de dezembro de 2026</time></p>
+<p class="lead">Encontre, dê nome, arrume e partilhe todas as provas e treinos recuperados do alvo SQ. Ficam guardados neste dispositivo e, se tiver a sessão iniciada, na sua conta SQ.</p>
+<nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#bib-liste">As minhas provas</a></li><li><a href="#bib-dossiers">As minhas pastas</a></li><li><a href="#bib-doublons">Duplicados</a></li><li><a href="#bib-sauvegarde">Cópia de segurança e restauro</a></li><li><a href="#bib-compte">A minha conta SQ</a></li></ul></nav></div>
+<section class="first" id="bib-liste" data-no-i18n><h2>As minhas provas</h2>
+<ul class="bstat" id="bSum" aria-label="Visão geral"></ul>
+<p class="bmeta" id="bRange"></p>
+<p class="bcloud" id="bCloudTop" hidden></p>
+<div class="bchips" id="bChips" role="group" aria-label="Pastas"></div>
+<div class="btool"><label class="bfld grow" for="fQ">Procurar<input type="search" id="fQ" placeholder="Procurar um nome, um local…" autocomplete="off"></label><label class="bfld" for="fO">Ordenar<select id="fO"><option value="new">Mais recentes primeiro</option><option value="old">Mais antigas primeiro</option><option value="best">Melhores pontuações primeiro</option><option value="name">Por nome</option></select></label></div>
+<details class="bfilt" id="bFilt"><summary>Filtrar</summary><div class="btool"><label class="bfld" for="fD">Disciplina<select id="fD"></select></label><label class="bfld" for="fT">Tipo<select id="fT"><option value="">Provas e treinos</option><option value="entrainement">Treino</option><option value="match">Prova</option></select></label><label class="bfld" for="fY">Ano<select id="fY"></select></label></div></details>
+<div class="bselall"><label for="bAll"><input type="checkbox" id="bAll">Selecionar tudo</label><span class="bmeta" id="bCount" aria-live="polite"></span></div>
+<p class="bmeta">Toque no nome de uma prova para o mudar.</p>
+<ul class="blist" id="bList"></ul>
+<div id="bBar" hidden role="region" aria-label="selecionada(s)"><span class="bn" id="bBarN"></span><select class="bsel" id="bMove" aria-label="Arrumar a seleção em…"></select><button type="button" class="bbtn" id="bExpSel">Exportar a seleção</button><button type="button" class="bbtn warn" id="bDelSel">Apagar a seleção</button><button type="button" class="bbtn" id="bUnsel">Limpar a seleção</button></div>
 <p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Voltar ao topo</a></p></section>
-<section id="bib-doublons"><h2>Duplicados</h2><p id="bDup"></p><button type="button" class="bbtn pri" id="bDupBtn" hidden>Retirar os duplicados (manter um exemplar)</button></section>
-<section id="bib-sauvegarde"><h2>Cópia de segurança e restauro</h2><p>A biblioteca fica guardada neste navegador: se apagar os seus dados ou mudar de dispositivo, desaparece. Faça uma cópia de segurança de vez em quando e restaure-a no novo dispositivo.</p>
-<div class="brow-tools"><button type="button" class="bbtn pri" id="bExpJ">Exportar a cópia (.json)</button><button type="button" class="bbtn" id="bExpC">Exportar como folha de cálculo (.csv)</button><button type="button" class="bbtn" id="bImp">Restaurar uma cópia</button><input type="file" id="bFile" accept=".json,application/json" hidden><button type="button" class="bbtn warn" id="bClr">Apagar tudo</button></div></section>
-<section id="bib-compte" data-no-i18n><h2>E a minha conta SQ?</h2><p>A biblioteca fica guardada neste dispositivo. Quando tem a sessão iniciada na sua conta SQ, as suas provas e pastas também são guardadas lá automaticamente: encontra-as nos seus outros dispositivos, e uma prova adicionada, modificada ou apagada num deles também o é nos outros. Os resultados da sua conta (lista, exportação, eliminação) geram-se em «Gerir a sua conta».</p><p class="bcloud" id="bCloud" hidden></p><p><button type="button" class="bbtn" id="bSyncNow" hidden>Sincronizar agora</button></p><p><a class="btn2 btnlink" href="gerer-compte.html">Gerir a sua conta →</a> <a class="btn2 btnlink" href="mes-matchs.html">As minhas provas e gráficos →</a></p>
+<section id="bib-dossiers" data-no-i18n><h2>As minhas pastas</h2><p>Uma pasta agrupa provas: uma época, um campeonato, uma preparação. Uma prova vai para uma só pasta.</p><p class="bmeta">Apagar uma pasta não apaga as suas provas: voltam para «Sem pasta».</p>
+<div class="bgrp"><button type="button" class="bbtn pri" id="bNewF">+ Nova pasta</button></div><div class="bfold" id="bFold"></div></section>
+<section id="bib-doublons" data-no-i18n><h2>Duplicados</h2><p id="bDup"></p><div class="bgrp"><button type="button" class="bbtn pri" id="bDupBtn" hidden>Retirar os duplicados (manter um exemplar)</button></div></section>
+<section id="bib-sauvegarde" data-no-i18n><h2>Cópia de segurança e restauro</h2><p>A biblioteca fica guardada neste navegador. Faça uma cópia de vez em quando: pode ser restaurada em qualquer dispositivo.</p>
+<div class="bgrp"><button type="button" class="bbtn pri" id="bExpJ">Exportar a cópia (.json)</button><button type="button" class="bbtn" id="bImp">Restaurar uma cópia</button><button type="button" class="bbtn" id="bExpC">Exportar como folha de cálculo (.csv)</button><input type="file" id="bFile" accept=".json,application/json" hidden></div>
+<div class="bdanger"><p>Atenção</p><button type="button" class="bbtn warn" id="bClr">Apagar tudo</button></div></section>
+<section id="bib-compte" data-no-i18n><h2>A minha conta SQ</h2><p>A biblioteca fica guardada neste dispositivo. Quando tem a sessão iniciada na sua conta SQ, as suas provas e pastas também são guardadas lá automaticamente: encontra-as nos seus outros dispositivos, e uma prova adicionada, modificada ou apagada num deles também o é nos outros.</p><p>Os resultados da sua conta (lista, exportação, eliminação) geram-se em «Gerir a sua conta».</p><p class="bcloud" id="bCloud" hidden></p>
+<div class="bgrp"><button type="button" class="bbtn" id="bSyncNow" hidden>Sincronizar agora</button><a class="btn2 btnlink" href="gerer-compte.html">Gerir a sua conta →</a><a class="btn2 btnlink" href="mes-matchs.html">As minhas provas e gráficos →</a></div>
 <p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Voltar ao topo</a></p></section>
-<dialog id="bDlg" data-no-i18n aria-labelledby="bDlgT"><form id="bForm" method="dialog"><h2 id="bDlgT" style="margin:0 0 .3rem;font-size:1.2rem">Modificar a prova</h2>
-<label for="eN">Nome</label><input id="eN" maxlength="80"><label for="eD">Data</label><input id="eD" type="date"><label for="eT">Tipo</label><select id="eT"></select><label for="eP">Local</label><input id="eP" maxlength="80"><label for="eC">Categoria</label><select id="eC"></select>
+<div id="bToast" role="status" aria-live="polite"></div>
+<dialog id="bDlg" data-no-i18n aria-labelledby="bDlgT"><form id="bForm" method="dialog"><h2 id="bDlgT" style="margin:0 0 .3rem;font-size:1.25rem">Modificar a prova</h2>
+<label for="eN">Nome</label><input id="eN" maxlength="80" autocomplete="off"><label for="eD">Data</label><input id="eD" type="date"><label for="eT">Tipo</label><select id="eT"></select><label for="eP">Local</label><input id="eP" maxlength="80"><label for="eC">Categoria</label><select id="eC"></select>
 <div class="row"><button type="button" class="bbtn" id="eCancel">Cancelar</button><button type="submit" class="bbtn pri">Guardar</button></div></form></dialog>
-<dialog id="fDlg" data-no-i18n aria-labelledby="fDlgT"><form id="fForm" method="dialog"><h2 id="fDlgT" style="margin:0 0 .3rem;font-size:1.2rem"></h2><label for="fN">Nome da pasta</label><input id="fN" maxlength="60" autocomplete="off"><p class="bmeta" id="fErr" style="color:#c0392b;min-height:1.2em;margin:.3rem 0 0"></p>
+<dialog id="fDlg" data-no-i18n aria-labelledby="fDlgT"><form id="fForm" method="dialog"><h2 id="fDlgT" style="margin:0 0 .3rem;font-size:1.25rem"></h2><label for="fN">Nome da pasta</label><input id="fN" maxlength="60" autocomplete="off"><p class="bmeta" id="fErr" role="alert" style="color:#b3261e;min-height:1.4em;margin:.4rem 0 0"></p>
 <div class="row"><button type="button" class="bbtn" id="fCancel">Cancelar</button><button type="submit" class="bbtn pri" id="fOk"></button></div></form></dialog>
 <p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://sq.montirsportif.com/pt/bibliotheque-matchs.html</p>
 </main>
@@ -129,7 +169,7 @@
 <script src="../js/listen.js?v=20261207pt"></script>
 <script>
 (function(){
-var T={"loc": "pt-PT", "maj": "Atualizado em 15 de dezembro de 2026", "t": "A minha biblioteca de provas", "st": "A minha biblioteca de provas – MonTirSportif", "d": "Faça a gestão de todas as provas e treinos SQ guardados neste dispositivo: procurar, mudar o nome, apagar, retirar duplicados, fazer uma cópia de segurança e restaurá-la.", "lead": "Todas as provas e treinos recuperados do alvo SQ ficam guardados neste dispositivo. Aqui pode encontrá-los, mudar-lhes o nome, ordená-los, retirar os duplicados e fazer uma cópia de segurança para os guardar ou passar para outro dispositivo.", "hub": "Procurar, mudar o nome, apagar, fazer uma cópia e restaurá-la", "s_sum": "Visão geral", "s_list": "Todas as minhas provas", "s_dup": "Duplicados", "s_bak": "Cópia de segurança e restauro", "s_acc": "E a minha conta SQ?", "k_all": "Provas e treinos", "k_m": "Provas", "k_e": "Treinos", "k_d": "Disciplinas", "range": "De {a} a {b}", "space": "Espaço usado neste dispositivo: {k} KB", "q": "Procurar um nome, um local…", "f_d": "Todas as disciplinas", "f_t": "Provas e treinos", "f_y": "Todos os anos", "o_new": "Mais recentes primeiro", "o_old": "Mais antigas primeiro", "o_best": "Melhores pontuações primeiro", "o_name": "Por nome", "selall": "Selecionar tudo", "nsel": "{n} selecionada(s)", "delsel": "Apagar a seleção", "confirm": "Confirmar", "expsel": "Exportar a seleção", "open": "Abrir", "ana": "Analisar", "edit": "Modificar", "dele": "Apagar", "inc": "incompleta", "shots": "{n} tiros", "rec": "recorde", "link": "Ligação SQ", "none": "Ainda não há provas na biblioteca.", "get": "Recuperar uma prova ou um treino →", "nonef": "Nenhuma prova corresponde à sua pesquisa.", "showing": "{n} de {t}", "dup0": "Nenhum duplicado: cada prova aparece uma só vez.", "dupn": "{n} duplicado(s): a mesma prova está guardada várias vezes.", "dupbtn": "Retirar os duplicados (manter um exemplar)", "dupdone": "{n} duplicado(s) retirado(s).", "bak": "A biblioteca fica guardada neste navegador: se apagar os seus dados ou mudar de dispositivo, desaparece. Faça uma cópia de segurança de vez em quando e restaure-a no novo dispositivo.", "expj": "Exportar a cópia (.json)", "expc": "Exportar como folha de cálculo (.csv)", "imp": "Restaurar uma cópia", "clr": "Apagar tudo", "clr2": "Apagar mesmo toda a biblioteca?", "impok": "{a} prova(s) adicionada(s), {b} já presente(s).", "impko": "Ficheiro não reconhecido: não é uma cópia da biblioteca.", "cleared": "Biblioteca apagada.", "deleted": "{n} prova(s) apagada(s).", "saved": "Alterações guardadas.", "dlg": "Modificar a prova", "fn": "Nome", "fd": "Data", "ft": "Tipo", "fp": "Local", "fc": "Categoria", "ok": "Guardar", "cancel": "Cancelar", "acc": "A biblioteca fica guardada neste dispositivo. Quando tem a sessão iniciada na sua conta SQ, as suas provas e pastas também são guardadas lá automaticamente: encontra-as nos seus outros dispositivos, e uma prova adicionada, modificada ou apagada num deles também o é nos outros. Os resultados da sua conta (lista, exportação, eliminação) geram-se em «Gerir a sua conta».", "l_acc": "Gerir a sua conta →", "l_mm": "As minhas provas e gráficos →", "csv": ["data", "nome", "tipo", "disciplina", "categoria", "total", "tiros", "completa", "local", "ligação SQ", "pasta"], "yes": "sim", "no": "não", "file": "biblioteca-provas", "unnamed": "Prova sem nome", "s_fol": "As minhas pastas", "fol_lead": "Arrume as suas provas em pastas: uma época, um campeonato, uma preparação… Uma prova vai para uma só pasta. Apagar uma pasta não apaga as suas provas: voltam para «Sem pasta».", "k_f": "Pastas", "f_all": "Todas as pastas", "f_none": "Sem pasta", "newf": "Nova pasta", "fname": "Nome da pasta", "create": "Criar", "see": "Ver", "rename": "Mudar o nome", "delf": "Apagar", "delf2": "Confirmar", "fexists": "Já existe uma pasta com este nome.", "fcreated": "Pasta «{n}» criada.", "frenamed": "Pasta renomeada «{n}».", "fdeleted": "Pasta «{n}» apagada; as suas {k} prova(s) são mantidas, sem pasta.", "fmoved": "{n} prova(s) arrumada(s) em «{f}».", "fout": "{n} prova(s) retirada(s) da pasta.", "move": "Arrumar a seleção em…", "fcount": "{n} prova(s)", "fempty": "Ainda não há pastas: crie a primeira.", "fol": "Pasta", "rentitle": "Mudar o nome da pasta", "fneed": "Dê um nome à pasta.", "c_ok": "☁ Guardada na sua conta SQ · última sincronização às {h}", "c_sync": "☁ A sincronizar com a sua conta SQ…", "c_login": "Inicie sessão para guardar a biblioteca e as suas pastas na sua conta SQ.", "c_loginl": "Iniciar sessão →", "c_off": "Sem ligação: a biblioteca será sincronizada com a sua conta quando a rede voltar.", "c_err": "A sincronização com a sua conta não resultou; a biblioteca fica neste dispositivo. Tente mais tarde.", "c_indispo": "A cópia na conta SQ chega em breve; por agora a biblioteca fica neste dispositivo.", "c_now": "Sincronizar agora", "renm": "Mudar o nome desta prova", "phm": "Nome da prova", "named": "Prova renomeada «{n}».", "hint_ren": "Toque no nome de uma prova para o mudar.", "shr": "Partilhar", "shr_t": "Partilhar a ligação SQ original desta prova", "copied": "Ligação SQ copiada: cole-a onde quiser.", "shrko": "Não foi possível copiar a ligação. Aqui está: {u}"},LB={"disc": {"std10": "Pistola standard 10 m", "vit10": "Pistola tiro rápido 10 m", "v37": "Pistola tiro rápido 3/7 (escola de tiro)", "c3x20": "Carabina 3x20 (escola de tiro)", "cm10": "Alvo móvel 10 m (escola de tiro)", "p10": "Pistola de ar 10 m", "c10": "Carabina de ar 10 m", "p25": "Pistola 25 m", "pc25": "Pistola 25 m percussão central", "vo25": "Pistola 25 m tiro rápido", "std25": "Pistola standard 25 m", "t830": "TAR Pistola / revólver, armas de serviço modernas", "t831": "TAR Tiro rápido de serviço", "t832": "TAR Pistola / revólver, armas de serviço históricas", "t810": "TAR Espingarda de ferrolho", "t811": "TAR Espingarda modificada, grande calibre", "t812": "TAR Espingarda modificada, pequeno calibre", "t813": "TAR Espingarda livre, sentado", "t815": "TAR Espingarda semiautomática, grande calibre", "t816": "TAR Espingarda semiautomática, pequeno calibre", "t820": "TAR Espingarda de instrução militar", "t821": "TAR Espingarda semiautomática .22 LR", "t822": "TAR Espingarda de instrução, sentado", "t823": "TAR Espingarda de match militar", "p50": "Pistola 50 m (pistola livre)"}, "catn": {"PO": "Poussin", "BE": "Benjamin", "MI": "Minime", "CA": "Cadet", "JU": "Junior", "S1": "Senior 1", "S2": "Senior 2", "S3": "Senior 3", "D1": "Dame 1", "D2": "Dame 2", "D3": "Dame 3"}, "typn": {"entrainement": "Treino", "match": "Prova"}, "dcode": {"t830": "830", "t831": "831", "t832": "832", "t810": "810", "t811": "811", "t812": "812", "t813": "813", "t815": "815", "t816": "816", "t820": "820", "t821": "821", "t822": "822", "t823": "823", "c3x20": "3x20", "cm10": "CM", "v37": "3/7", "p10": "100", "c10": "104", "vit10": "102", "std10": "103", "p25": "252", "pc25": "251", "vo25": "253", "std25": "250", "p50": "500"}},FEUILLE="a-minha-folha";
+var T={"loc": "pt-PT", "maj": "Atualizado em 15 de dezembro de 2026", "t": "A minha biblioteca de provas", "st": "A minha biblioteca de provas – MonTirSportif", "d": "Faça a gestão de todas as provas e treinos SQ guardados neste dispositivo: procurar, mudar o nome, apagar, retirar duplicados, fazer uma cópia de segurança e restaurá-la.", "lead": "Todas as provas e treinos recuperados do alvo SQ ficam guardados neste dispositivo. Aqui pode encontrá-los, mudar-lhes o nome, ordená-los, retirar os duplicados e fazer uma cópia de segurança para os guardar ou passar para outro dispositivo.", "hub": "Procurar, mudar o nome, apagar, fazer uma cópia e restaurá-la", "s_sum": "Visão geral", "s_list": "Todas as minhas provas", "s_dup": "Duplicados", "s_bak": "Cópia de segurança e restauro", "s_acc": "E a minha conta SQ?", "k_all": "Provas e treinos", "k_m": "Provas", "k_e": "Treinos", "k_d": "Disciplinas", "range": "De {a} a {b}", "space": "Espaço usado neste dispositivo: {k} KB", "q": "Procurar um nome, um local…", "f_d": "Todas as disciplinas", "f_t": "Provas e treinos", "f_y": "Todos os anos", "o_new": "Mais recentes primeiro", "o_old": "Mais antigas primeiro", "o_best": "Melhores pontuações primeiro", "o_name": "Por nome", "selall": "Selecionar tudo", "nsel": "{n} selecionada(s)", "delsel": "Apagar a seleção", "confirm": "Confirmar", "expsel": "Exportar a seleção", "open": "Abrir", "ana": "Analisar", "edit": "Modificar", "dele": "Apagar", "inc": "incompleta", "shots": "{n} tiros", "rec": "recorde", "link": "Ligação SQ", "none": "Ainda não há provas na biblioteca.", "get": "Recuperar uma prova ou um treino →", "nonef": "Nenhuma prova corresponde à sua pesquisa.", "showing": "{n} de {t}", "dup0": "Nenhum duplicado: cada prova aparece uma só vez.", "dupn": "{n} duplicado(s): a mesma prova está guardada várias vezes.", "dupbtn": "Retirar os duplicados (manter um exemplar)", "dupdone": "{n} duplicado(s) retirado(s).", "bak": "A biblioteca fica guardada neste navegador: se apagar os seus dados ou mudar de dispositivo, desaparece. Faça uma cópia de segurança de vez em quando e restaure-a no novo dispositivo.", "expj": "Exportar a cópia (.json)", "expc": "Exportar como folha de cálculo (.csv)", "imp": "Restaurar uma cópia", "clr": "Apagar tudo", "clr2": "Apagar mesmo toda a biblioteca?", "impok": "{a} prova(s) adicionada(s), {b} já presente(s).", "impko": "Ficheiro não reconhecido: não é uma cópia da biblioteca.", "cleared": "Biblioteca apagada.", "deleted": "{n} prova(s) apagada(s).", "saved": "Alterações guardadas.", "dlg": "Modificar a prova", "fn": "Nome", "fd": "Data", "ft": "Tipo", "fp": "Local", "fc": "Categoria", "ok": "Guardar", "cancel": "Cancelar", "acc": "A biblioteca fica guardada neste dispositivo. Quando tem a sessão iniciada na sua conta SQ, as suas provas e pastas também são guardadas lá automaticamente: encontra-as nos seus outros dispositivos, e uma prova adicionada, modificada ou apagada num deles também o é nos outros. Os resultados da sua conta (lista, exportação, eliminação) geram-se em «Gerir a sua conta».", "l_acc": "Gerir a sua conta →", "l_mm": "As minhas provas e gráficos →", "csv": ["data", "nome", "tipo", "disciplina", "categoria", "total", "tiros", "completa", "local", "ligação SQ", "pasta"], "yes": "sim", "no": "não", "file": "biblioteca-provas", "unnamed": "Prova sem nome", "s_fol": "As minhas pastas", "fol_lead": "Arrume as suas provas em pastas: uma época, um campeonato, uma preparação… Uma prova vai para uma só pasta. Apagar uma pasta não apaga as suas provas: voltam para «Sem pasta».", "k_f": "Pastas", "f_all": "Todas as pastas", "f_none": "Sem pasta", "newf": "Nova pasta", "fname": "Nome da pasta", "create": "Criar", "see": "Ver", "rename": "Mudar o nome", "delf": "Apagar", "delf2": "Confirmar", "fexists": "Já existe uma pasta com este nome.", "fcreated": "Pasta «{n}» criada.", "frenamed": "Pasta renomeada «{n}».", "fdeleted": "Pasta «{n}» apagada; as suas {k} prova(s) são mantidas, sem pasta.", "fmoved": "{n} prova(s) arrumada(s) em «{f}».", "fout": "{n} prova(s) retirada(s) da pasta.", "move": "Arrumar a seleção em…", "fcount": "{n} prova(s)", "fempty": "Ainda não há pastas: crie a primeira.", "fol": "Pasta", "rentitle": "Mudar o nome da pasta", "fneed": "Dê um nome à pasta.", "c_ok": "☁ Guardada na sua conta SQ · última sincronização às {h}", "c_sync": "☁ A sincronizar com a sua conta SQ…", "c_login": "Inicie sessão para guardar a biblioteca e as suas pastas na sua conta SQ.", "c_loginl": "Iniciar sessão →", "c_off": "Sem ligação: a biblioteca será sincronizada com a sua conta quando a rede voltar.", "c_err": "A sincronização com a sua conta não resultou; a biblioteca fica neste dispositivo. Tente mais tarde.", "c_indispo": "A cópia na conta SQ chega em breve; por agora a biblioteca fica neste dispositivo.", "c_now": "Sincronizar agora", "renm": "Mudar o nome desta prova", "phm": "Nome da prova", "named": "Prova renomeada «{n}».", "hint_ren": "Toque no nome de uma prova para o mudar.", "shr": "Partilhar", "shr_t": "Partilhar a ligação SQ original desta prova", "copied": "Ligação SQ copiada: cole-a onde quiser.", "shrko": "Não foi possível copiar a ligação. Aqui está: {u}", "lead2": "Encontre, dê nome, arrume e partilhe todas as provas e treinos recuperados do alvo SQ. Ficam guardados neste dispositivo e, se tiver a sessão iniciada, na sua conta SQ.", "s_list2": "As minhas provas", "s_acc2": "A minha conta SQ", "srch": "Procurar", "sort": "Ordenar", "filt": "Filtrar", "lab_d": "Disciplina", "lab_t": "Tipo", "lab_y": "Ano", "chips": "Pastas", "more": "Mais", "unsel": "Limpar a seleção", "fol_lead2": "Uma pasta agrupa provas: uma época, um campeonato, uma preparação. Uma prova vai para uma só pasta.", "fol_note": "Apagar uma pasta não apaga as suas provas: voltam para «Sem pasta».", "bak2": "A biblioteca fica guardada neste navegador. Faça uma cópia de vez em quando: pode ser restaurada em qualquer dispositivo.", "danger": "Atenção", "acc_a": "A biblioteca fica guardada neste dispositivo. Quando tem a sessão iniciada na sua conta SQ, as suas provas e pastas também são guardadas lá automaticamente: encontra-as nos seus outros dispositivos, e uma prova adicionada, modificada ou apagada num deles também o é nos outros.", "acc_b": "Os resultados da sua conta (lista, exportação, eliminação) geram-se em «Gerir a sua conta»."},LB={"disc": {"std10": "Pistola standard 10 m", "vit10": "Pistola tiro rápido 10 m", "v37": "Pistola tiro rápido 3/7 (escola de tiro)", "c3x20": "Carabina 3x20 (escola de tiro)", "cm10": "Alvo móvel 10 m (escola de tiro)", "p10": "Pistola de ar 10 m", "c10": "Carabina de ar 10 m", "p25": "Pistola 25 m", "pc25": "Pistola 25 m percussão central", "vo25": "Pistola 25 m tiro rápido", "std25": "Pistola standard 25 m", "t830": "TAR Pistola / revólver, armas de serviço modernas", "t831": "TAR Tiro rápido de serviço", "t832": "TAR Pistola / revólver, armas de serviço históricas", "t810": "TAR Espingarda de ferrolho", "t811": "TAR Espingarda modificada, grande calibre", "t812": "TAR Espingarda modificada, pequeno calibre", "t813": "TAR Espingarda livre, sentado", "t815": "TAR Espingarda semiautomática, grande calibre", "t816": "TAR Espingarda semiautomática, pequeno calibre", "t820": "TAR Espingarda de instrução militar", "t821": "TAR Espingarda semiautomática .22 LR", "t822": "TAR Espingarda de instrução, sentado", "t823": "TAR Espingarda de match militar", "p50": "Pistola 50 m (pistola livre)"}, "catn": {"PO": "Poussin", "BE": "Benjamin", "MI": "Minime", "CA": "Cadet", "JU": "Junior", "S1": "Senior 1", "S2": "Senior 2", "S3": "Senior 3", "D1": "Dame 1", "D2": "Dame 2", "D3": "Dame 3"}, "typn": {"entrainement": "Treino", "match": "Prova"}, "dcode": {"t830": "830", "t831": "831", "t832": "832", "t810": "810", "t811": "811", "t812": "812", "t813": "813", "t815": "815", "t816": "816", "t820": "820", "t821": "821", "t822": "822", "t823": "823", "c3x20": "3x20", "cm10": "CM", "v37": "3/7", "p10": "100", "c10": "104", "vit10": "102", "std10": "103", "p25": "252", "pc25": "251", "vo25": "253", "std25": "250", "p50": "500"}},FEUILLE="a-minha-folha";
 var $=function(s){return document.querySelector(s)};
 function fm(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -159,7 +199,7 @@ function copyLink(u){function ok(){flash(T.copied)}function ko(){flash(fm(T.shrk
   function fallback(){try{var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=document.execCommand('copy');t.remove();r?ok():ko()}catch(e){ko()}}}
 function sig(h){return (h.disc||'')+'|'+(h.sqv&&h.sqv.start?'s'+h.sqv.start:(h.date||'')+'|'+num(h.tot)+'|'+(h.shots||[]).map(function(z){return z&&z.v}).join(','))}
 function recKey(h){return (h.disc||'')+'/'+(h.shots||[]).length}
-function flash(t){var m=$('#bMsg');m.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(function(){m.textContent=''},6000)}
+function flash(t){var m=$('#bToast'),bar=$('#bBar');m.style.bottom=(bar&&!bar.hidden?bar.offsetHeight+16:16)+'px';m.textContent=t;m.classList.add('on');clearTimeout(flash.t);flash.t=setTimeout(function(){m.classList.remove('on')},5000)}
 function arm(btn,label,fn){if(btn.dataset.armed==='1'){btn.dataset.armed='';btn.classList.remove('armed');btn.textContent=btn.dataset.lbl;fn();return}
   btn.dataset.lbl=btn.textContent;btn.dataset.armed='1';btn.classList.add('armed');btn.textContent=label;
   setTimeout(function(){if(btn.dataset.armed==='1'){btn.dataset.armed='';btn.classList.remove('armed');btn.textContent=btn.dataset.lbl}},4000)}
@@ -168,7 +208,8 @@ function renderSum(){
   var nm=H.filter(function(h){return h.type==='match'}).length,ne=H.length-nm,ds={};H.forEach(function(h){ds[h.disc]=1});
   var dates=H.map(function(h){return h.date}).filter(Boolean).sort();
   var kb=0;try{kb=Math.round(((localStorage.getItem('mts-solo-hist')||'').length*2)/1024)}catch(e){}
-  $('#bSum').innerHTML='<div><b>'+H.length+'</b><span>'+T.k_all+'</span></div><div><b>'+nm+'</b><span>'+T.k_m+'</span></div><div><b>'+ne+'</b><span>'+T.k_e+'</span></div><div><b>'+Object.keys(ds).length+'</b><span>'+T.k_d+'</span></div><div><b>'+D.f.length+'</b><span>'+T.k_f+'</span></div>';
+  var li=function(n,l){return '<li><b>'+n+'</b>'+esc(l)+'</li>'};
+  $('#bSum').innerHTML=li(H.length,T.k_all)+li(nm,T.k_m)+li(ne,T.k_e)+li(Object.keys(ds).length,T.k_d)+li(D.f.length,T.k_f);
   $('#bRange').textContent=(dates.length?fm(T.range,{a:dl(dates[0]),b:dl(dates[dates.length-1])})+' · ':'')+fm(T.space,{k:kb});
 }
 /* ----- filtres ----- */
@@ -178,11 +219,14 @@ function fillFilters(){
   fd.innerHTML='<option value="">'+esc(T.f_d)+'</option>'+Object.keys(ds).sort(function(a,b){return dn({disc:a}).localeCompare(dn({disc:b}))}).map(function(k){return'<option value="'+k+'">'+esc(dn({disc:k}))+'</option>'}).join('');
   fy.innerHTML='<option value="">'+esc(T.f_y)+'</option>'+Object.keys(ys).sort().reverse().map(function(y){return'<option>'+y+'</option>'}).join('');
   if(ds[cd])fd.value=cd;if(ys[cy])fy.value=cy;
-  var ff=$('#fF');if(FSEL!=='*'&&FSEL!==''&&!D.f.some(function(f){return f.id===FSEL}))FSEL='*';ff.innerHTML='<option value="*">'+esc(T.f_all)+'</option>'+fopts('');ff.value=FSEL;
+  if(FSEL!=='*'&&FSEL!==''&&!D.f.some(function(f){return f.id===FSEL}))FSEL='*';
+  var c={};H.forEach(function(h){var x=fid(h);c[x]=(c[x]||0)+1});
+  var chip=function(id,name,n){return '<button type="button" class="bchip" data-chip="'+id+'" aria-pressed="'+(FSEL===id)+'">'+esc(name)+'<small>'+(n||0)+'</small></button>'};
+  $('#bChips').innerHTML=chip('*',T.f_all,H.length)+(D.f.length?fsorted().map(function(f){return chip(f.id,f.name,c[f.id])}).join('')+chip('',T.f_none,c['']):'')+'<button type="button" class="bchip add" data-chip="+">+ '+esc(T.newf)+'</button>';
   $('#bMove').innerHTML='<option value="-">'+esc(T.move)+'</option>'+fopts('');
 }
 function visible(){
-  var q=($('#fQ').value||'').trim().toLowerCase(),fo=$('#fF').value,d=$('#fD').value,t=$('#fT').value,y=$('#fY').value,o=$('#fO').value;
+  var q=($('#fQ').value||'').trim().toLowerCase(),fo=FSEL,d=$('#fD').value,t=$('#fT').value,y=$('#fY').value,o=$('#fO').value;
   var L=H.filter(function(h){
     if(fo!=='*'&&fid(h)!==fo)return false;if(d&&h.disc!==d)return false;if(t&&(h.type||'entrainement')!==t)return false;if(y&&(h.date||'').slice(0,4)!==y)return false;
     if(q&&((h.name||'')+' '+(h.place||'')+' '+dn(h)+' '+code(h)+' '+fname(fid(h))).toLowerCase().indexOf(q)<0)return false;return true});
@@ -198,25 +242,27 @@ function renderList(){
   var L=visible(),rec={};
   H.forEach(function(h){var k=recKey(h);if(h.complete&&(rec[k]==null||num(h.tot)>rec[k]))rec[k]=num(h.tot)});
   Object.keys(sel).forEach(function(k){if(!H.some(function(h){return String(h.saved)===k}))delete sel[k]});
-  if(!H.length){$('#bList').innerHTML='<p>'+esc(T.none)+' <a href="enregistrer-match.html">'+esc(T.get)+'</a></p>';}
-  else if(!L.length){$('#bList').innerHTML='<p class="bmeta">'+esc(T.nonef)+'</p>';}
+  if(!H.length){$('#bList').innerHTML='<li><p>'+esc(T.none)+'</p><p><a class="btn2 btnlink" href="enregistrer-match.html">'+esc(T.get)+'</a></p></li>';}
+  else if(!L.length){$('#bList').innerHTML='<li><p class="bmeta">'+esc(T.nonef)+'</p></li>';}
   else $('#bList').innerHTML=L.map(function(h){var id=String(h.saved),n=(h.shots||[]).length;
     var isRec=h.complete&&rec[recKey(h)]===num(h.tot);
     var meta=[dl(h.date),code(h)?code(h)+' · '+esc(dn(h)):esc(dn(h)),h.cat?esc(LB.catn[h.cat]||h.cat):'',fm(T.shots,{n:n}),h.place?esc(h.place):''].filter(Boolean).join(' · ');
     var su=sqUrl(h),link=su?' · <a href="'+esc(su)+'" target="_blank" rel="noopener">'+esc(T.link)+' ↗</a>':'';
-    return '<div class="brow'+(sel[id]?' sel':'')+'" data-id="'+id+'"><input type="checkbox" aria-label="'+esc(h.name||T.unnamed)+'"'+(sel[id]?' checked':'')+'>'
-      +'<div><div class="bname"><button type="button" class="bnm" data-a="ren" title="'+esc(T.renm)+'" aria-label="'+esc(T.renm)+' : '+esc(h.name||T.unnamed)+'">'+esc(h.name||T.unnamed)+'<span class="bpen" aria-hidden="true">✎</span></button> <span class="pill">'+esc(LB.typn[h.type||'entrainement']||'')+'</span>'+(isRec?' <span class="pill up">'+esc(T.rec)+'</span>':'')+(h.complete?'':' <span class="pill inc">'+esc(T.inc)+'</span>')+'</div><div class="bmeta">'+meta+link+'</div></div>'
+    var fo=fid(h),nm=esc(h.name||T.unnamed);
+    return '<li class="brow'+(sel[id]?' sel':'')+'" data-id="'+id+'"><label class="bchk"><input type="checkbox" aria-label="'+nm+'"'+(sel[id]?' checked':'')+'></label>'
+      +'<div><div class="bname"><button type="button" class="bnm" data-a="ren" aria-label="'+esc(T.renm)+' : '+nm+'">'+nm+'<span class="bpen" aria-hidden="true">✎</span></button> <span class="pill">'+esc(LB.typn[h.type||'entrainement']||'')+'</span>'+(isRec?' <span class="pill up">'+esc(T.rec)+'</span>':'')+(h.complete?'':' <span class="pill inc">'+esc(T.inc)+'</span>')+(fo&&FSEL!==fo?' <span class="pill fol">'+esc(fname(fo))+'</span>':'')+'</div><p class="bmeta">'+meta+link+'</p></div>'
       +'<div class="btot">'+fmt(h.tot)+'</div>'
-      +'<div class="bact"><select class="bsel" data-a="fold" aria-label="'+esc(T.fol)+'">'+fopts(fid(h))+'</select><button type="button" class="bbtn pri" data-a="open">'+esc(T.open)+'</button><button type="button" class="bbtn" data-a="ana">'+esc(T.ana)+'</button>'+(su?'<button type="button" class="bbtn" data-a="shr" title="'+esc(T.shr_t)+'">'+esc(T.shr)+'</button>':'')+'<button type="button" class="bbtn" data-a="edit">'+esc(T.edit)+'</button><button type="button" class="bbtn warn" data-a="del">'+esc(T.dele)+'</button></div></div>'}).join('');
+      +'<div class="bact"><button type="button" class="bbtn pri" data-a="open">'+esc(T.open)+'</button><button type="button" class="bbtn" data-a="ana">'+esc(T.ana)+'</button>'+(su?'<button type="button" class="bbtn" data-a="shr" title="'+esc(T.shr_t)+'">'+esc(T.shr)+'</button>':'')
+      +'<details class="bmore"><summary>'+esc(T.more)+'</summary><div class="bmenu"><label class="bfld">'+esc(T.fol)+'<select class="bsel" data-a="fold">'+fopts(fo)+'</select></label><button type="button" class="bbtn" data-a="edit">'+esc(T.edit)+'</button><button type="button" class="bbtn warn" data-a="del">'+esc(T.dele)+'</button></div></details></div></li>'}).join('');
   var ns=Object.keys(sel).length;
-  $('#bCount').textContent=(L.length!==H.length?fm(T.showing,{n:L.length,t:H.length})+' · ':'')+fm(T.nsel,{n:ns});
-  $('#bDelSel').disabled=!ns;$('#bExpSel').disabled=!ns;$('#bMove').disabled=!ns;
+  $('#bCount').textContent=L.length!==H.length?fm(T.showing,{n:L.length,t:H.length}):'';
+  $('#bBar').hidden=!ns;$('#bBarN').textContent=fm(T.nsel,{n:ns});
   var all=$('#bAll');all.checked=L.length>0&&L.every(function(h){return sel[String(h.saved)]});all.disabled=!L.length;
 }
 /* ----- doublons ----- */
 function dups(){var seen={},out=[];H.slice().sort(function(a,b){return a.saved-b.saved}).forEach(function(h){var s=sig(h);if(seen[s])out.push(h);else seen[s]=1});return out}
 function renderDup(){var d=dups();$('#bDup').textContent=d.length?fm(T.dupn,{n:d.length}):T.dup0;$('#bDupBtn').hidden=!d.length}
-function renderFold(){var c={};H.forEach(function(h){var x=fid(h);c[x]=(c[x]||0)+1});var cur=$('#fF').value;
+function renderFold(){var c={};H.forEach(function(h){var x=fid(h);c[x]=(c[x]||0)+1});var cur=FSEL;
   var card=function(id,name,n,tools){return '<div class="bfc'+(cur===id?' on':'')+'" data-f="'+id+'"><b>'+esc(name)+'</b><span class="bmeta">'+fm(T.fcount,{n:n||0})+'</span><div class="bact"><button type="button" class="bbtn pri" data-fa="see">'+esc(T.see)+'</button>'+(tools?'<button type="button" class="bbtn" data-fa="ren">'+esc(T.rename)+'</button><button type="button" class="bbtn warn" data-fa="del">'+esc(T.delf)+'</button>':'')+'</div></div>'};
   $('#bFold').innerHTML=fsorted().map(function(f){return card(f.id,f.name,c[f.id],true)}).join('')+(D.f.length?card('',T.f_none,c[''],false):'<p class="bmeta">'+esc(T.fempty)+'</p>')}
 function all(){renderSum();fillFilters();renderFold();renderList();renderDup()}
@@ -245,12 +291,13 @@ function importText(txt){var d;try{d=JSON.parse(txt)}catch(e){flash(T.impko);ret
   saveH();saveD();all();flash(fm(T.impok,{a:a,b:b}))}
 /* ----- événements ----- */
 ['#fQ','#fD','#fT','#fY','#fO'].forEach(function(s){$(s).addEventListener(s==='#fQ'?'input':'change',renderList)});
-$('#fF').addEventListener('change',function(e){FSEL=e.target.value;renderFold();renderList()});
+$('#bChips').addEventListener('click',function(e){var b=e.target.closest('[data-chip]');if(!b)return;var v=b.dataset.chip;if(v==='+'){fopen(null);return}FSEL=v;fillFilters();renderFold();renderList()});
+$('#bUnsel').addEventListener('click',function(){sel={};renderList()});
 function setFold(ids,to){ids.forEach(function(i){if(to)D.a[i]=to;else delete D.a[i]});saveD();all();flash(to?fm(T.fmoved,{n:ids.length,f:fname(to)}):fm(T.fout,{n:ids.length}))}
 $('#bMove').addEventListener('change',function(e){var v=e.target.value;if(v==='-')return;setFold(Object.keys(sel),v);e.target.value='-'});
 $('#bList').addEventListener('change',function(e){if(e.target.dataset.a!=='fold')return;var id=e.target.closest('.brow').dataset.id;setFold([id],e.target.value)});
 var fdlg=$('#fDlg'),fedit=null;
-function fflash(t){var m=$('#bMsgF');m.textContent=t;clearTimeout(fflash.t);fflash.t=setTimeout(function(){m.textContent=''},6000)}
+function fflash(t){flash(t)}
 function fopen(f){fedit=f||null;$('#fDlgT').textContent=f?T.rentitle:T.newf;$('#fOk').textContent=f?T.ok:T.create;$('#fN').value=f?f.name:'';$('#fErr').textContent='';if(fdlg.showModal)fdlg.showModal();else fdlg.setAttribute('open','');$('#fN').focus()}
 $('#bNewF').addEventListener('click',function(){fopen(null)});
 $('#fCancel').addEventListener('click',function(){fdlg.close?fdlg.close():fdlg.removeAttribute('open')});
@@ -259,7 +306,7 @@ $('#fForm').addEventListener('submit',function(e){e.preventDefault();var n=$('#f
   if(fedit){fedit.name=n;fflash(fm(T.frenamed,{n:n}))}else{D.f.push({id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n});fflash(fm(T.fcreated,{n:n}))}
   saveD();fdlg.close?fdlg.close():fdlg.removeAttribute('open');all()});
 $('#bFold').addEventListener('click',function(e){var b=e.target.closest('[data-fa]');if(!b)return;var id=b.closest('.bfc').dataset.f,f=D.f.find(function(x){return x.id===id});
-  if(b.dataset.fa==='see'){FSEL=id;$('#fF').value=id;renderFold();renderList();document.getElementById('bib-liste').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(b.dataset.fa==='see'){FSEL=id;fillFilters();renderFold();renderList();document.getElementById('bib-liste').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(b.dataset.fa==='ren'&&f)fopen(f);
   else if(b.dataset.fa==='del'&&f)arm(b,T.delf2,function(){var k=0;Object.keys(D.a).forEach(function(m){if(D.a[m]===id){delete D.a[m];k++}});D.f=D.f.filter(function(x){return x.id!==id});saveD();if(FSEL===id)FSEL='*';all();fflash(fm(T.fdeleted,{n:f.name,k:k}))})});
 $('#bAll').addEventListener('change',function(e){visible().forEach(function(h){var id=String(h.saved);if(e.target.checked)sel[id]=1;else delete sel[id]});renderList()});
@@ -304,7 +351,7 @@ function cloud(e){var x=e||{},el=$('#bCloud'),btn=$('#bSyncNow');if(!el)return;v
   else if(s==='sync')h=esc(T.c_sync);
   else if(s==='login')h=esc(T.c_login)+' <a href="gerer-compte.html">'+esc(T.c_loginl)+'</a>';
   else if(s==='horsligne')h=esc(T.c_off);else if(s==='err')h=esc(T.c_err);else if(s==='indispo')h=esc(T.c_indispo);
-  el.innerHTML=h;el.hidden=!h;el.className='bcloud '+(s||'');btn.hidden=!(s==='ok'||s==='err');$('#bCloudTop').innerHTML=s==='ok'||s==='sync'?h:'';}
+  el.innerHTML=h;el.hidden=!h;el.className='bcloud '+(s||'');btn.hidden=!(s==='ok'||s==='err');var top=$('#bCloudTop');top.innerHTML=h;top.className='bcloud '+(s||'');top.hidden=!(s==='ok'||s==='sync'||s==='err');}
 window.addEventListener('mts-bib-etat',function(e){cloud(e.detail)});
 $('#bSyncNow').addEventListener('click',function(){if(window.MTS_BIB_SYNC)window.MTS_BIB_SYNC.sync()});
 if(window.MTS_BIB_SYNC)cloud(window.MTS_BIB_SYNC.etat());

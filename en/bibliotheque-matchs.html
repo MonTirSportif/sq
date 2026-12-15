@@ -35,53 +35,84 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MonTirSportif – SQ","item":"https://sq.montirsportif.com/en/"},{"@type":"ListItem","position":2,"name":"My match library","item":"https://sq.montirsportif.com/en/bibliotheque-matchs.html"}]}</script>
 <link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 <style>
-#bibliotheque-matchs .bsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin:.4rem 0 .6rem}
-#bibliotheque-matchs .bsum div{background:var(--card,#fff);border:1px solid var(--line,#d8dee6);border-radius:12px;padding:.7rem .8rem}
-#bibliotheque-matchs .bsum b{display:block;font-size:1.6rem;line-height:1.1;color:var(--accent,#08705F)}
-#bibliotheque-matchs .bsum span{font-size:.85rem;color:var(--muted,#5a6676)}
-#bibliotheque-matchs .bfil{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 .6rem}
-#bibliotheque-matchs .bfil input,#bibliotheque-matchs .bfil select{font:inherit;font-size:.95rem;min-height:40px;padding:.3rem .6rem;border:1px solid var(--line,#d8dee6);border-radius:10px;background:var(--card,#fff);color:inherit}
-#bibliotheque-matchs .bfil input{flex:1 1 220px}
-#bibliotheque-matchs .bbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.3rem 0 .5rem;font-size:.92rem}
-#bibliotheque-matchs .bbtn{font:inherit;font-size:.9rem;min-height:36px;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--line,#d8dee6);background:var(--card,#fff);color:inherit;cursor:pointer}
-#bibliotheque-matchs .bbtn:hover{border-color:var(--accent,#08705F)}
-#bibliotheque-matchs .bbtn.pri{background:var(--accent,#08705F);border-color:var(--accent,#08705F);color:#fff;font-weight:600}
-#bibliotheque-matchs .bbtn.warn{border-color:#c0392b;color:#c0392b}
-#bibliotheque-matchs .bbtn.warn.armed{background:#c0392b;color:#fff}
-#bibliotheque-matchs .bbtn[disabled]{opacity:.45;cursor:default}
-#bibliotheque-matchs .blist{display:flex;flex-direction:column;gap:.45rem}
-#bibliotheque-matchs .brow{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .7rem;align-items:center;background:var(--card,#fff);border:1px solid var(--line,#d8dee6);border-radius:12px;padding:.55rem .7rem}
-#bibliotheque-matchs .brow.sel{border-color:var(--accent,#08705F);box-shadow:0 0 0 1px var(--accent,#08705F) inset}
-#bibliotheque-matchs .brow input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent,#08705F)}
-#bibliotheque-matchs .bname{font-weight:600}
-#bibliotheque-matchs .bnm{font:inherit;font-weight:600;color:inherit;background:none;border:0;border-bottom:1px dashed transparent;padding:0;cursor:text;text-align:left}
-#bibliotheque-matchs .bnm:hover,#bibliotheque-matchs .bnm:focus-visible{border-bottom-color:var(--accent,#08705F)}
-#bibliotheque-matchs .bpen{margin-left:.35rem;font-size:.85em;color:var(--accent,#08705F);opacity:.7}
-#bibliotheque-matchs .bnmi{font:inherit;font-weight:600;min-height:34px;width:min(100%,340px);padding:.15rem .5rem;border:1px solid var(--accent,#08705F);border-radius:8px;background:var(--card,#fff);color:inherit}
-@media print{#bibliotheque-matchs .bpen{display:none}}
-#bibliotheque-matchs .bmeta{font-size:.85rem;color:var(--muted,#5a6676)}
-#bibliotheque-matchs .btot{font-size:1.25rem;font-weight:700;text-align:right}
-#bibliotheque-matchs .bact{grid-column:2/4;display:flex;flex-wrap:wrap;gap:.35rem}
-#bibliotheque-matchs .bact .bbtn{min-height:32px;font-size:.85rem;padding:.2rem .7rem}
-#bibliotheque-matchs .pill{display:inline-block;font-size:.72rem;font-weight:600;padding:.05rem .5rem;border-radius:999px;background:#E6FBF7;color:#08705F;margin-left:.3rem;vertical-align:middle}
+/* Ma bibliothèque de matchs – charte MonTirSportif : couleur unique du site, zones à toucher de 44 px, rayon 8 px, pas de 8 px, mode sombre */
+#bibliotheque-matchs{--b-ok-bg:#E6FBF7;--b-ok-bd:#8AF2DF;--b-ok-tx:#08705F;--b-warn-bg:#fff7e6;--b-warn-bd:#f0c674;--b-warn-tx:#6b4800;--b-dan:#b3261e;--b-r:8px;--b-t:var(--mts-cible,44px)}
+@media (prefers-color-scheme:dark){#bibliotheque-matchs{--b-ok-bg:#0f2f2a;--b-ok-bd:#1d6b5e;--b-ok-tx:#8AF2DF;--b-warn-bg:#2e2614;--b-warn-bd:#6b5418;--b-warn-tx:#f0c674;--b-dan:#ff8a80}}
+#bibliotheque-matchs .bmeta{font-size:.875rem;color:var(--mut);margin:0}
+#bibliotheque-matchs .bstat{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+#bibliotheque-matchs .bstat li{display:flex;align-items:baseline;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--b-r);padding:8px 12px;font-size:.875rem;color:var(--mut)}
+#bibliotheque-matchs .bstat b{font-size:1.25rem;color:var(--txt)}
+#bibliotheque-matchs .bcloud{border-radius:var(--b-r);padding:8px 12px;margin:8px 0;font-weight:600;background:var(--b-ok-bg);border:1px solid var(--b-ok-bd);color:var(--b-ok-tx)}
+#bibliotheque-matchs .bcloud.err,#bibliotheque-matchs .bcloud.indispo,#bibliotheque-matchs .bcloud.horsligne{background:var(--b-warn-bg);border-color:var(--b-warn-bd);color:var(--b-warn-tx)}
+#bibliotheque-matchs .bcloud.login{background:var(--card);border-color:var(--line);color:var(--txt);font-weight:400}
+#bibliotheque-matchs .bcloud a{color:inherit;font-weight:600}
+#bibliotheque-matchs .bbtn{font:inherit;font-size:1rem;min-height:var(--b-t);padding:8px 16px;border-radius:var(--b-r);border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#bibliotheque-matchs .bbtn:hover{border-color:var(--acc)}
+#bibliotheque-matchs .bbtn:active{transform:translateY(1px)}
+#bibliotheque-matchs .bbtn.pri{background:#14E5BF;border-color:#14E5BF;color:#0B2B26;font-weight:700}
+#bibliotheque-matchs .bbtn.warn{border-color:var(--b-dan);color:var(--b-dan);background:var(--card)}
+#bibliotheque-matchs .bbtn.warn.armed{background:var(--b-dan);color:#fff}
+#bibliotheque-matchs .bbtn[disabled]{opacity:.5;cursor:default;transform:none}
+#bibliotheque-matchs .bchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#bibliotheque-matchs .bchip{font:inherit;font-size:.95rem;min-height:var(--b-t);padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+#bibliotheque-matchs .bchip small{color:var(--mut);margin-left:4px;font-size:.875rem}
+#bibliotheque-matchs .bchip[aria-pressed="true"]{background:#14E5BF;border-color:#14E5BF;color:#0B2B26;font-weight:700}
+#bibliotheque-matchs .bchip[aria-pressed="true"] small{color:#0B2B26}
+#bibliotheque-matchs .bchip.add{border-style:dashed;color:var(--acc);font-weight:600}
+#bibliotheque-matchs .btool{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:8px 0}
+#bibliotheque-matchs .bfld{display:flex;flex-direction:column;gap:4px;font-size:.875rem;font-weight:600;color:var(--txt)}
+#bibliotheque-matchs .bfld.grow{flex:1 1 240px}
+#bibliotheque-matchs .bfld input,#bibliotheque-matchs .bfld select,#bibliotheque-matchs .bsel{font:inherit;font-size:1rem;font-weight:400;min-height:var(--b-t);padding:6px 10px;border:1px solid var(--line);border-radius:var(--b-r);background:var(--card);color:var(--txt);max-width:100%}
+#bibliotheque-matchs details.bfilt{margin:0 0 8px}
+#bibliotheque-matchs details.bfilt>summary,#bibliotheque-matchs details.bmore>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:var(--b-t);padding:6px 14px;border:1px solid var(--line);border-radius:var(--b-r);background:var(--card);font-weight:600;color:var(--txt)}
+#bibliotheque-matchs details>summary::-webkit-details-marker{display:none}
+#bibliotheque-matchs details.bfilt>summary::after,#bibliotheque-matchs details.bmore>summary::after{content:"▾";font-size:.8em}
+#bibliotheque-matchs details[open]>summary::after{content:"▴"}
+#bibliotheque-matchs .bfilt .btool{padding:8px 0 0}
+#bibliotheque-matchs .bselall{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0}
+#bibliotheque-matchs .bselall label{display:inline-flex;align-items:center;gap:8px;min-height:var(--b-t);cursor:pointer;font-weight:600}
+#bibliotheque-matchs input[type=checkbox]{width:22px;height:22px;accent-color:#08705F;margin:0}
+#bibliotheque-matchs .blist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+#bibliotheque-matchs .brow{display:grid;grid-template-columns:var(--b-t) 1fr auto;gap:4px 8px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:var(--b-r);padding:8px 12px 12px 4px}
+#bibliotheque-matchs .brow.sel{border-color:#08705F;box-shadow:inset 0 0 0 2px #14E5BF}
+#bibliotheque-matchs .bchk{display:flex;align-items:center;justify-content:center;min-width:var(--b-t);min-height:var(--b-t);cursor:pointer}
+#bibliotheque-matchs .bname{font-weight:700;padding-top:8px}
+#bibliotheque-matchs .bnm{font:inherit;font-weight:700;color:var(--txt);background:none;border:0;border-bottom:1px dashed var(--line);padding:2px 0;cursor:text;text-align:left;min-height:32px}
+#bibliotheque-matchs .bnm:hover,#bibliotheque-matchs .bnm:focus-visible{border-bottom-color:var(--acc)}
+#bibliotheque-matchs .bpen{margin-left:6px;color:var(--acc)}
+#bibliotheque-matchs .bnmi{font:inherit;font-weight:700;min-height:var(--b-t);width:min(100%,360px);padding:4px 8px;border:2px solid var(--acc);border-radius:var(--b-r);background:var(--card);color:var(--txt)}
+#bibliotheque-matchs .btot{font-size:1.5rem;font-weight:700;text-align:right;padding-top:6px;color:var(--txt)}
+#bibliotheque-matchs .bact{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:4px}
+#bibliotheque-matchs details.bmore{position:relative}
+#bibliotheque-matchs details.bmore[open]>.bmenu{display:flex}
+#bibliotheque-matchs .bmenu{display:none;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:var(--b-r);background:var(--bg2)}
+#bibliotheque-matchs .pill{display:inline-block;font-size:.875rem;font-weight:600;padding:0 8px;border-radius:999px;background:var(--b-ok-bg);color:var(--b-ok-tx);margin-left:4px;vertical-align:middle;line-height:1.6}
 #bibliotheque-matchs .pill.up{background:#08705F;color:#fff}
-#bibliotheque-matchs .pill.inc{background:#fdecea;color:#a93226}
-#bibliotheque-matchs .bcloud{background:#E6FBF7;border:1px solid #8AF2DF;border-radius:12px;padding:.6rem .8rem;font-weight:600;color:#08705F}#bibliotheque-matchs .bcloud.err,#bibliotheque-matchs .bcloud.indispo,#bibliotheque-matchs .bcloud.horsligne{background:#fff7e6;border-color:#f0c674;color:#7a5200}#bibliotheque-matchs .bcloud.login{background:var(--card,#fff);border-color:var(--line,#d8dee6);color:inherit;font-weight:500}
-#bibliotheque-matchs .bmsg{min-height:1.4em;font-weight:600;color:var(--accent,#08705F);margin:.4rem 0}
-#bibliotheque-matchs .brow-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
-#bDlg,#fDlg{border:1px solid var(--line,#d8dee6);border-radius:14px;padding:1rem 1.1rem;max-width:420px;width:calc(100% - 2rem);background:var(--card,#fff);color:inherit}
-#bDlg::backdrop,#fDlg::backdrop{background:rgba(11,43,38,.45)}
-#bDlg label,#fDlg label{display:block;font-size:.9rem;font-weight:600;margin:.55rem 0 .2rem}
-#bDlg input,#bDlg select,#fDlg input{font:inherit;width:100%;box-sizing:border-box;min-height:40px;padding:.3rem .6rem;border:1px solid var(--line,#d8dee6);border-radius:10px;background:var(--bg,#fff);color:inherit}
-#bDlg .row,#fDlg .row{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
-#bibliotheque-matchs .bfold{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.6rem;margin:.6rem 0}
-#bibliotheque-matchs .bfc{background:var(--card,#fff);border:1px solid var(--line,#d8dee6);border-left:5px solid var(--accent,#08705F);border-radius:12px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.35rem}
-#bibliotheque-matchs .bfc.on{box-shadow:0 0 0 2px var(--accent,#08705F) inset}
+#bibliotheque-matchs .pill.inc{background:var(--b-warn-bg);color:var(--b-warn-tx)}
+#bibliotheque-matchs .pill.fol{background:var(--bg2);color:var(--txt);border:1px solid var(--line)}
+#bibliotheque-matchs .bfold{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:8px 0}
+#bibliotheque-matchs .bfc{background:var(--card);border:1px solid var(--line);border-left:6px solid #14E5BF;border-radius:var(--b-r);padding:8px 12px;display:flex;flex-direction:column;gap:4px}
 #bibliotheque-matchs .bfc b{font-size:1.05rem;word-break:break-word}
-#bibliotheque-matchs .bfc .bact{grid-column:auto}
-#bibliotheque-matchs .bsel{font:inherit;font-size:.85rem;min-height:32px;padding:.15rem .5rem;border:1px solid var(--line,#d8dee6);border-radius:999px;background:var(--card,#fff);color:inherit;max-width:220px}
-@media (max-width:560px){#bibliotheque-matchs .bact{grid-column:1/4}}
-@media print{#bibliotheque-matchs .bfil,#bibliotheque-matchs .bbar,#bibliotheque-matchs .bact,#bibliotheque-matchs .brow input,#bib-sauvegarde,#bib-doublons,#bib-dossiers .bact,#bNewF{display:none!important}}
+#bibliotheque-matchs .bfc .bact{grid-column:auto;margin-top:4px}
+#bibliotheque-matchs .bgrp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#bibliotheque-matchs .bdanger{margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}
+#bibliotheque-matchs .bdanger p{font-weight:700;margin:0 0 8px;color:var(--b-dan)}
+#bBar{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px -8px 0;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--b-r) var(--b-r) 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+#bBar[hidden]{display:none}
+#bBar .bn{font-weight:700;margin-right:auto}
+#bToast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;max-width:min(92vw,560px);background:#0B2B26;color:#fff;border-radius:var(--b-r);padding:12px 16px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+#bToast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#bToast{transition:none}#bibliotheque-matchs .bbtn:active{transform:none}}
+#bDlg,#fDlg{border:1px solid var(--line);border-radius:var(--b-r);padding:16px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--txt)}
+#bDlg::backdrop,#fDlg::backdrop{background:rgba(11,43,38,.5)}
+#bDlg label,#fDlg label{display:block;font-size:.95rem;font-weight:600;margin:12px 0 4px}
+#bDlg input,#bDlg select,#fDlg input{font:inherit;width:100%;box-sizing:border-box;min-height:var(--b-t);padding:6px 10px;border:1px solid var(--line);border-radius:var(--b-r);background:var(--bg2);color:var(--txt)}
+#bDlg .row,#fDlg .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:16px}
+#bDlg .bbtn,#fDlg .bbtn{font:inherit;min-height:var(--b-t);padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+#bDlg .bbtn.pri,#fDlg .bbtn.pri{background:#14E5BF;border-color:#14E5BF;color:#0B2B26;font-weight:700}
+@media (max-width:560px){#bBar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px -16px 0;border-radius:0}#bBar .bn{grid-row:1;grid-column:1;align-self:center;margin:0}#bBar #bUnsel{grid-row:1;grid-column:2;justify-self:end;font-size:.9rem;padding:8px 12px}#bBar #bMove{grid-row:2;grid-column:1/3;width:100%}#bBar #bExpSel{grid-row:3;grid-column:1}#bBar #bDelSel{grid-row:3;grid-column:2}#bBar #bExpSel,#bBar #bDelSel{width:100%;justify-content:center;font-size:.9rem;padding:8px}}
+@media (max-width:560px){#bibliotheque-matchs .brow{grid-template-columns:var(--b-t) 1fr}#bibliotheque-matchs .btot{grid-column:2;text-align:left;padding-top:0}#bibliotheque-matchs .bact{grid-column:1/3}}
+@media print{#bibliotheque-matchs .btool,#bibliotheque-matchs .bfilt,#bibliotheque-matchs .bchips,#bibliotheque-matchs .bselall,#bibliotheque-matchs .bact,#bibliotheque-matchs .bchk,#bBar,#bToast,#bib-sauvegarde,#bib-doublons,#bib-dossiers,#bibliotheque-matchs .bpen{display:none!important}#bibliotheque-matchs .brow{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -91,26 +122,35 @@
 <style>.sq-logo{display:block;width:140px;height:auto;margin:.2rem 0 .8rem}</style>
 <main class="view on" id="bibliotheque-matchs" style="--acc:#e0601f">
 <div class="theme-head"><img class="th-illus" src="../img/illus/trophy-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← Back</a><div class="kicker">The SQ group</div><h1>My match library</h1>
-<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-15">Updated 15 December 2026</time></p>
-<p class="lead">All the matches and training sessions you bring in from the SQ target are kept on this device. Here you can find them, rename them, sort them, remove duplicates and back them up to keep them or move them to another device.</p>
-<nav class="somm" aria-label="Contents"><p class="somm-t">Contents</p><ul><li><a href="#bib-resume">Overview</a></li><li><a href="#bib-dossiers">My folders</a></li><li><a href="#bib-liste">All my matches</a></li><li><a href="#bib-doublons">Duplicates</a></li><li><a href="#bib-sauvegarde">Back up and restore</a></li><li><a href="#bib-compte">What about my SQ account?</a></li></ul></nav></div>
-<section class="first" id="bib-resume" data-no-i18n><h2>Overview</h2><div class="bsum" id="bSum"></div><p class="bmeta" id="bRange" style="margin:0"></p><p class="bmeta" id="bCloudTop" style="margin:.3rem 0 0;color:var(--accent,#08705F);font-weight:600"></p></section>
-<section id="bib-dossiers" data-no-i18n><h2>My folders</h2><p>Sort your matches into folders: a season, a championship, a build-up… A match goes into one folder. Deleting a folder does not delete its matches: they go back to “No folder”.</p><button type="button" class="bbtn pri" id="bNewF">+ New folder</button><div class="bfold" id="bFold"></div><div class="bmsg" id="bMsgF" aria-live="polite"></div></section>
-<section id="bib-liste" data-no-i18n><h2>All my matches</h2>
-<div class="bfil"><input type="search" id="fQ" placeholder="Search a name, a place…" aria-label="Search a name, a place…"><select id="fF" aria-label="All folders"></select><select id="fD" aria-label="All events"></select><select id="fT" aria-label="Matches and training"><option value="">Matches and training</option><option value="entrainement">Training</option><option value="match">Match</option></select><select id="fY" aria-label="All years"></select><select id="fO" aria-label="Newest first"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="best">Best scores first</option><option value="name">By name</option></select></div>
-<div class="bbar"><label style="display:inline-flex;align-items:center;gap:.4rem;cursor:pointer"><input type="checkbox" id="bAll" style="width:20px;height:20px">Select all</label><span class="bmeta" id="bCount"></span><button type="button" class="bbtn warn" id="bDelSel" disabled>Delete selection</button><button type="button" class="bbtn" id="bExpSel" disabled>Export selection</button><select class="bsel" id="bMove" disabled aria-label="Move selection to…"></select></div>
-<p class="bmeta" style="margin:.2rem 0 0">Tap a match name to change it.</p><div class="bmsg" id="bMsg" aria-live="polite"></div>
-<div class="blist" id="bList"></div>
+<p class="maj" style="font-size:.875rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-15">Updated 15 December 2026</time></p>
+<p class="lead">Find, name, sort and share all the matches and training sessions you bring in from the SQ target. They are kept on this device and, if you are signed in, in your SQ account.</p>
+<nav class="somm" aria-label="Contents"><p class="somm-t">Contents</p><ul><li><a href="#bib-liste">My matches</a></li><li><a href="#bib-dossiers">My folders</a></li><li><a href="#bib-doublons">Duplicates</a></li><li><a href="#bib-sauvegarde">Back up and restore</a></li><li><a href="#bib-compte">My SQ account</a></li></ul></nav></div>
+<section class="first" id="bib-liste" data-no-i18n><h2>My matches</h2>
+<ul class="bstat" id="bSum" aria-label="Overview"></ul>
+<p class="bmeta" id="bRange"></p>
+<p class="bcloud" id="bCloudTop" hidden></p>
+<div class="bchips" id="bChips" role="group" aria-label="Folders"></div>
+<div class="btool"><label class="bfld grow" for="fQ">Search<input type="search" id="fQ" placeholder="Search a name, a place…" autocomplete="off"></label><label class="bfld" for="fO">Sort<select id="fO"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="best">Best scores first</option><option value="name">By name</option></select></label></div>
+<details class="bfilt" id="bFilt"><summary>Filter</summary><div class="btool"><label class="bfld" for="fD">Event<select id="fD"></select></label><label class="bfld" for="fT">Type<select id="fT"><option value="">Matches and training</option><option value="entrainement">Training</option><option value="match">Match</option></select></label><label class="bfld" for="fY">Year<select id="fY"></select></label></div></details>
+<div class="bselall"><label for="bAll"><input type="checkbox" id="bAll">Select all</label><span class="bmeta" id="bCount" aria-live="polite"></span></div>
+<p class="bmeta">Tap a match name to change it.</p>
+<ul class="blist" id="bList"></ul>
+<div id="bBar" hidden role="region" aria-label="selected"><span class="bn" id="bBarN"></span><select class="bsel" id="bMove" aria-label="Move selection to…"></select><button type="button" class="bbtn" id="bExpSel">Export selection</button><button type="button" class="bbtn warn" id="bDelSel">Delete selection</button><button type="button" class="bbtn" id="bUnsel">Clear selection</button></div>
 <p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Back to top</a></p></section>
-<section id="bib-doublons"><h2>Duplicates</h2><p id="bDup"></p><button type="button" class="bbtn pri" id="bDupBtn" hidden>Remove duplicates (keep one copy)</button></section>
-<section id="bib-sauvegarde"><h2>Back up and restore</h2><p>The library is kept in this browser: if you clear its data or change device, it is gone. Make a backup from time to time and restore it on the new device.</p>
-<div class="brow-tools"><button type="button" class="bbtn pri" id="bExpJ">Export the backup (.json)</button><button type="button" class="bbtn" id="bExpC">Export as a spreadsheet (.csv)</button><button type="button" class="bbtn" id="bImp">Restore a backup</button><input type="file" id="bFile" accept=".json,application/json" hidden><button type="button" class="bbtn warn" id="bClr">Delete everything</button></div></section>
-<section id="bib-compte" data-no-i18n><h2>What about my SQ account?</h2><p>The library is kept on this device. When you are signed in to your SQ account, your matches and folders are also saved there automatically: you find them on your other devices, and a match added, edited or deleted on one is too on the others. Your account results (list, export, deletion) are managed in “Manage your account”.</p><p class="bcloud" id="bCloud" hidden></p><p><button type="button" class="bbtn" id="bSyncNow" hidden>Sync now</button></p><p><a class="btn2 btnlink" href="gerer-compte.html">Manage your account →</a> <a class="btn2 btnlink" href="mes-matchs.html">My matches and charts →</a></p>
+<section id="bib-dossiers" data-no-i18n><h2>My folders</h2><p>A folder groups matches: a season, a championship, a build-up. A match goes into one folder.</p><p class="bmeta">Deleting a folder does not delete its matches: they go back to “No folder”.</p>
+<div class="bgrp"><button type="button" class="bbtn pri" id="bNewF">+ New folder</button></div><div class="bfold" id="bFold"></div></section>
+<section id="bib-doublons" data-no-i18n><h2>Duplicates</h2><p id="bDup"></p><div class="bgrp"><button type="button" class="bbtn pri" id="bDupBtn" hidden>Remove duplicates (keep one copy)</button></div></section>
+<section id="bib-sauvegarde" data-no-i18n><h2>Back up and restore</h2><p>The library is kept in this browser. Make a backup from time to time: it can be restored on any device.</p>
+<div class="bgrp"><button type="button" class="bbtn pri" id="bExpJ">Export the backup (.json)</button><button type="button" class="bbtn" id="bImp">Restore a backup</button><button type="button" class="bbtn" id="bExpC">Export as a spreadsheet (.csv)</button><input type="file" id="bFile" accept=".json,application/json" hidden></div>
+<div class="bdanger"><p>Careful</p><button type="button" class="bbtn warn" id="bClr">Delete everything</button></div></section>
+<section id="bib-compte" data-no-i18n><h2>My SQ account</h2><p>The library is kept on this device. When you are signed in to your SQ account, your matches and folders are also saved there automatically: you find them on your other devices, and a match added, edited or deleted on one is too on the others.</p><p>Your account results (list, export, deletion) are managed in “Manage your account”.</p><p class="bcloud" id="bCloud" hidden></p>
+<div class="bgrp"><button type="button" class="bbtn" id="bSyncNow" hidden>Sync now</button><a class="btn2 btnlink" href="gerer-compte.html">Manage your account →</a><a class="btn2 btnlink" href="mes-matchs.html">My matches and charts →</a></div>
 <p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Back to top</a></p></section>
-<dialog id="bDlg" data-no-i18n aria-labelledby="bDlgT"><form id="bForm" method="dialog"><h2 id="bDlgT" style="margin:0 0 .3rem;font-size:1.2rem">Edit the match</h2>
-<label for="eN">Name</label><input id="eN" maxlength="80"><label for="eD">Date</label><input id="eD" type="date"><label for="eT">Type</label><select id="eT"></select><label for="eP">Place</label><input id="eP" maxlength="80"><label for="eC">Category</label><select id="eC"></select>
+<div id="bToast" role="status" aria-live="polite"></div>
+<dialog id="bDlg" data-no-i18n aria-labelledby="bDlgT"><form id="bForm" method="dialog"><h2 id="bDlgT" style="margin:0 0 .3rem;font-size:1.25rem">Edit the match</h2>
+<label for="eN">Name</label><input id="eN" maxlength="80" autocomplete="off"><label for="eD">Date</label><input id="eD" type="date"><label for="eT">Type</label><select id="eT"></select><label for="eP">Place</label><input id="eP" maxlength="80"><label for="eC">Category</label><select id="eC"></select>
 <div class="row"><button type="button" class="bbtn" id="eCancel">Cancel</button><button type="submit" class="bbtn pri">Save</button></div></form></dialog>
-<dialog id="fDlg" data-no-i18n aria-labelledby="fDlgT"><form id="fForm" method="dialog"><h2 id="fDlgT" style="margin:0 0 .3rem;font-size:1.2rem"></h2><label for="fN">Folder name</label><input id="fN" maxlength="60" autocomplete="off"><p class="bmeta" id="fErr" style="color:#c0392b;min-height:1.2em;margin:.3rem 0 0"></p>
+<dialog id="fDlg" data-no-i18n aria-labelledby="fDlgT"><form id="fForm" method="dialog"><h2 id="fDlgT" style="margin:0 0 .3rem;font-size:1.25rem"></h2><label for="fN">Folder name</label><input id="fN" maxlength="60" autocomplete="off"><p class="bmeta" id="fErr" role="alert" style="color:#b3261e;min-height:1.4em;margin:.4rem 0 0"></p>
 <div class="row"><button type="button" class="bbtn" id="fCancel">Cancel</button><button type="submit" class="bbtn pri" id="fOk"></button></div></form></dialog>
 <p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://sq.montirsportif.com/en/bibliotheque-matchs.html</p>
 </main>
@@ -128,7 +168,7 @@
 <script src="../js/listen.js?v=20261207pt"></script>
 <script>
 (function(){
-var T={"loc": "en-GB", "maj": "Updated 15 December 2026", "t": "My match library", "st": "My match library – MonTirSportif", "d": "Manage all your SQ matches and training sessions kept on this device: search, rename, delete, remove duplicates, back up and restore.", "lead": "All the matches and training sessions you bring in from the SQ target are kept on this device. Here you can find them, rename them, sort them, remove duplicates and back them up to keep them or move them to another device.", "hub": "Search, rename, delete, back up and restore", "s_sum": "Overview", "s_list": "All my matches", "s_dup": "Duplicates", "s_bak": "Back up and restore", "s_acc": "What about my SQ account?", "k_all": "Matches and training", "k_m": "Matches", "k_e": "Training sessions", "k_d": "Events", "range": "From {a} to {b}", "space": "Space used on this device: {k} KB", "q": "Search a name, a place…", "f_d": "All events", "f_t": "Matches and training", "f_y": "All years", "o_new": "Newest first", "o_old": "Oldest first", "o_best": "Best scores first", "o_name": "By name", "selall": "Select all", "nsel": "{n} selected", "delsel": "Delete selection", "confirm": "Confirm", "expsel": "Export selection", "open": "Open", "ana": "Analyse", "edit": "Edit", "dele": "Delete", "inc": "incomplete", "shots": "{n} shots", "rec": "record", "link": "SQ link", "none": "No matches in the library yet.", "get": "Bring in a match or training session →", "nonef": "No match fits your search.", "showing": "{n} of {t}", "dup0": "No duplicates: each match appears only once.", "dupn": "{n} duplicate(s): the same match is saved more than once.", "dupbtn": "Remove duplicates (keep one copy)", "dupdone": "{n} duplicate(s) removed.", "bak": "The library is kept in this browser: if you clear its data or change device, it is gone. Make a backup from time to time and restore it on the new device.", "expj": "Export the backup (.json)", "expc": "Export as a spreadsheet (.csv)", "imp": "Restore a backup", "clr": "Delete everything", "clr2": "Really delete the whole library?", "impok": "{a} match(es) added, {b} already there.", "impko": "File not recognised: this is not a library backup.", "cleared": "Library deleted.", "deleted": "{n} match(es) deleted.", "saved": "Changes saved.", "dlg": "Edit the match", "fn": "Name", "fd": "Date", "ft": "Type", "fp": "Place", "fc": "Category", "ok": "Save", "cancel": "Cancel", "acc": "The library is kept on this device. When you are signed in to your SQ account, your matches and folders are also saved there automatically: you find them on your other devices, and a match added, edited or deleted on one is too on the others. Your account results (list, export, deletion) are managed in “Manage your account”.", "l_acc": "Manage your account →", "l_mm": "My matches and charts →", "csv": ["date", "name", "type", "event", "category", "total", "shots", "complete", "place", "SQ link", "folder"], "yes": "yes", "no": "no", "file": "match-library", "unnamed": "Unnamed match", "s_fol": "My folders", "fol_lead": "Sort your matches into folders: a season, a championship, a build-up… A match goes into one folder. Deleting a folder does not delete its matches: they go back to “No folder”.", "k_f": "Folders", "f_all": "All folders", "f_none": "No folder", "newf": "New folder", "fname": "Folder name", "create": "Create", "see": "View", "rename": "Rename", "delf": "Delete", "delf2": "Confirm", "fexists": "A folder with this name already exists.", "fcreated": "Folder “{n}” created.", "frenamed": "Folder renamed “{n}”.", "fdeleted": "Folder “{n}” deleted; its {k} match(es) are kept, with no folder.", "fmoved": "{n} match(es) moved to “{f}”.", "fout": "{n} match(es) taken out of their folder.", "move": "Move selection to…", "fcount": "{n} match(es)", "fempty": "No folders yet: create the first one.", "fol": "Folder", "rentitle": "Rename the folder", "fneed": "Give the folder a name.", "c_ok": "☁ Saved to your SQ account · last synced at {h}", "c_sync": "☁ Syncing with your SQ account…", "c_login": "Sign in to save the library and your folders to your SQ account.", "c_loginl": "Sign in →", "c_off": "Offline: the library will sync with your account when the network is back.", "c_err": "Syncing with your account did not work; the library stays on this device. Try again later.", "c_indispo": "Saving to the SQ account is coming soon; for now the library stays on this device.", "c_now": "Sync now", "renm": "Rename this match", "phm": "Match name", "named": "Match renamed “{n}”.", "hint_ren": "Tap a match name to change it.", "shr": "Share", "shr_t": "Share this match’s original SQ link", "copied": "SQ link copied: paste it wherever you like.", "shrko": "Could not copy the link. Here it is: {u}"},LB={"disc": {"std10": "10 m standard pistol", "vit10": "10 m rapid fire pistol", "v37": "10 m 3/7 rapid fire pistol", "c3x20": "10 m 3-position rifle (3x20)", "cm10": "10 m running target", "p10": "10 m air pistol", "c10": "10 m air rifle", "p25": "25 m pistol", "pc25": "25 m centre-fire pistol", "vo25": "25 m rapid fire pistol", "std25": "25 m standard pistol", "t830": "TAR Pistol / revolver, modern service arms", "t831": "TAR Service rapid fire", "t832": "TAR Pistol / revolver, historical service arms", "t810": "TAR Bolt-action rifle", "t811": "TAR Modified rifle, large calibre", "t812": "TAR Modified rifle, small calibre", "t813": "TAR Any rifle, seated", "t815": "TAR Semi-automatic rifle, large calibre", "t816": "TAR Semi-automatic rifle, small calibre", "t820": "TAR Military training rifle", "t821": "TAR Semi-automatic .22 LR rifle", "t822": "TAR Training rifle, seated", "t823": "TAR Military match rifle", "p50": "50 m pistol"}, "catn": {"PO": "Poussin", "BE": "Benjamin", "MI": "Minime", "CA": "Cadet", "JU": "Junior", "S1": "Senior 1", "S2": "Senior 2", "S3": "Senior 3", "D1": "Dame 1", "D2": "Dame 2", "D3": "Dame 3"}, "typn": {"entrainement": "Training", "match": "Match"}, "dcode": {"t830": "830", "t831": "831", "t832": "832", "t810": "810", "t811": "811", "t812": "812", "t813": "813", "t815": "815", "t816": "816", "t820": "820", "t821": "821", "t822": "822", "t823": "823", "c3x20": "3x20", "cm10": "CM", "v37": "3/7", "p10": "100", "c10": "104", "vit10": "102", "std10": "103", "p25": "252", "pc25": "251", "vo25": "253", "std25": "250", "p50": "500"}},FEUILLE="my-sheet";
+var T={"loc": "en-GB", "maj": "Updated 15 December 2026", "t": "My match library", "st": "My match library – MonTirSportif", "d": "Manage all your SQ matches and training sessions kept on this device: search, rename, delete, remove duplicates, back up and restore.", "lead": "All the matches and training sessions you bring in from the SQ target are kept on this device. Here you can find them, rename them, sort them, remove duplicates and back them up to keep them or move them to another device.", "hub": "Search, rename, delete, back up and restore", "s_sum": "Overview", "s_list": "All my matches", "s_dup": "Duplicates", "s_bak": "Back up and restore", "s_acc": "What about my SQ account?", "k_all": "Matches and training", "k_m": "Matches", "k_e": "Training sessions", "k_d": "Events", "range": "From {a} to {b}", "space": "Space used on this device: {k} KB", "q": "Search a name, a place…", "f_d": "All events", "f_t": "Matches and training", "f_y": "All years", "o_new": "Newest first", "o_old": "Oldest first", "o_best": "Best scores first", "o_name": "By name", "selall": "Select all", "nsel": "{n} selected", "delsel": "Delete selection", "confirm": "Confirm", "expsel": "Export selection", "open": "Open", "ana": "Analyse", "edit": "Edit", "dele": "Delete", "inc": "incomplete", "shots": "{n} shots", "rec": "record", "link": "SQ link", "none": "No matches in the library yet.", "get": "Bring in a match or training session →", "nonef": "No match fits your search.", "showing": "{n} of {t}", "dup0": "No duplicates: each match appears only once.", "dupn": "{n} duplicate(s): the same match is saved more than once.", "dupbtn": "Remove duplicates (keep one copy)", "dupdone": "{n} duplicate(s) removed.", "bak": "The library is kept in this browser: if you clear its data or change device, it is gone. Make a backup from time to time and restore it on the new device.", "expj": "Export the backup (.json)", "expc": "Export as a spreadsheet (.csv)", "imp": "Restore a backup", "clr": "Delete everything", "clr2": "Really delete the whole library?", "impok": "{a} match(es) added, {b} already there.", "impko": "File not recognised: this is not a library backup.", "cleared": "Library deleted.", "deleted": "{n} match(es) deleted.", "saved": "Changes saved.", "dlg": "Edit the match", "fn": "Name", "fd": "Date", "ft": "Type", "fp": "Place", "fc": "Category", "ok": "Save", "cancel": "Cancel", "acc": "The library is kept on this device. When you are signed in to your SQ account, your matches and folders are also saved there automatically: you find them on your other devices, and a match added, edited or deleted on one is too on the others. Your account results (list, export, deletion) are managed in “Manage your account”.", "l_acc": "Manage your account →", "l_mm": "My matches and charts →", "csv": ["date", "name", "type", "event", "category", "total", "shots", "complete", "place", "SQ link", "folder"], "yes": "yes", "no": "no", "file": "match-library", "unnamed": "Unnamed match", "s_fol": "My folders", "fol_lead": "Sort your matches into folders: a season, a championship, a build-up… A match goes into one folder. Deleting a folder does not delete its matches: they go back to “No folder”.", "k_f": "Folders", "f_all": "All folders", "f_none": "No folder", "newf": "New folder", "fname": "Folder name", "create": "Create", "see": "View", "rename": "Rename", "delf": "Delete", "delf2": "Confirm", "fexists": "A folder with this name already exists.", "fcreated": "Folder “{n}” created.", "frenamed": "Folder renamed “{n}”.", "fdeleted": "Folder “{n}” deleted; its {k} match(es) are kept, with no folder.", "fmoved": "{n} match(es) moved to “{f}”.", "fout": "{n} match(es) taken out of their folder.", "move": "Move selection to…", "fcount": "{n} match(es)", "fempty": "No folders yet: create the first one.", "fol": "Folder", "rentitle": "Rename the folder", "fneed": "Give the folder a name.", "c_ok": "☁ Saved to your SQ account · last synced at {h}", "c_sync": "☁ Syncing with your SQ account…", "c_login": "Sign in to save the library and your folders to your SQ account.", "c_loginl": "Sign in →", "c_off": "Offline: the library will sync with your account when the network is back.", "c_err": "Syncing with your account did not work; the library stays on this device. Try again later.", "c_indispo": "Saving to the SQ account is coming soon; for now the library stays on this device.", "c_now": "Sync now", "renm": "Rename this match", "phm": "Match name", "named": "Match renamed “{n}”.", "hint_ren": "Tap a match name to change it.", "shr": "Share", "shr_t": "Share this match’s original SQ link", "copied": "SQ link copied: paste it wherever you like.", "shrko": "Could not copy the link. Here it is: {u}", "lead2": "Find, name, sort and share all the matches and training sessions you bring in from the SQ target. They are kept on this device and, if you are signed in, in your SQ account.", "s_list2": "My matches", "s_acc2": "My SQ account", "srch": "Search", "sort": "Sort", "filt": "Filter", "lab_d": "Event", "lab_t": "Type", "lab_y": "Year", "chips": "Folders", "more": "More", "unsel": "Clear selection", "fol_lead2": "A folder groups matches: a season, a championship, a build-up. A match goes into one folder.", "fol_note": "Deleting a folder does not delete its matches: they go back to “No folder”.", "bak2": "The library is kept in this browser. Make a backup from time to time: it can be restored on any device.", "danger": "Careful", "acc_a": "The library is kept on this device. When you are signed in to your SQ account, your matches and folders are also saved there automatically: you find them on your other devices, and a match added, edited or deleted on one is too on the others.", "acc_b": "Your account results (list, export, deletion) are managed in “Manage your account”."},LB={"disc": {"std10": "10 m standard pistol", "vit10": "10 m rapid fire pistol", "v37": "10 m 3/7 rapid fire pistol", "c3x20": "10 m 3-position rifle (3x20)", "cm10": "10 m running target", "p10": "10 m air pistol", "c10": "10 m air rifle", "p25": "25 m pistol", "pc25": "25 m centre-fire pistol", "vo25": "25 m rapid fire pistol", "std25": "25 m standard pistol", "t830": "TAR Pistol / revolver, modern service arms", "t831": "TAR Service rapid fire", "t832": "TAR Pistol / revolver, historical service arms", "t810": "TAR Bolt-action rifle", "t811": "TAR Modified rifle, large calibre", "t812": "TAR Modified rifle, small calibre", "t813": "TAR Any rifle, seated", "t815": "TAR Semi-automatic rifle, large calibre", "t816": "TAR Semi-automatic rifle, small calibre", "t820": "TAR Military training rifle", "t821": "TAR Semi-automatic .22 LR rifle", "t822": "TAR Training rifle, seated", "t823": "TAR Military match rifle", "p50": "50 m pistol"}, "catn": {"PO": "Poussin", "BE": "Benjamin", "MI": "Minime", "CA": "Cadet", "JU": "Junior", "S1": "Senior 1", "S2": "Senior 2", "S3": "Senior 3", "D1": "Dame 1", "D2": "Dame 2", "D3": "Dame 3"}, "typn": {"entrainement": "Training", "match": "Match"}, "dcode": {"t830": "830", "t831": "831", "t832": "832", "t810": "810", "t811": "811", "t812": "812", "t813": "813", "t815": "815", "t816": "816", "t820": "820", "t821": "821", "t822": "822", "t823": "823", "c3x20": "3x20", "cm10": "CM", "v37": "3/7", "p10": "100", "c10": "104", "vit10": "102", "std10": "103", "p25": "252", "pc25": "251", "vo25": "253", "std25": "250", "p50": "500"}},FEUILLE="my-sheet";
 var $=function(s){return document.querySelector(s)};
 function fm(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -158,7 +198,7 @@ function copyLink(u){function ok(){flash(T.copied)}function ko(){flash(fm(T.shrk
   function fallback(){try{var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var r=document.execCommand('copy');t.remove();r?ok():ko()}catch(e){ko()}}}
 function sig(h){return (h.disc||'')+'|'+(h.sqv&&h.sqv.start?'s'+h.sqv.start:(h.date||'')+'|'+num(h.tot)+'|'+(h.shots||[]).map(function(z){return z&&z.v}).join(','))}
 function recKey(h){return (h.disc||'')+'/'+(h.shots||[]).length}
-function flash(t){var m=$('#bMsg');m.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(function(){m.textContent=''},6000)}
+function flash(t){var m=$('#bToast'),bar=$('#bBar');m.style.bottom=(bar&&!bar.hidden?bar.offsetHeight+16:16)+'px';m.textContent=t;m.classList.add('on');clearTimeout(flash.t);flash.t=setTimeout(function(){m.classList.remove('on')},5000)}
 function arm(btn,label,fn){if(btn.dataset.armed==='1'){btn.dataset.armed='';btn.classList.remove('armed');btn.textContent=btn.dataset.lbl;fn();return}
   btn.dataset.lbl=btn.textContent;btn.dataset.armed='1';btn.classList.add('armed');btn.textContent=label;
   setTimeout(function(){if(btn.dataset.armed==='1'){btn.dataset.armed='';btn.classList.remove('armed');btn.textContent=btn.dataset.lbl}},4000)}
@@ -167,7 +207,8 @@ function renderSum(){
   var nm=H.filter(function(h){return h.type==='match'}).length,ne=H.length-nm,ds={};H.forEach(function(h){ds[h.disc]=1});
   var dates=H.map(function(h){return h.date}).filter(Boolean).sort();
   var kb=0;try{kb=Math.round(((localStorage.getItem('mts-solo-hist')||'').length*2)/1024)}catch(e){}
-  $('#bSum').innerHTML='<div><b>'+H.length+'</b><span>'+T.k_all+'</span></div><div><b>'+nm+'</b><span>'+T.k_m+'</span></div><div><b>'+ne+'</b><span>'+T.k_e+'</span></div><div><b>'+Object.keys(ds).length+'</b><span>'+T.k_d+'</span></div><div><b>'+D.f.length+'</b><span>'+T.k_f+'</span></div>';
+  var li=function(n,l){return '<li><b>'+n+'</b>'+esc(l)+'</li>'};
+  $('#bSum').innerHTML=li(H.length,T.k_all)+li(nm,T.k_m)+li(ne,T.k_e)+li(Object.keys(ds).length,T.k_d)+li(D.f.length,T.k_f);
   $('#bRange').textContent=(dates.length?fm(T.range,{a:dl(dates[0]),b:dl(dates[dates.length-1])})+' · ':'')+fm(T.space,{k:kb});
 }
 /* ----- filtres ----- */
@@ -177,11 +218,14 @@ function fillFilters(){
   fd.innerHTML='<option value="">'+esc(T.f_d)+'</option>'+Object.keys(ds).sort(function(a,b){return dn({disc:a}).localeCompare(dn({disc:b}))}).map(function(k){return'<option value="'+k+'">'+esc(dn({disc:k}))+'</option>'}).join('');
   fy.innerHTML='<option value="">'+esc(T.f_y)+'</option>'+Object.keys(ys).sort().reverse().map(function(y){return'<option>'+y+'</option>'}).join('');
   if(ds[cd])fd.value=cd;if(ys[cy])fy.value=cy;
-  var ff=$('#fF');if(FSEL!=='*'&&FSEL!==''&&!D.f.some(function(f){return f.id===FSEL}))FSEL='*';ff.innerHTML='<option value="*">'+esc(T.f_all)+'</option>'+fopts('');ff.value=FSEL;
+  if(FSEL!=='*'&&FSEL!==''&&!D.f.some(function(f){return f.id===FSEL}))FSEL='*';
+  var c={};H.forEach(function(h){var x=fid(h);c[x]=(c[x]||0)+1});
+  var chip=function(id,name,n){return '<button type="button" class="bchip" data-chip="'+id+'" aria-pressed="'+(FSEL===id)+'">'+esc(name)+'<small>'+(n||0)+'</small></button>'};
+  $('#bChips').innerHTML=chip('*',T.f_all,H.length)+(D.f.length?fsorted().map(function(f){return chip(f.id,f.name,c[f.id])}).join('')+chip('',T.f_none,c['']):'')+'<button type="button" class="bchip add" data-chip="+">+ '+esc(T.newf)+'</button>';
   $('#bMove').innerHTML='<option value="-">'+esc(T.move)+'</option>'+fopts('');
 }
 function visible(){
-  var q=($('#fQ').value||'').trim().toLowerCase(),fo=$('#fF').value,d=$('#fD').value,t=$('#fT').value,y=$('#fY').value,o=$('#fO').value;
+  var q=($('#fQ').value||'').trim().toLowerCase(),fo=FSEL,d=$('#fD').value,t=$('#fT').value,y=$('#fY').value,o=$('#fO').value;
   var L=H.filter(function(h){
     if(fo!=='*'&&fid(h)!==fo)return false;if(d&&h.disc!==d)return false;if(t&&(h.type||'entrainement')!==t)return false;if(y&&(h.date||'').slice(0,4)!==y)return false;
     if(q&&((h.name||'')+' '+(h.place||'')+' '+dn(h)+' '+code(h)+' '+fname(fid(h))).toLowerCase().indexOf(q)<0)return false;return true});
@@ -197,25 +241,27 @@ function renderList(){
   var L=visible(),rec={};
   H.forEach(function(h){var k=recKey(h);if(h.complete&&(rec[k]==null||num(h.tot)>rec[k]))rec[k]=num(h.tot)});
   Object.keys(sel).forEach(function(k){if(!H.some(function(h){return String(h.saved)===k}))delete sel[k]});
-  if(!H.length){$('#bList').innerHTML='<p>'+esc(T.none)+' <a href="enregistrer-match.html">'+esc(T.get)+'</a></p>';}
-  else if(!L.length){$('#bList').innerHTML='<p class="bmeta">'+esc(T.nonef)+'</p>';}
+  if(!H.length){$('#bList').innerHTML='<li><p>'+esc(T.none)+'</p><p><a class="btn2 btnlink" href="enregistrer-match.html">'+esc(T.get)+'</a></p></li>';}
+  else if(!L.length){$('#bList').innerHTML='<li><p class="bmeta">'+esc(T.nonef)+'</p></li>';}
   else $('#bList').innerHTML=L.map(function(h){var id=String(h.saved),n=(h.shots||[]).length;
     var isRec=h.complete&&rec[recKey(h)]===num(h.tot);
     var meta=[dl(h.date),code(h)?code(h)+' · '+esc(dn(h)):esc(dn(h)),h.cat?esc(LB.catn[h.cat]||h.cat):'',fm(T.shots,{n:n}),h.place?esc(h.place):''].filter(Boolean).join(' · ');
     var su=sqUrl(h),link=su?' · <a href="'+esc(su)+'" target="_blank" rel="noopener">'+esc(T.link)+' ↗</a>':'';
-    return '<div class="brow'+(sel[id]?' sel':'')+'" data-id="'+id+'"><input type="checkbox" aria-label="'+esc(h.name||T.unnamed)+'"'+(sel[id]?' checked':'')+'>'
-      +'<div><div class="bname"><button type="button" class="bnm" data-a="ren" title="'+esc(T.renm)+'" aria-label="'+esc(T.renm)+' : '+esc(h.name||T.unnamed)+'">'+esc(h.name||T.unnamed)+'<span class="bpen" aria-hidden="true">✎</span></button> <span class="pill">'+esc(LB.typn[h.type||'entrainement']||'')+'</span>'+(isRec?' <span class="pill up">'+esc(T.rec)+'</span>':'')+(h.complete?'':' <span class="pill inc">'+esc(T.inc)+'</span>')+'</div><div class="bmeta">'+meta+link+'</div></div>'
+    var fo=fid(h),nm=esc(h.name||T.unnamed);
+    return '<li class="brow'+(sel[id]?' sel':'')+'" data-id="'+id+'"><label class="bchk"><input type="checkbox" aria-label="'+nm+'"'+(sel[id]?' checked':'')+'></label>'
+      +'<div><div class="bname"><button type="button" class="bnm" data-a="ren" aria-label="'+esc(T.renm)+' : '+nm+'">'+nm+'<span class="bpen" aria-hidden="true">✎</span></button> <span class="pill">'+esc(LB.typn[h.type||'entrainement']||'')+'</span>'+(isRec?' <span class="pill up">'+esc(T.rec)+'</span>':'')+(h.complete?'':' <span class="pill inc">'+esc(T.inc)+'</span>')+(fo&&FSEL!==fo?' <span class="pill fol">'+esc(fname(fo))+'</span>':'')+'</div><p class="bmeta">'+meta+link+'</p></div>'
       +'<div class="btot">'+fmt(h.tot)+'</div>'
-      +'<div class="bact"><select class="bsel" data-a="fold" aria-label="'+esc(T.fol)+'">'+fopts(fid(h))+'</select><button type="button" class="bbtn pri" data-a="open">'+esc(T.open)+'</button><button type="button" class="bbtn" data-a="ana">'+esc(T.ana)+'</button>'+(su?'<button type="button" class="bbtn" data-a="shr" title="'+esc(T.shr_t)+'">'+esc(T.shr)+'</button>':'')+'<button type="button" class="bbtn" data-a="edit">'+esc(T.edit)+'</button><button type="button" class="bbtn warn" data-a="del">'+esc(T.dele)+'</button></div></div>'}).join('');
+      +'<div class="bact"><button type="button" class="bbtn pri" data-a="open">'+esc(T.open)+'</button><button type="button" class="bbtn" data-a="ana">'+esc(T.ana)+'</button>'+(su?'<button type="button" class="bbtn" data-a="shr" title="'+esc(T.shr_t)+'">'+esc(T.shr)+'</button>':'')
+      +'<details class="bmore"><summary>'+esc(T.more)+'</summary><div class="bmenu"><label class="bfld">'+esc(T.fol)+'<select class="bsel" data-a="fold">'+fopts(fo)+'</select></label><button type="button" class="bbtn" data-a="edit">'+esc(T.edit)+'</button><button type="button" class="bbtn warn" data-a="del">'+esc(T.dele)+'</button></div></details></div></li>'}).join('');
   var ns=Object.keys(sel).length;
-  $('#bCount').textContent=(L.length!==H.length?fm(T.showing,{n:L.length,t:H.length})+' · ':'')+fm(T.nsel,{n:ns});
-  $('#bDelSel').disabled=!ns;$('#bExpSel').disabled=!ns;$('#bMove').disabled=!ns;
+  $('#bCount').textContent=L.length!==H.length?fm(T.showing,{n:L.length,t:H.length}):'';
+  $('#bBar').hidden=!ns;$('#bBarN').textContent=fm(T.nsel,{n:ns});
   var all=$('#bAll');all.checked=L.length>0&&L.every(function(h){return sel[String(h.saved)]});all.disabled=!L.length;
 }
 /* ----- doublons ----- */
 function dups(){var seen={},out=[];H.slice().sort(function(a,b){return a.saved-b.saved}).forEach(function(h){var s=sig(h);if(seen[s])out.push(h);else seen[s]=1});return out}
 function renderDup(){var d=dups();$('#bDup').textContent=d.length?fm(T.dupn,{n:d.length}):T.dup0;$('#bDupBtn').hidden=!d.length}
-function renderFold(){var c={};H.forEach(function(h){var x=fid(h);c[x]=(c[x]||0)+1});var cur=$('#fF').value;
+function renderFold(){var c={};H.forEach(function(h){var x=fid(h);c[x]=(c[x]||0)+1});var cur=FSEL;
   var card=function(id,name,n,tools){return '<div class="bfc'+(cur===id?' on':'')+'" data-f="'+id+'"><b>'+esc(name)+'</b><span class="bmeta">'+fm(T.fcount,{n:n||0})+'</span><div class="bact"><button type="button" class="bbtn pri" data-fa="see">'+esc(T.see)+'</button>'+(tools?'<button type="button" class="bbtn" data-fa="ren">'+esc(T.rename)+'</button><button type="button" class="bbtn warn" data-fa="del">'+esc(T.delf)+'</button>':'')+'</div></div>'};
   $('#bFold').innerHTML=fsorted().map(function(f){return card(f.id,f.name,c[f.id],true)}).join('')+(D.f.length?card('',T.f_none,c[''],false):'<p class="bmeta">'+esc(T.fempty)+'</p>')}
 function all(){renderSum();fillFilters();renderFold();renderList();renderDup()}
@@ -244,12 +290,13 @@ function importText(txt){var d;try{d=JSON.parse(txt)}catch(e){flash(T.impko);ret
   saveH();saveD();all();flash(fm(T.impok,{a:a,b:b}))}
 /* ----- événements ----- */
 ['#fQ','#fD','#fT','#fY','#fO'].forEach(function(s){$(s).addEventListener(s==='#fQ'?'input':'change',renderList)});
-$('#fF').addEventListener('change',function(e){FSEL=e.target.value;renderFold();renderList()});
+$('#bChips').addEventListener('click',function(e){var b=e.target.closest('[data-chip]');if(!b)return;var v=b.dataset.chip;if(v==='+'){fopen(null);return}FSEL=v;fillFilters();renderFold();renderList()});
+$('#bUnsel').addEventListener('click',function(){sel={};renderList()});
 function setFold(ids,to){ids.forEach(function(i){if(to)D.a[i]=to;else delete D.a[i]});saveD();all();flash(to?fm(T.fmoved,{n:ids.length,f:fname(to)}):fm(T.fout,{n:ids.length}))}
 $('#bMove').addEventListener('change',function(e){var v=e.target.value;if(v==='-')return;setFold(Object.keys(sel),v);e.target.value='-'});
 $('#bList').addEventListener('change',function(e){if(e.target.dataset.a!=='fold')return;var id=e.target.closest('.brow').dataset.id;setFold([id],e.target.value)});
 var fdlg=$('#fDlg'),fedit=null;
-function fflash(t){var m=$('#bMsgF');m.textContent=t;clearTimeout(fflash.t);fflash.t=setTimeout(function(){m.textContent=''},6000)}
+function fflash(t){flash(t)}
 function fopen(f){fedit=f||null;$('#fDlgT').textContent=f?T.rentitle:T.newf;$('#fOk').textContent=f?T.ok:T.create;$('#fN').value=f?f.name:'';$('#fErr').textContent='';if(fdlg.showModal)fdlg.showModal();else fdlg.setAttribute('open','');$('#fN').focus()}
 $('#bNewF').addEventListener('click',function(){fopen(null)});
 $('#fCancel').addEventListener('click',function(){fdlg.close?fdlg.close():fdlg.removeAttribute('open')});
@@ -258,7 +305,7 @@ $('#fForm').addEventListener('submit',function(e){e.preventDefault();var n=$('#f
   if(fedit){fedit.name=n;fflash(fm(T.frenamed,{n:n}))}else{D.f.push({id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n});fflash(fm(T.fcreated,{n:n}))}
   saveD();fdlg.close?fdlg.close():fdlg.removeAttribute('open');all()});
 $('#bFold').addEventListener('click',function(e){var b=e.target.closest('[data-fa]');if(!b)return;var id=b.closest('.bfc').dataset.f,f=D.f.find(function(x){return x.id===id});
-  if(b.dataset.fa==='see'){FSEL=id;$('#fF').value=id;renderFold();renderList();document.getElementById('bib-liste').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(b.dataset.fa==='see'){FSEL=id;fillFilters();renderFold();renderList();document.getElementById('bib-liste').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(b.dataset.fa==='ren'&&f)fopen(f);
   else if(b.dataset.fa==='del'&&f)arm(b,T.delf2,function(){var k=0;Object.keys(D.a).forEach(function(m){if(D.a[m]===id){delete D.a[m];k++}});D.f=D.f.filter(function(x){return x.id!==id});saveD();if(FSEL===id)FSEL='*';all();fflash(fm(T.fdeleted,{n:f.name,k:k}))})});
 $('#bAll').addEventListener('change',function(e){visible().forEach(function(h){var id=String(h.saved);if(e.target.checked)sel[id]=1;else delete sel[id]});renderList()});
@@ -303,7 +350,7 @@ function cloud(e){var x=e||{},el=$('#bCloud'),btn=$('#bSyncNow');if(!el)return;v
   else if(s==='sync')h=esc(T.c_sync);
   else if(s==='login')h=esc(T.c_login)+' <a href="gerer-compte.html">'+esc(T.c_loginl)+'</a>';
   else if(s==='horsligne')h=esc(T.c_off);else if(s==='err')h=esc(T.c_err);else if(s==='indispo')h=esc(T.c_indispo);
-  el.innerHTML=h;el.hidden=!h;el.className='bcloud '+(s||'');btn.hidden=!(s==='ok'||s==='err');$('#bCloudTop').innerHTML=s==='ok'||s==='sync'?h:'';}
+  el.innerHTML=h;el.hidden=!h;el.className='bcloud '+(s||'');btn.hidden=!(s==='ok'||s==='err');var top=$('#bCloudTop');top.innerHTML=h;top.className='bcloud '+(s||'');top.hidden=!(s==='ok'||s==='sync'||s==='err');}
 window.addEventListener('mts-bib-etat',function(e){cloud(e.detail)});
 $('#bSyncNow').addEventListener('click',function(){if(window.MTS_BIB_SYNC)window.MTS_BIB_SYNC.sync()});
 if(window.MTS_BIB_SYNC)cloud(window.MTS_BIB_SYNC.etat());
