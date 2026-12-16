@@ -373,7 +373,7 @@
 <div aria-label="Entry" class="card blk" id="blkShow">
 <div class="blkhead"><h2 id="my-sheet"><span class="num">2</span>My sheet</h2></div>
       <div class="mtype" style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.1rem 0 .7rem"><label for="mType" style="font-weight:600">Match type</label><select id="mType" style="font:inherit;padding:.35rem .6rem;border-radius:8px;border:1px solid #c9d2dc;background:#fff"><option value="entrainement">Training</option><option value="match">Match</option></select></div>
-      <p id="sqLinkP" hidden style="margin:.2rem 0 .6rem;font-size:.9rem;overflow-wrap:anywhere">🔗 SQ QR code link : <a id="sqLinkA" href="#" target="_blank" rel="noopener" style="color:#08705F;font-weight:600"></a></p>
+      <p id="sqLinkP" hidden style="margin:.2rem 0 .6rem"><a id="sqLinkA" href="#" target="_blank" rel="noopener" style="display:inline-flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.5rem .9rem;border:1px solid #08705F;border-radius:12px;color:#08705F;background:#e9f6f3;text-decoration:none;line-height:1.2;max-width:100%"><span style="font-weight:700">🔗 SQ QR code link</span><small style="font-size:.78rem;color:#4a6b64">sqm.app</small></a></p>
 <div class="serhead"><div><b id="serTitle">Series 1</b> <span class="muted" id="serInfo"></span></div>
 <button aria-pressed="false" class="loupebtn" id="loupe"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10" cy="10" fill="none" r="6.5" stroke="currentColor" stroke-width="2.4"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.6" x1="15" x2="21" y1="15" y2="21"></line></svg> Zoom</button></div>
 <div class="lpnav"><button id="lpPrev">◀ Previous series</button><b id="lpTitle"></b><button id="lpNext">Next series ▶</button></div>
@@ -637,7 +637,7 @@ function stats(m){
 }
 
 /* ---------- Rendu ---------- */
-function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=decodeURIComponent(m[1].replace(/\+/g,'%2B')).replace(/ /g,'+');return 'https://sqm.app/s?s='+encodeURIComponent(r)}catch(e){return u}}function render(){{const p=$('#sqLinkP'),a=$('#sqLinkA'),u=M.sqv&&M.sqv.link&&fixSq(M.sqv.link);if(p){p.hidden=!u;if(u){a.href=u;a.textContent=u}}}
+function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=decodeURIComponent(m[1].replace(/\+/g,'%2B')).replace(/ /g,'+');return 'https://sqm.app/s?s='+encodeURIComponent(r)}catch(e){return u}}function render(){{const p=$('#sqLinkP'),a=$('#sqLinkA'),u=M.sqv&&M.sqv.link&&fixSq(M.sqv.link);if(p){p.hidden=!u;if(u){a.href=u;a.title=u}}}
   ensurePad();
   const D=d(),S=stats(M),per=D.shots,n=M.shots.length;
   // série en cours
