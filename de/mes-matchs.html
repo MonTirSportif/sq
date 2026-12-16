@@ -554,7 +554,7 @@ const fmt=(v,dec)=>v==null||isNaN(v)?'–':(dec?v.toFixed(1):String(Math.round(v
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- Méta ---------- */
-function syncTitle(){const D=d();if(document.documentElement.dataset.page==='mes-matchs')return;$('#fmTitle').innerHTML=`Analyse der SQ-Wettkämpfe`;
+function syncTitle(){const D=d();if(document.documentElement.dataset.page==='mes-matchs')return;$('#fmTitle').innerHTML=`Analyse eines SQ-Wettkampfs`;
   $('#fmtInfo').innerHTML=`<b>${D.n*D.shots} Schüsse</b> · ${D.n} Serien zu ${D.shots} ${D.kind==='hit'?'Scheiben':'Schuss'} · ${esc(CATN[M.cat||'S1'])}${D.warn?` · <span class="warn">${esc(D.warn)}</span>`:''}`;
   try{document.title=`My score sheet · ${D.code} ${D.label}`}catch(e){}}
 const TYPN={entrainement:'Training',match:'Wettkampf'};
@@ -1100,7 +1100,7 @@ async function buildPDF(){
   const D=d(),S=stats(M),per=D.shots,W=210,mL=14,mR=14,cw=W-mL-mR;let y=16;
   const logo=await imgData('../img/logo.png');
   if(logo){const h=14,w=h*logo.w/logo.h;doc.addImage(logo.d,'PNG',W-mR-w,10,w,h)}
-  doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(27,36,48);doc.text('Analyse der SQ-Wettkämpfe',mL,y+4);
+  doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(27,36,48);doc.text('Analyse eines SQ-Wettkampfs',mL,y+4);
   doc.setFontSize(11);doc.setTextColor(229,71,61);doc.text(pdfTxt(`${D.code} · ${D.label}`),mL,y+11);
   y+=20;doc.setFont('helvetica','normal');doc.setTextColor(60,70,85);doc.setFontSize(10);
   const meta=[['Wettkampf oder Training',M.name||'-'],['Art',TYPN[M.type||'entrainement']],['Klasse',CATN[M.cat||'S1']],['Datum',M.date?new Date(M.date).toLocaleDateString('en-GB'):'-'],['Format',`${N()} Schüsse · ${D.n} Serien zu ${per}`]];
@@ -1216,7 +1216,7 @@ $('#pdfM').addEventListener('click',async()=>{
   if(!M.shots.length){flash('Gib mindestens einen Schuss ein, bevor du das PDF erstellst.');return}
   let r;try{flash('PDF wird erstellt…');r=await buildPDF()}catch(e){flash('Das PDF konnte nicht erstellt werden (versuch es gleich noch einmal).');return}
   const blob=r.doc.output('blob');const file=new File([blob],r.fname,{type:'application/pdf'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:M.name||'Analyse der SQ-Wettkämpfe'});flash('PDF geteilt.');return}}catch(e){if(e&&e.name==='AbortError'){flash('');return}}
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:M.name||'Analyse eines SQ-Wettkampfs'});flash('PDF geteilt.');return}}catch(e){if(e&&e.name==='AbortError'){flash('');return}}
   r.doc.save(r.fname);flash('PDF heruntergeladen.');
 });
 $('#printM').addEventListener('click',async()=>{
@@ -1357,9 +1357,9 @@ try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.
 <script src="../js/sq-groupe.js?v=20261216mail" defer></script>
 <script src="../js/sq-bib-sync.js?v=20261215m" defer></script>
 <script src="../js/share.js?v=20261207ptq14"></script>
-<script src="../js/i18n-de.js?v=20261208mce"></script>
+<script src="../js/i18n-de.js?v=20261216ana"></script>
 <script src="../js/sq-statut.js?v=20261208off" defer></script>
-<script defer="" src="../js/nav.js?v=20261216mm"></script>
+<script defer="" src="../js/nav.js?v=20261216ana"></script>
 <script data-base="../" data-index="js/search-index-de.js" src="../js/search.js?v=20261207ptq14"></script>
 <script src="../js/listen.js?v=20261207pt"></script>
 <script>(function(){var b=document.getElementById('shareNat');if(!b||!navigator.share)return;b.hidden=false;b.addEventListener('click',function(){navigator.share({title:document.title,text:document.getElementById('shareTxt').value}).catch(function(){});});})();</script>
