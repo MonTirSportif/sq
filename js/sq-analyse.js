@@ -161,6 +161,16 @@ function series(data,dec){
   return card(`Évolution des scores de série${sdTxt(tots).replace(' · ',' · écart type ').replace('σ ','')}`,lineChart([{v:tots,c:'#2fd3b8'}],sk,tmin,tmax,Math.max(1,Math.round((tmax-tmin)/6)),{vgrid:true,h:220}))
     +card('Score de chaque coup, série par série',leg+'<div class="sqa-leg">'+sk.map(k=>`<span>S${k}${sdTxt(bySer[k].map(p=>dec?p.sd:iv(p))).replace(' · ',' : ')}</span>`).join('')+'</div>'+lineChart(sk.map((k,i)=>({v:bySer[k].map(p=>p.sd),c:COL[i%COL.length],dots:false,w:2})),Array.from({length:maxLen},(_,i)=>i+1),lo,11,1,{vgrid:true}));
 }
+function posSeries(m,t){
+  const by={};m.forEach(p=>{(by[p.s]=by[p.s]||[]).push(p)});const sk=Object.keys(by).sort((a,b)=>a-b);if(sk.length<2)return '';
+  const R=Math.max(t.r10+t.pas*0.5,Math.max(...m.map(p=>Math.hypot(p.x,p.y)))+t.pas*0.6),pc=v=>Math.round(v*100)+' %',sg=v=>(v>0?'+':v<0?'−':'')+virg(Math.abs(v).toFixed(1));
+  const defs=`<defs><radialGradient id="sqa-hs"><stop offset="0" stop-color="#ff3b1f" stop-opacity=".55"/><stop offset=".45" stop-color="#ffd21f" stop-opacity=".35"/><stop offset="1" stop-color="#2ecc40" stop-opacity="0"/></radialGradient></defs>`;
+  const cards=sk.map(k=>{const a=by[k],n=a.length,L=a.filter(p=>p.x<0).length/n,U=a.filter(p=>p.y<0).length/n,mx=a.reduce((x,p)=>x+p.x,0)/n,my=-a.reduce((x,p)=>x+p.y,0)/n;
+    let heat='';a.forEach(p=>{heat+=`<circle cx="${p.x}" cy="${p.y}" r="${t.pas*0.9}" fill="url(#sqa-hs)"/>`});
+    let tg=target(t,a,R);const cut=tg.indexOf('<g><circle cx');const at=cut>=0?cut:tg.lastIndexOf('</svg>');tg=tg.slice(0,at)+defs+heat+tg.slice(at);
+    return `<div class="sqa-card sqa-chart sqa-ps"><h3>Série ${k}</h3>${tg}<p class="sqa-note" style="margin:.4rem 0 0">Gauche ${pc(L)} · droite ${pc(1-L)}<br>Haut ${pc(U)} · bas ${pc(1-U)}<br>Groupement moyen : ${sg(mx)} mm / ${sg(my)} mm</p></div>`}).join('');
+  return `<h4 class="st-h">Par série</h4><div class="sqa-psg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:.8rem;align-items:start">${cards}</div><p class="sqa-note">Même échelle pour toutes les séries. Groupement moyen : horizontal / vertical, positif vers la droite / vers le haut.</p>`;
+}
 function position(data,dec,opt){
   data=norm(data);
   if(!ok(data))return '';
@@ -175,7 +185,7 @@ function position(data,dec,opt){
   const zb=(z,l)=>`<button type="button" data-zoom="${z}" aria-pressed="${zoom===z}">${l}</button>`;
   const ctl=`<div class="sqa-zoom" role="group" aria-label="Zoom sur la cible">${zb('cible','Cible entière')}${zb('noir','Zone noire')}${zb('groupe','Groupement')}</div><label class="sqa-chk"><input type="checkbox" data-impacts ${showI?'checked':''}> Afficher les impacts</label>`;
   const bar=(a,b,va)=>`<div class="sqa-prow"><span>${a}</span><span>${b}</span></div><div class="sqa-pbar"><b style="width:${va*100}%"></b><span style="width:${(1-va)*100}%"></span></div><div class="sqa-prow"><span>${pc(va)}</span><span>${pc(1-va)}</span></div>`;
-  return `<div class="sqa-pos">${card('Position des impacts',`<p class="sqa-pt">Latéral</p>${bar('Gauche','Droite',L)}<p class="sqa-pt">Hauteur</p>${bar('Haut','Bas',U)}<p class="sqa-note">Groupement moyen : ${virg((m.reduce((a,p)=>a+p.x,0)/m.length).toFixed(1))} mm horizontalement, ${virg((-m.reduce((a,p)=>a+p.y,0)/m.length).toFixed(1))} mm verticalement (positif : vers la droite / vers le haut). Écart type : ${virg(sdev(m.map(p=>p.x)).toFixed(1))} mm horizontalement, ${virg(sdev(m.map(p=>p.y)).toFixed(1))} mm verticalement.</p>`)}${card('Zoom',ctl+tg)}</div>`;
+  return `<h4 class="st-h">Globalement</h4><div class="sqa-pos">${card('Position des impacts',`<p class="sqa-pt">Latéral</p>${bar('Gauche','Droite',L)}<p class="sqa-pt">Hauteur</p>${bar('Haut','Bas',U)}<p class="sqa-note">Groupement moyen : ${virg((m.reduce((a,p)=>a+p.x,0)/m.length).toFixed(1))} mm horizontalement, ${virg((-m.reduce((a,p)=>a+p.y,0)/m.length).toFixed(1))} mm verticalement (positif : vers la droite / vers le haut). Écart type : ${virg(sdev(m.map(p=>p.x)).toFixed(1))} mm horizontalement, ${virg(sdev(m.map(p=>p.y)).toFixed(1))} mm verticalement.</p>`)}${card('Zoom',ctl+tg)}</div>`+posSeries(m,t);
 }
 function timings(data){
   data=norm(data);
