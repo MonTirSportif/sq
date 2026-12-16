@@ -223,6 +223,7 @@ function spatial(D) {
   var r2 = pearson(idx, dv), slope = 0; if (idx.length > 3) { var mi = mean(idx), md = mean(dv), nn = 0, dd = 0; idx.forEach(function (x, i) { nn += (x - mi) * (dv[i] - md); dd += (x - mi) * (x - mi); }); slope = dd ? nn / dd : 0; }
   var span = slope * (idx[idx.length - 1] - idx[0]), trTxt = Math.abs(span) < (D.pistol ? 3 : 1) || Math.abs(r2 || 0) < .2 ? T.tr_flat : span < 0 ? fm(T.tr_in, { d: nf(-span, 1) }) : fm(T.tr_out, { d: nf(span, 1) });
   h += '<h3 class="ap-t">' + esc(T.dist) + '</h3>' + lineShots(D, dist, T.mm, 1, span, idx) + '<p class="ap-cap">' + esc(T.dist_h) + '</p><p class="an-n"><b>' + esc(trTxt) + '</b></p>';
+  h += distBySeries(D, dist);
   return h;
 }
 function lineShots(D, vals, unit, d, slope, idx) {
@@ -241,6 +242,24 @@ function lineShots(D, vals, unit, d, slope, idx) {
 }
 
 /* ---------- 7. temporel ---------- */
+var PD = {
+  fr: ['Distance au centre, par série', 'Série', 'Distance moyenne', 'Plus près', 'Plus loin', 'Écart type', 'En gras : la série la plus serrée autour du centre. Distances en mm, du centre de la cible au centre de l’impact.'],
+  en: ['Distance from the centre, by series', 'Series', 'Average distance', 'Closest', 'Furthest', 'Standard deviation', 'In bold: the series closest to the centre. Distances in mm, from the centre of the target to the centre of the shot.'],
+  es: ['Distancia al centro, por serie', 'Serie', 'Distancia media', 'Más cerca', 'Más lejos', 'Desviación típica', 'En negrita: la serie más cerrada alrededor del centro. Distancias en mm, del centro del blanco al centro del impacto.'],
+  de: ['Abstand zur Mitte, pro Serie', 'Serie', 'Mittlerer Abstand', 'Am nächsten', 'Am weitesten', 'Standardabweichung', 'Fett: die Serie, die am engsten um die Mitte liegt. Abstände in mm, von der Scheibenmitte zur Treffermitte.'],
+  it: ['Distanza dal centro, per serie', 'Serie', 'Distanza media', 'Più vicino', 'Più lontano', 'Deviazione standard', 'In grassetto: la serie più raccolta attorno al centro. Distanze in mm, dal centro del bersaglio al centro dell’impatto.'],
+  pt: ['Distância ao centro, por série', 'Série', 'Distância média', 'Mais perto', 'Mais longe', 'Desvio padrão', 'A negrito: a série mais agrupada à volta do centro. Distâncias em mm, do centro do alvo ao centro do impacto.']
+};
+var TD = PD[LANG] || PD.fr;
+function distBySeries(D, dist) {
+  var nS = Math.ceil(D.shots.length / D.per), R = [];
+  for (var k = 0; k < nS; k++) { var v = []; D.shots.forEach(function (s, i) { if (s.ser === k && dist[i] != null) v.push(dist[i]); }); if (v.length) R.push({ k: k, m: mean(v), lo: Math.min.apply(null, v), hi: Math.max.apply(null, v), sd: v.length > 1 ? Math.sqrt(mean(v.map(function (x) { var d = x - mean(v); return d * d; }))) : null }); }
+  if (R.length < 2) return '';
+  var best = R.reduce(function (a, r) { return r.m < a.m ? r : a; }), mm = function (v) { return v == null ? '–' : nf(v, 1) + ' mm'; };
+  return '<h3 class="ap-t">' + esc(TD[0]) + '</h3><div class="ap-tab" style="overflow-x:auto"><table><thead><tr><th scope="col">' + esc(TD[1]) + '</th><th scope="col">' + esc(TD[2]) + '</th><th scope="col">' + esc(TD[3]) + '</th><th scope="col">' + esc(TD[4]) + '</th><th scope="col">' + esc(TD[5]) + '</th></tr></thead><tbody>'
+    + R.map(function (r) { var b = r === best; return '<tr' + (b ? ' style="font-weight:700"' : '') + '><th scope="row">S' + (r.k + 1) + '</th><td>' + mm(r.m) + '</td><td>' + mm(r.lo) + '</td><td>' + mm(r.hi) + '</td><td>' + mm(r.sd) + '</td></tr>'; }).join('')
+    + '</tbody></table></div><p class="ap-cap">' + esc(TD[6]) + '</p>';
+}
 var PS = {
   fr: ['Globalement', 'Par série', 'Série', 'Score', 'Temps moyen avant le coup', 'Plus court', 'Plus long', 'Moyenne des coups rapides', 'Moyenne des coups lents', 'Rapides / lents : moins / plus de {t} avant le coup (temps médian du match).'],
   en: ['Overall', 'By series', 'Series', 'Score', 'Average time before the shot', 'Shortest', 'Longest', 'Average of quick shots', 'Average of slow shots', 'Quick / slow: less / more than {t} before the shot (median time of the match).'],
