@@ -287,14 +287,8 @@ html.an-lock{overflow:hidden}
 <p class="muted" style="margin:4px 0 8px">Scarto: differenza dalla media delle tue serie complete.</p>
 <div class="scroll"><table class="sertab"><thead id="sdHead"></thead><tbody id="sdBody"></tbody></table></div>
 </div>
-<h2 id="distTitle">Distribuzione dei punteggi</h2>
-<svg aria-label="Numero di colpi per valore" class="chart" id="dist" role="img" viewbox="0 0 420 150"></svg>
-<div hidden="" id="dsBox">
-<h2>Distribuzione dei punteggi per serie</h2>
-<p class="muted" style="margin:4px 0 8px">Numero di colpi di ogni valore in ogni serie; più la casella è scura, più sono numerosi.</p>
-<div class="scroll"><table class="dstab"><thead id="dsHead"></thead><tbody id="dsBody"></tbody></table></div>
-</div>
-<div class="sqa-pane" hidden="" id="stScoresSq"></div>
+
+
 <p class="muted sqa-hint" id="sqaHint" style="margin:0">Importa una gara da un bersaglio SQ (blocco 1): qui si aggiungono le schede Bersagli, Serie, Posizioni dei colpi e Tempo.</p>
 </div>
 <div class="sqa-pane" hidden="" id="stSq"></div>
@@ -307,7 +301,11 @@ html.an-lock{overflow:hidden}
 <div aria-live="polite" class="msg" id="msg"></div>
 </div></div>
 <div class="card"><h2 id="1-il-punteggio">1. Il punteggio</h2><p class="an-n" style="margin-top:0">Statistiche di base, nel complesso e poi serie per serie.</p><div id="an-score"></div><div id="an-score2"></div></div>
-<div class="card"><h2 id="2-la-rosata-sul-bersaglio">2. La rosata sul bersaglio</h2><p class="an-n" style="margin-top:0">Dove vanno i colpi: punto medio, diametro della rosata, mouche e distribuzione dei punti.</p><div id="an-group"></div><div id="an-group2"></div></div>
+<div class="card"><h2 id="2-la-rosata-sul-bersaglio">2. La rosata sul bersaglio</h2><p class="an-n" style="margin-top:0">Dove vanno i colpi: punto medio, diametro della rosata, mouche e distribuzione dei punti.</p><div id="an-zones"></div><style>.an-zmove svg.chart{display:block;width:100%;max-width:640px!important;height:auto}.an-zmove{margin-top:1rem}</style><div class="an-zmove"><h2 id="distTitle">Distribuzione dei punteggi</h2><svg aria-label="Numero di colpi per valore" class="chart" id="dist" role="img" viewbox="0 0 420 150"></svg><div hidden="" id="dsBox">
+<h2>Distribuzione dei punteggi per serie</h2>
+<p class="muted" style="margin:4px 0 8px">Numero di colpi di ogni valore in ogni serie; più la casella è scura, più sono numerosi.</p>
+<div class="scroll"><table class="dstab"><thead id="dsHead"></thead><tbody id="dsBody"></tbody></table></div>
+</div><div class="sqa-pane" hidden="" id="stScoresSq"></div></div><div id="an-group"></div><div id="an-group2"></div></div>
 <div class="card"><h2 id="3-la-progressione">3. La progressione</h2><p class="an-n" style="margin-top:0">Il punteggio di ogni serie nell’ordine della gara.</p><div id="an-prog"></div></div>
 <div class="card"><h2 id="4-la-gestione-del-tempo">4. La gestione del tempo</h2><p class="an-n" style="margin-top:0">Confronta la durata di ogni serie: una serie tirata molto più velocemente o più lentamente delle altre va spesso con un calo di punteggio.</p><div id="an-time"></div><div id="an-time2"></div></div>
 <div class="card"><h2 id="5-gli-errori-per-settore">5. Gli errori per settore</h2><p class="an-n" style="margin-top:0">I colpi nettamente decentrati, classificati per direzione, con la causa più frequente di ogni scarto.</p><div id="an-sect"></div></div>
@@ -337,7 +335,7 @@ html.an-lock{overflow:hidden}
 <script defer="" src="../js/nav.js?v=20261216cmp"></script>
 <script data-base="../" data-index="js/search-index-it.js" src="../js/search.js?v=20261207ptq14"></script>
 <script src="../js/listen.js?v=20261207pt"></script>
-<script src="../js/vendor/supabase-2.120.0.js" defer></script><script src="../js/analyse-i18n.js?v=20261209qr" defer></script><script src="../js/analyse-match.js?v=20261216fus" defer></script>
+<script src="../js/vendor/supabase-2.120.0.js" defer></script><script src="../js/analyse-i18n.js?v=20261216rep" defer></script><script src="../js/analyse-match.js?v=20261216rep" defer></script>
 <script src="../js/sq-analyse.js?v=20261213contraste"></script>
 <script>
 (function(){

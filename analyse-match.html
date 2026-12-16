@@ -513,7 +513,7 @@ html.an-lock{overflow:hidden}
   <div class="msg" id="msg" aria-live="polite"></div>
 </div></div>
 <div class="an-part" id="analyse-du-score"><h2><span class="an-pn">1</span>L’analyse du score</h2><p>Tout ce qui concerne la valeur des points : total, moyennes, séries, régularité.</p><div class="fmx sqa-only" hidden style="margin-top:.5rem"><span class="an-n" style="margin:0 .5rem 0 0">Points SQ :</span><div class="sqa-seg" id="sqaMode" role="group" aria-label="Affichage des points SQ" hidden><button type="button" data-dec="1">Décimal</button><button type="button" data-dec="0">Point entier</button></div></div></div>
-<div class="card"><h3 class="an-h" id="le-score">Le score</h3><p class="an-n" style="margin-top:0">Statistiques de base, globalement puis série par série, et répartition des points.</p><div id="an-score"></div><div id="an-score2"></div></div>
+<div class="card"><h3 class="an-h" id="le-score">Le score</h3><p class="an-n" style="margin-top:0">Statistiques de base, globalement puis série par série.</p><div id="an-score"></div><div id="an-score2"></div></div>
 <div class="card"><h3 class="an-h" id="les-chiffres-du-match">Les chiffres du match</h3><p class="an-n" style="margin-top:0">Total, moyenne, séries, impacts par cible et répartition des coups.</p><div id="stResume" class="fmx">
       <div class="tiles">
         <div class="tile fm-hero"><div><b id="tTot">0</b><span id="tTotSub">points sur 0 coup</span></div></div>
@@ -538,14 +538,8 @@ html.an-lock{overflow:hidden}
         <p class="muted" style="margin:4px 0 8px">Écart : différence avec la moyenne de vos séries complètes.</p>
         <div class="scroll"><table class="sertab"><thead id="sdHead"></thead><tbody id="sdBody"></tbody></table></div>
       </div>
-      <h4 class="st-h" id="distTitle">Répartition des coups</h4>
-      <svg id="dist" class="chart" viewBox="0 0 420 150" role="img" aria-label="Nombre de coups par valeur"></svg>
-      <div id="dsBox" hidden>
-        <h4 class="st-h">Répartition des coups par série</h4>
-        <p class="muted" style="margin:4px 0 8px">Nombre de coups de chaque valeur dans chaque série ; plus la case est foncée, plus il y en a.</p>
-        <div class="scroll"><table class="dstab"><thead id="dsHead"></thead><tbody id="dsBody"></tbody></table></div>
-      </div>
-      <div id="stScoresSq" class="sqa-pane" hidden></div>
+
+
       <p class="muted sqa-hint" id="sqaHint" style="margin:0">Importez un match depuis une cible SQ : les cibles, les séries, la position des impacts et les temps de la SQ s’ajoutent dans les analyses ci-dessous.</p>
     </div></div>
 <div class="card sqa-only" hidden><h3 class="an-h" id="les-series-sq">Les séries (cible SQ)</h3><p class="an-n" style="margin-top:0">Évolution des scores de série et score de chaque coup, série par série.</p><div class="fmx" id="sqSeries"></div></div>
@@ -553,6 +547,11 @@ html.an-lock{overflow:hidden}
 <div class="card"><h3 class="an-h" id="le-rang-dans-la-serie">Le rang dans la série</h3><p class="an-n" style="margin-top:0">La valeur moyenne du 1er coup de chaque série, du 2e, etc.</p><div id="ap-rank"></div></div>
 <div class="card"><h3 class="an-h" id="autres-reperes">Autres repères</h3><p class="an-n" style="margin-top:0">La réaction après un coup faible, les suites de bons coups, la constance et les décimales.</p><div id="ap-autres"></div></div>
 <div class="an-part" id="analyse-spatiale"><h2><span class="an-pn">2</span>L’analyse spatiale</h2><p>Tout ce qui concerne la position des impacts sur la cible.</p></div>
+<div class="card"><h3 class="an-h" id="la-repartition-des-impacts">La répartition des impacts</h3><p class="an-n" style="margin-top:0">Le nombre de 10, de 9, de 8… sur le match, puis la composition de chaque série.</p><div id="an-zones"></div><style>.an-zmove svg.chart{display:block;width:100%;max-width:640px!important;height:auto}.an-zmove{margin-top:1rem}</style><div class="an-zmove"><h4 class="st-h" id="distTitle">Répartition des coups</h4><svg id="dist" class="chart" viewBox="0 0 420 150" role="img" aria-label="Nombre de coups par valeur"></svg><div id="dsBox" hidden>
+        <h4 class="st-h">Répartition des coups par série</h4>
+        <p class="muted" style="margin:4px 0 8px">Nombre de coups de chaque valeur dans chaque série ; plus la case est foncée, plus il y en a.</p>
+        <div class="scroll"><table class="dstab"><thead id="dsHead"></thead><tbody id="dsBody"></tbody></table></div>
+      </div><div id="stScoresSq" class="sqa-pane" hidden></div></div></div>
 <div class="card sqa-only" hidden><h3 class="an-h" id="les-cibles-sq">Les cibles (cible SQ)</h3><p class="an-n" style="margin-top:0">La cible du match et celle de chaque série, avec les impacts numérotés dans l’ordre de tir.</p><div class="fmx" id="sqCibles"></div></div>
 <div class="card sqa-only" hidden><h3 class="an-h" id="position-des-impacts">La position des impacts (cible SQ)</h3><p class="an-n" style="margin-top:0">Gauche ou droite, haut ou bas : la répartition des impacts et la carte de chaleur.</p><div class="fmx" id="sqPos"></div></div>
 <div class="card"><h3 class="an-h" id="le-groupement">Le groupement sur la cible</h3><p class="an-n" style="margin-top:0">Point moyen, diamètre du groupement, barycentre et dispersion, globalement puis série par série.</p><div id="an-group"></div><div id="an-group2"></div></div>
@@ -591,7 +590,7 @@ html.an-lock{overflow:hidden}
 <script src="js/nav.js?v=20261216cmp" defer></script>
 <script src="js/search.js?v=20261207ptq14" data-base=""></script>
 <script src="js/listen.js?v=20261207pt"></script>
-<script src="js/vendor/supabase-2.120.0.js" defer></script><script src="js/analyse-i18n.js?v=20261209qr" defer></script><script src="js/analyse-match.js?v=20261216fus" defer></script>
+<script src="js/vendor/supabase-2.120.0.js" defer></script><script src="js/analyse-i18n.js?v=20261216rep" defer></script><script src="js/analyse-match.js?v=20261216rep" defer></script>
 <script src="js/sq-analyse.js?v=20261216fmx"></script>
 <script>
 (function(){

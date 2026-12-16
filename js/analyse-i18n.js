@@ -151,6 +151,7 @@
 ['Répartition des impacts', 'Shot distribution', 'Verteilung der Treffer', 'Reparto de los impactos', 'Distribuzione dei colpi', 'Distribuição dos impactos'],
 ['6 et moins', '6 and below', '6 und weniger', '6 o menos', '6 e meno', '6 ou menos'],
 ['Bilan des séries', 'Series summary', 'Serienübersicht', 'Balance de las series', 'Bilancio delle serie', 'Balanço das séries'],
+['Pas de répartition pour ce match.', 'No shot distribution for this match.', 'Keine Trefferverteilung für diesen Wettkampf.', 'No hay reparto de impactos para este match.', 'Nessuna distribuzione dei colpi per questa gara.', 'Sem distribuição dos impactos para esta prova.'],
 ['Décimal', 'Decimal', 'Zehntel', 'Decimal', 'Decimale', 'Decimal'],
 ['Composition des impacts', 'Shot breakdown', 'Zusammensetzung der Treffer', 'Composición de los impactos', 'Composizione dei colpi', 'Composição dos impactos'],
 ['Total', 'Total', 'Gesamt', 'Total', 'Totale', 'Total'],

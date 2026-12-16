@@ -286,14 +286,8 @@ html.an-lock{overflow:hidden}
 <p class="muted" style="margin:4px 0 8px">Gap: difference from the average of your complete series.</p>
 <div class="scroll"><table class="sertab"><thead id="sdHead"></thead><tbody id="sdBody"></tbody></table></div>
 </div>
-<h2 id="distTitle">Score distribution</h2>
-<svg aria-label="Number of shots per value" class="chart" id="dist" role="img" viewbox="0 0 420 150"></svg>
-<div hidden="" id="dsBox">
-<h2>Score distribution by series</h2>
-<p class="muted" style="margin:4px 0 8px">Number of shots of each value in each series; the darker the box, the more there are.</p>
-<div class="scroll"><table class="dstab"><thead id="dsHead"></thead><tbody id="dsBody"></tbody></table></div>
-</div>
-<div class="sqa-pane" hidden="" id="stScoresSq"></div>
+
+
 <p class="muted sqa-hint" id="sqaHint" style="margin:0">Import a match from an SQ target (block 1): the Targets, Series, Shot positions and Time tabs are added here.</p>
 </div>
 <div class="sqa-pane" hidden="" id="stSq"></div>
@@ -306,7 +300,11 @@ html.an-lock{overflow:hidden}
 <div aria-live="polite" class="msg" id="msg"></div>
 </div></div>
 <div class="card"><h2 id="1-the-score">1. The score</h2><p class="an-n" style="margin-top:0">Basic statistics, overall then series by series.</p><div id="an-score"></div><div id="an-score2"></div></div>
-<div class="card"><h2 id="2-the-group-on-the-target">2. The group on the target</h2><p class="an-n" style="margin-top:0">Where the shots go: mean point of impact, group size, inner tens and score distribution.</p><div id="an-group"></div><div id="an-group2"></div></div>
+<div class="card"><h2 id="2-the-group-on-the-target">2. The group on the target</h2><p class="an-n" style="margin-top:0">Where the shots go: mean point of impact, group size, inner tens and score distribution.</p><div id="an-zones"></div><style>.an-zmove svg.chart{display:block;width:100%;max-width:640px!important;height:auto}.an-zmove{margin-top:1rem}</style><div class="an-zmove"><h2 id="distTitle">Score distribution</h2><svg aria-label="Number of shots per value" class="chart" id="dist" role="img" viewbox="0 0 420 150"></svg><div hidden="" id="dsBox">
+<h2>Score distribution by series</h2>
+<p class="muted" style="margin:4px 0 8px">Number of shots of each value in each series; the darker the box, the more there are.</p>
+<div class="scroll"><table class="dstab"><thead id="dsHead"></thead><tbody id="dsBody"></tbody></table></div>
+</div><div class="sqa-pane" hidden="" id="stScoresSq"></div></div><div id="an-group"></div><div id="an-group2"></div></div>
 <div class="card"><h2 id="3-progression">3. Progression</h2><p class="an-n" style="margin-top:0">The score of each series in match order.</p><div id="an-prog"></div></div>
 <div class="card"><h2 id="4-time-management">4. Time management</h2><p class="an-n" style="margin-top:0">Compare the duration of each series: a series shot much faster or slower than the others often goes with a lower score.</p><div id="an-time"></div><div id="an-time2"></div></div>
 <div class="card"><h2 id="5-misses-by-sector">5. Misses by sector</h2><p class="an-n" style="margin-top:0">Clearly off-centre shots, sorted by direction, with the most common cause of each miss.</p><div id="an-sect"></div></div>
@@ -336,7 +334,7 @@ html.an-lock{overflow:hidden}
 <script defer="" src="../js/nav.js?v=20261216cmp"></script>
 <script data-base="../" data-index="js/search-index-en.js" src="../js/search.js?v=20261207ptq14"></script>
 <script src="../js/listen.js?v=20261207pt"></script>
-<script src="../js/vendor/supabase-2.120.0.js" defer></script><script src="../js/analyse-i18n.js?v=20261209qr" defer></script><script src="../js/analyse-match.js?v=20261216fus" defer></script>
+<script src="../js/vendor/supabase-2.120.0.js" defer></script><script src="../js/analyse-i18n.js?v=20261216rep" defer></script><script src="../js/analyse-match.js?v=20261216rep" defer></script>
 <script src="../js/sq-analyse.js?v=20261213contraste"></script>
 <script>
 (function(){

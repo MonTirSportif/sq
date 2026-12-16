@@ -293,12 +293,12 @@ function extra(P) {
   const { ser, shots, dec } = P, f = v => virg(v, dec ? 1 : 0), full = ser.filter(s => s.full);
   const mainG = main() === 'g';
   /* ---- Score : répartition, bilan décimal par série, régularité ---- */
-  let h = '';
+  let h = '', hz = '';
   if (!P.hit) {
     const z = zones(shots);
-    h += `<h3>${T('Répartition des impacts')}</h3>` + tiles([['10', z[10]], ['9', z[9]], ['8', z[8]], ['7', z[7]], [T('6 et moins'), z.low]]);
+    hz += `<h3>${T('Répartition des impacts')}</h3>` + tiles([['10', z[10]], ['9', z[9]], ['8', z[8]], ['7', z[7]], [T('6 et moins'), z.low]]);
     const decOk = P.hasPos && !dec;
-    h += `<h3>${T('Bilan des séries')}</h3><div class="an-tw"><table class="an-sm"><thead><tr><th>${T('Série')}</th><th>${T('Score')}</th>${decOk ? `<th>${T('Décimal')}</th>` : ''}<th class="l">${T('Composition des impacts')}</th></tr></thead><tbody>` +
+    hz += `<h3>${T('Bilan des séries')}</h3><div class="an-tw"><table class="an-sm"><thead><tr><th>${T('Série')}</th><th>${T('Score')}</th>${decOk ? `<th>${T('Décimal')}</th>` : ''}<th class="l">${T('Composition des impacts')}</th></tr></thead><tbody>` +
       ser.map(s => `<tr><td>${s.name}</td><td class="b">${f(s.tot)}</td>${decOk ? `<td>${virg(sum(s.shots.map(x => x.sd)), 1)}</td>` : ''}<td class="l">${compo(zones(s.shots))}</td></tr>`).join('') +
       `<tr class="tot"><td>${T('Total')}</td><td class="b">${f(sum(shots.map(s => s.v)))}</td>${decOk ? `<td class="b">${virg(sum(shots.map(x => x.sd)), 1)}</td>` : ''}<td class="l">${compo(zones(shots))}</td></tr></tbody></table></div>`;
   }
@@ -308,7 +308,10 @@ function extra(P) {
     h += `<h3>${T('Régularité')}</h3><p class="an-n" style="margin-top:0">` + T('Première moitié ({0} à {1}) : <b>{2}</b> · seconde moitié ({3} à {4}) : <b>{5}</b>, soit un écart de {6}.', a[0].name, a[a.length - 1].name, f(sa), b[0].name, b[b.length - 1].name, f(sb), `<b class="${d < 0 ? 'neg' : d > 0 ? 'pos' : ''}">${d > 0 ? '+' : d < 0 ? '−' : ''}${virg(Math.abs(d), dec ? 1 : 0)}</b>`) + ' ' +
       (Math.abs(d) < (dec ? 3 : 3) ? T('Match régulier d’une moitié à l’autre.') : d < 0 ? T('Baisse de régime en seconde partie de match (point bas : {0}).', lo.name) : T('Fin de match plus forte que le début.')) + '</p>';
   }
-  $('an-score2').innerHTML = h;
+  /* Répartition des impacts et bilan des séries : dans l'analyse spatiale (#an-zones), sinon sous le score */
+  const zb = $('an-zones');
+  if (zb) { zb.innerHTML = hz || `<p class="an-n">${T('Pas de répartition pour ce match.')}</p>`; $('an-score2').innerHTML = h; }
+  else $('an-score2').innerHTML = hz + h;
 
   /* ---- Groupement : barycentre X / Y et dispersion ---- */
   h = '';

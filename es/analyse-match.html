@@ -287,14 +287,8 @@ html.an-lock{overflow:hidden}
 <p class="muted" style="margin:4px 0 8px">Desviación: diferencia con la media de tus series completas.</p>
 <div class="scroll"><table class="sertab"><thead id="sdHead"></thead><tbody id="sdBody"></tbody></table></div>
 </div>
-<h2 id="distTitle">Reparto de las puntuaciones</h2>
-<svg aria-label="Número de disparos por valor" class="chart" id="dist" role="img" viewbox="0 0 420 150"></svg>
-<div hidden="" id="dsBox">
-<h2>Reparto de las puntuaciones por serie</h2>
-<p class="muted" style="margin:4px 0 8px">Número de disparos de cada valor en cada serie; cuanto más oscura es la casilla, más hay.</p>
-<div class="scroll"><table class="dstab"><thead id="dsHead"></thead><tbody id="dsBody"></tbody></table></div>
-</div>
-<div class="sqa-pane" hidden="" id="stScoresSq"></div>
+
+
 <p class="muted sqa-hint" id="sqaHint" style="margin:0">Importa un match desde un blanco SQ (bloque 1): las pestañas Blancos, Series, Posición de los impactos y Tiempo se añaden aquí.</p>
 </div>
 <div class="sqa-pane" hidden="" id="stSq"></div>
@@ -307,7 +301,11 @@ html.an-lock{overflow:hidden}
 <div aria-live="polite" class="msg" id="msg"></div>
 </div></div>
 <div class="card"><h2 id="1-la-puntuacion">1. La puntuación</h2><p class="an-n" style="margin-top:0">Estadísticas básicas, en conjunto y luego serie por serie.</p><div id="an-score"></div><div id="an-score2"></div></div>
-<div class="card"><h2 id="2-la-agrupacion-en-el-blanco">2. La agrupación en el blanco</h2><p class="an-n" style="margin-top:0">Adónde van los disparos: punto medio, diámetro de la agrupación, moscas y reparto de los puntos.</p><div id="an-group"></div><div id="an-group2"></div></div>
+<div class="card"><h2 id="2-la-agrupacion-en-el-blanco">2. La agrupación en el blanco</h2><p class="an-n" style="margin-top:0">Adónde van los disparos: punto medio, diámetro de la agrupación, moscas y reparto de los puntos.</p><div id="an-zones"></div><style>.an-zmove svg.chart{display:block;width:100%;max-width:640px!important;height:auto}.an-zmove{margin-top:1rem}</style><div class="an-zmove"><h2 id="distTitle">Reparto de las puntuaciones</h2><svg aria-label="Número de disparos por valor" class="chart" id="dist" role="img" viewbox="0 0 420 150"></svg><div hidden="" id="dsBox">
+<h2>Reparto de las puntuaciones por serie</h2>
+<p class="muted" style="margin:4px 0 8px">Número de disparos de cada valor en cada serie; cuanto más oscura es la casilla, más hay.</p>
+<div class="scroll"><table class="dstab"><thead id="dsHead"></thead><tbody id="dsBody"></tbody></table></div>
+</div><div class="sqa-pane" hidden="" id="stScoresSq"></div></div><div id="an-group"></div><div id="an-group2"></div></div>
 <div class="card"><h2 id="3-la-progresion">3. La progresión</h2><p class="an-n" style="margin-top:0">La puntuación de cada serie en el orden de la competición.</p><div id="an-prog"></div></div>
 <div class="card"><h2 id="4-la-gestion-del-tiempo">4. La gestión del tiempo</h2><p class="an-n" style="margin-top:0">Compare la duración de cada serie: una serie tirada mucho más deprisa o más despacio que las demás suele ir con una bajada de puntuación.</p><div id="an-time"></div><div id="an-time2"></div></div>
 <div class="card"><h2 id="5-los-errores-por-sector">5. Los errores por sector</h2><p class="an-n" style="margin-top:0">Los impactos claramente descentrados, clasificados por dirección, con la causa más frecuente de cada desviación.</p><div id="an-sect"></div></div>
@@ -337,7 +335,7 @@ html.an-lock{overflow:hidden}
 <script defer="" src="../js/nav.js?v=20261216cmp"></script>
 <script data-base="../" data-index="js/search-index-es.js" src="../js/search.js?v=20261207ptq14"></script>
 <script src="../js/listen.js?v=20261207pt"></script>
-<script src="../js/vendor/supabase-2.120.0.js" defer></script><script src="../js/analyse-i18n.js?v=20261209qr" defer></script><script src="../js/analyse-match.js?v=20261216fus" defer></script>
+<script src="../js/vendor/supabase-2.120.0.js" defer></script><script src="../js/analyse-i18n.js?v=20261216rep" defer></script><script src="../js/analyse-match.js?v=20261216rep" defer></script>
 <script src="../js/sq-analyse.js?v=20261213contraste"></script>
 <script>
 (function(){
