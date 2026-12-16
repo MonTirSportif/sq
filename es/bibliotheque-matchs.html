@@ -115,6 +115,12 @@
 #bDlg .bbtn.pri,#fDlg .bbtn.pri,#nDlg .bbtn.pri{background:#14E5BF;border-color:#14E5BF;color:#0B2B26;font-weight:700}
 @media (max-width:560px){#bBar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px -16px 0;border-radius:0}#bBar .bn{grid-row:1;grid-column:1;align-self:center;margin:0}#bBar #bUnsel{grid-row:1;grid-column:2;justify-self:end;font-size:.9rem;padding:8px 12px}#bBar #bMove{grid-row:2;grid-column:1/3;width:100%}#bBar #bExpSel{grid-row:3;grid-column:1}#bBar #bDelSel{grid-row:3;grid-column:2}#bBar #bExpSel,#bBar #bDelSel{width:100%;justify-content:center;font-size:.9rem;padding:8px}}
 @media (max-width:560px){#bibliotheque-matchs .brow{grid-template-columns:var(--b-t) 1fr}#bibliotheque-matchs .btot{grid-column:2;text-align:left;padding-top:0}#bibliotheque-matchs .bact{grid-column:1/3}}
+#bibliotheque-matchs [hidden]{display:none!important}
+#bibliotheque-matchs .bhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 16px}
+#bibliotheque-matchs .bhead .bgrp{margin:0}#bibliotheque-matchs .bhead .bcloud{margin:0;flex:1 1 280px}
+#bibliotheque-matchs .bselall .bhint{margin-left:auto}
+#bibliotheque-matchs .bgrp .btnlink{display:inline-flex;align-items:center;min-height:var(--b-t);padding:0 8px}
+@media (min-width:900px){#bibliotheque-matchs .brow{grid-template-columns:var(--b-t) 1fr auto auto;align-items:center;padding:8px 16px 8px 4px}#bibliotheque-matchs .bname{padding-top:0}#bibliotheque-matchs .btot{grid-column:4;grid-row:1;padding-top:0;min-width:5ch}#bibliotheque-matchs .brow .bact{grid-column:3;grid-row:1;margin:0;flex-wrap:nowrap;align-items:center}#bibliotheque-matchs details.bmore>.bmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:15;min-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.15);background:var(--card)}}
 @media print{#bibliotheque-matchs .btool,#bibliotheque-matchs .bfilt,#bibliotheque-matchs .bchips,#bibliotheque-matchs .bselall,#bibliotheque-matchs .bact,#bibliotheque-matchs .bchk,#bBar,#bToast,#bib-sauvegarde,#bib-doublons,#bib-dossiers,#bibliotheque-matchs .bpen{display:none!important}#bibliotheque-matchs .brow{break-inside:avoid}}
 </style>
 </head>
@@ -127,29 +133,27 @@
 <div class="theme-head"><img class="th-illus" src="../img/illus/trophy-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← Volver</a><div class="kicker">El grupo SQ Air · paso 5 de 5</div><h1>Mi biblioteca de matches</h1>
 <p class="maj" style="font-size:.875rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-15">Actualizado el 15 de diciembre de 2026</time></p>
 <p class="lead">Encuentre, nombre, ordene y comparta todos los matches y entrenamientos recuperados de la diana SQ. Se guardan en este dispositivo y, si ha iniciado sesión, en su cuenta SQ.</p><nav class="gsq-steps" aria-label="El grupo SQ Air en cinco pasos"><ol><li><a href="gerer-compte.html"><span>1</span>Mi cuenta</a></li><li><a href="enregistrer-match.html"><span>2</span>La hoja de match</a></li><li><a href="analyse-match.html"><span>3</span>El análisis del match</a></li><li><a href="comparer-matchs.html"><span>4</span>Comparar mis matches</a></li><li><a href="bibliotheque-matchs.html" aria-current="page"><span>5</span>Mi biblioteca</a></li></ol></nav>
-<nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#bib-liste">Mis matches</a></li><li><a href="#bib-dossiers">Mis carpetas</a></li><li><a href="#bib-doublons">Duplicados</a></li><li><a href="#bib-sauvegarde">Copia de seguridad y restauración</a></li><li><a href="#bib-compte">Mi cuenta SQ</a></li></ul></nav></div>
+<nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#bib-liste">Mis matches</a></li><li><a href="#bib-dossiers">Mis carpetas</a></li><li><a href="#bib-compte">Mi cuenta SQ</a></li><li><a href="#bib-sauvegarde">Copia de seguridad y restauración</a></li><li hidden><a href="#bib-doublons">Duplicados</a></li></ul></nav></div>
 <section class="first" id="bib-liste" data-no-i18n><h2>Mis matches</h2>
+<div class="bhead"><div class="bgrp"><button type="button" class="bbtn pri" id="bNewM">+ Nuevo match</button></div><p class="bcloud" id="bCloudTop" hidden></p></div>
 <ul class="bstat" id="bSum" aria-label="Vista general"></ul>
 <p class="bmeta" id="bRange"></p>
-<p class="bcloud" id="bCloudTop" hidden></p>
-<div class="bgrp"><button type="button" class="bbtn pri" id="bNewM">+ Nuevo match</button></div>
 <div class="bchips" id="bChips" role="group" aria-label="Carpetas"></div>
 <div class="btool"><label class="bfld grow" for="fQ">Buscar<input type="search" id="fQ" placeholder="Buscar un nombre, un lugar…" autocomplete="off"></label><label class="bfld" for="fO">Ordenar<select id="fO"><option value="new">Más recientes primero</option><option value="old">Más antiguos primero</option><option value="best">Mejores puntuaciones primero</option><option value="name">Por nombre</option></select></label></div>
 <details class="bfilt" id="bFilt"><summary>Filtrar</summary><div class="btool"><label class="bfld" for="fD">Prueba<select id="fD"></select></label><label class="bfld" for="fT">Tipo<select id="fT"><option value="">Competiciones y entrenamientos</option><option value="entrainement">Entrenamiento</option><option value="match">Competición</option></select></label><label class="bfld" for="fY">Año<select id="fY"></select></label></div></details>
-<div class="bselall"><label for="bAll"><input type="checkbox" id="bAll">Seleccionar todo</label><span class="bmeta" id="bCount" aria-live="polite"></span></div>
-<p class="bmeta">Toque el nombre de un match para cambiarlo.</p>
+<div class="bselall"><label for="bAll"><input type="checkbox" id="bAll">Seleccionar todo</label><span class="bmeta" id="bCount" aria-live="polite"></span><span class="bmeta bhint">Toque el nombre de un match para cambiarlo.</span></div>
 <div id="bList"></div>
 <div id="bBar" hidden role="region" aria-label="seleccionado(s)"><span class="bn" id="bBarN"></span><select class="bsel" id="bMove" aria-label="Guardar la selección en…"></select><button type="button" class="bbtn" id="bExpSel">Exportar la selección</button><button type="button" class="bbtn warn" id="bDelSel">Borrar la selección</button><button type="button" class="bbtn" id="bUnsel">Quitar la selección</button></div>
 <p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Volver arriba</a></p></section>
 <section id="bib-dossiers" data-no-i18n><h2>Mis carpetas</h2><p>Una carpeta agrupa matches: una temporada, un campeonato, una preparación. Un match va en una sola carpeta.</p><p class="bmeta">Borrar una carpeta no borra sus matches: vuelven a «Sin carpeta».</p>
 <div class="bgrp"><button type="button" class="bbtn pri" id="bNewF">+ Nueva carpeta</button></div><div class="bfold" id="bFold"></div></section>
-<section id="bib-doublons" data-no-i18n><h2>Duplicados</h2><p id="bDup"></p><div class="bgrp"><button type="button" class="bbtn pri" id="bDupBtn" hidden>Quitar los duplicados (conservar un ejemplar)</button></div></section>
-<section id="bib-sauvegarde" data-no-i18n><h2>Copia de seguridad y restauración</h2><p>La biblioteca se guarda en este navegador. Haga una copia de vez en cuando: se restaura en cualquier dispositivo.</p>
-<div class="bgrp"><button type="button" class="bbtn pri" id="bExpJ">Exportar la copia (.json)</button><button type="button" class="bbtn" id="bImp">Restaurar una copia</button><button type="button" class="bbtn" id="bExpC">Exportar como hoja de cálculo (.csv)</button><input type="file" id="bFile" accept=".json,application/json" hidden></div>
-<div class="bdanger"><p>Atención</p><button type="button" class="bbtn warn" id="bClr">Borrar todo</button></div></section>
 <section id="bib-compte" data-no-i18n><h2>Mi cuenta SQ</h2><p>La biblioteca se guarda en este dispositivo. Cuando ha iniciado sesión en su cuenta SQ, sus matches y sus carpetas también se guardan allí automáticamente: los encuentra en sus otros dispositivos, y un match añadido, modificado o borrado en uno también lo está en los demás.</p><p>Los resultados de su cuenta (lista, exportación, borrado) se gestionan en «Gestionar tu cuenta».</p><p class="bcloud" id="bCloud" hidden></p>
 <div class="bgrp"><button type="button" class="bbtn" id="bSyncNow" hidden>Sincronizar ahora</button><a class="btn2 btnlink" href="gerer-compte.html">Gestionar tu cuenta →</a><a class="btn2 btnlink" href="enregistrer-match.html#mis-matches">Mis matches y mis gráficos →</a> <a class="btn2 btnlink" href="comparer-matchs.html">Comparar mis matches →</a></div>
-<p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Volver arriba</a></p></section>
+</section>
+<section id="bib-sauvegarde" data-no-i18n><h2>Copia de seguridad y restauración</h2><p>La biblioteca se guarda en este navegador. Haga una copia de vez en cuando: se restaura en cualquier dispositivo.</p>
+<div class="bgrp"><button type="button" class="bbtn pri" id="bExpJ">Exportar la copia (.json)</button><button type="button" class="bbtn" id="bImp">Restaurar una copia</button><button type="button" class="bbtn" id="bExpC">Exportar como hoja de cálculo (.csv)</button><input type="file" id="bFile" accept=".json,application/json" hidden></div>
+<div class="bdanger"><p>Atención</p><button type="button" class="bbtn warn" id="bClr">Borrar todo</button></div><p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Volver arriba</a></p></section>
+<section id="bib-doublons" hidden data-no-i18n><h2>Duplicados</h2><p id="bDup"></p><div class="bgrp"><button type="button" class="bbtn pri" id="bDupBtn" hidden>Quitar los duplicados (conservar un ejemplar)</button></div></section>
 <div id="bToast" role="status" aria-live="polite"></div>
 <dialog id="bDlg" data-no-i18n aria-labelledby="bDlgT"><form id="bForm" method="dialog"><h2 id="bDlgT" style="margin:0 0 .3rem;font-size:1.25rem">Modificar el match</h2>
 <label for="eN">Nombre</label><input id="eN" maxlength="80" autocomplete="off"><label for="eD">Fecha</label><input id="eD" type="date"><label for="eT">Tipo</label><select id="eT"></select><label for="eP">Lugar</label><input id="eP" maxlength="80"><label for="eC">Categoría</label><select id="eC"></select>
@@ -308,7 +312,7 @@ $('#nForm').addEventListener('submit',function(e){e.preventDefault();
   nClose();all();flash(fm(T.n_added,{n:h.name||T.unnamed}))});
 /* ----- doublons ----- */
 function dups(){var seen={},out=[];H.slice().sort(function(a,b){return a.saved-b.saved}).forEach(function(h){var s=sig(h);if(seen[s])out.push(h);else seen[s]=1});return out}
-function renderDup(){var d=dups();$('#bDup').textContent=d.length?fm(T.dupn,{n:d.length}):T.dup0;$('#bDupBtn').hidden=!d.length}
+function renderDup(){var d=dups();$('#bDup').textContent=d.length?fm(T.dupn,{n:d.length}):T.dup0;$('#bDupBtn').hidden=!d.length;var sd=$('#bib-doublons');if(sd)sd.hidden=!d.length;var sa=document.querySelector('.somm a[href="#bib-doublons"]');if(sa)sa.parentNode.hidden=!d.length}
 function renderFold(){var c={};H.forEach(function(h){var x=fid(h);c[x]=(c[x]||0)+1});var cur=FSEL;
   var card=function(id,name,n,tools){return '<div class="bfc'+(cur===id?' on':'')+'" data-f="'+id+'"><b>'+esc(name)+'</b><span class="bmeta">'+fm(T.fcount,{n:n||0})+'</span><div class="bact"><button type="button" class="bbtn pri" data-fa="see">'+esc(T.see)+'</button>'+(tools?'<button type="button" class="bbtn" data-fa="ren">'+esc(T.rename)+'</button><button type="button" class="bbtn warn" data-fa="del">'+esc(T.delf)+'</button>':'')+'</div></div>'};
   $('#bFold').innerHTML=fsorted().map(function(f){return card(f.id,f.name,c[f.id],true)}).join('')+(D.f.length?card('',T.f_none,c[''],false):'<p class="bmeta">'+esc(T.fempty)+'</p>')}

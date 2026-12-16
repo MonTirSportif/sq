@@ -114,6 +114,12 @@
 #bDlg .bbtn.pri,#fDlg .bbtn.pri,#nDlg .bbtn.pri{background:#14E5BF;border-color:#14E5BF;color:#0B2B26;font-weight:700}
 @media (max-width:560px){#bBar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px -16px 0;border-radius:0}#bBar .bn{grid-row:1;grid-column:1;align-self:center;margin:0}#bBar #bUnsel{grid-row:1;grid-column:2;justify-self:end;font-size:.9rem;padding:8px 12px}#bBar #bMove{grid-row:2;grid-column:1/3;width:100%}#bBar #bExpSel{grid-row:3;grid-column:1}#bBar #bDelSel{grid-row:3;grid-column:2}#bBar #bExpSel,#bBar #bDelSel{width:100%;justify-content:center;font-size:.9rem;padding:8px}}
 @media (max-width:560px){#bibliotheque-matchs .brow{grid-template-columns:var(--b-t) 1fr}#bibliotheque-matchs .btot{grid-column:2;text-align:left;padding-top:0}#bibliotheque-matchs .bact{grid-column:1/3}}
+#bibliotheque-matchs [hidden]{display:none!important}
+#bibliotheque-matchs .bhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 16px}
+#bibliotheque-matchs .bhead .bgrp{margin:0}#bibliotheque-matchs .bhead .bcloud{margin:0;flex:1 1 280px}
+#bibliotheque-matchs .bselall .bhint{margin-left:auto}
+#bibliotheque-matchs .bgrp .btnlink{display:inline-flex;align-items:center;min-height:var(--b-t);padding:0 8px}
+@media (min-width:900px){#bibliotheque-matchs .brow{grid-template-columns:var(--b-t) 1fr auto auto;align-items:center;padding:8px 16px 8px 4px}#bibliotheque-matchs .bname{padding-top:0}#bibliotheque-matchs .btot{grid-column:4;grid-row:1;padding-top:0;min-width:5ch}#bibliotheque-matchs .brow .bact{grid-column:3;grid-row:1;margin:0;flex-wrap:nowrap;align-items:center}#bibliotheque-matchs details.bmore>.bmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:15;min-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.15);background:var(--card)}}
 @media print{#bibliotheque-matchs .btool,#bibliotheque-matchs .bfilt,#bibliotheque-matchs .bchips,#bibliotheque-matchs .bselall,#bibliotheque-matchs .bact,#bibliotheque-matchs .bchk,#bBar,#bToast,#bib-sauvegarde,#bib-doublons,#bib-dossiers,#bibliotheque-matchs .bpen{display:none!important}#bibliotheque-matchs .brow{break-inside:avoid}}
 </style>
 </head>
@@ -126,29 +132,27 @@
 <div class="theme-head"><img class="th-illus" src="../img/illus/trophy-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← Back</a><div class="kicker">The SQ Air group · step 5 of 5</div><h1>My match library</h1>
 <p class="maj" style="font-size:.875rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-15">Updated 15 December 2026</time></p>
 <p class="lead">Find, name, sort and share all the matches and training sessions you bring in from the SQ target. They are kept on this device and, if you are signed in, in your SQ account.</p><nav class="gsq-steps" aria-label="The SQ Air group in five steps"><ol><li><a href="gerer-compte.html"><span>1</span>My account</a></li><li><a href="enregistrer-match.html"><span>2</span>The match sheet</a></li><li><a href="analyse-match.html"><span>3</span>Match analysis</a></li><li><a href="comparer-matchs.html"><span>4</span>Compare my matches</a></li><li><a href="bibliotheque-matchs.html" aria-current="page"><span>5</span>My library</a></li></ol></nav>
-<nav class="somm" aria-label="Contents"><p class="somm-t">Contents</p><ul><li><a href="#bib-liste">My matches</a></li><li><a href="#bib-dossiers">My folders</a></li><li><a href="#bib-doublons">Duplicates</a></li><li><a href="#bib-sauvegarde">Back up and restore</a></li><li><a href="#bib-compte">My SQ account</a></li></ul></nav></div>
+<nav class="somm" aria-label="Contents"><p class="somm-t">Contents</p><ul><li><a href="#bib-liste">My matches</a></li><li><a href="#bib-dossiers">My folders</a></li><li><a href="#bib-compte">My SQ account</a></li><li><a href="#bib-sauvegarde">Back up and restore</a></li><li hidden><a href="#bib-doublons">Duplicates</a></li></ul></nav></div>
 <section class="first" id="bib-liste" data-no-i18n><h2>My matches</h2>
+<div class="bhead"><div class="bgrp"><button type="button" class="bbtn pri" id="bNewM">+ New match</button></div><p class="bcloud" id="bCloudTop" hidden></p></div>
 <ul class="bstat" id="bSum" aria-label="Overview"></ul>
 <p class="bmeta" id="bRange"></p>
-<p class="bcloud" id="bCloudTop" hidden></p>
-<div class="bgrp"><button type="button" class="bbtn pri" id="bNewM">+ New match</button></div>
 <div class="bchips" id="bChips" role="group" aria-label="Folders"></div>
 <div class="btool"><label class="bfld grow" for="fQ">Search<input type="search" id="fQ" placeholder="Search a name, a place…" autocomplete="off"></label><label class="bfld" for="fO">Sort<select id="fO"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="best">Best scores first</option><option value="name">By name</option></select></label></div>
 <details class="bfilt" id="bFilt"><summary>Filter</summary><div class="btool"><label class="bfld" for="fD">Event<select id="fD"></select></label><label class="bfld" for="fT">Type<select id="fT"><option value="">Matches and training</option><option value="entrainement">Training</option><option value="match">Match</option></select></label><label class="bfld" for="fY">Year<select id="fY"></select></label></div></details>
-<div class="bselall"><label for="bAll"><input type="checkbox" id="bAll">Select all</label><span class="bmeta" id="bCount" aria-live="polite"></span></div>
-<p class="bmeta">Tap a match name to change it.</p>
+<div class="bselall"><label for="bAll"><input type="checkbox" id="bAll">Select all</label><span class="bmeta" id="bCount" aria-live="polite"></span><span class="bmeta bhint">Tap a match name to change it.</span></div>
 <div id="bList"></div>
 <div id="bBar" hidden role="region" aria-label="selected"><span class="bn" id="bBarN"></span><select class="bsel" id="bMove" aria-label="Move selection to…"></select><button type="button" class="bbtn" id="bExpSel">Export selection</button><button type="button" class="bbtn warn" id="bDelSel">Delete selection</button><button type="button" class="bbtn" id="bUnsel">Clear selection</button></div>
 <p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Back to top</a></p></section>
 <section id="bib-dossiers" data-no-i18n><h2>My folders</h2><p>A folder groups matches: a season, a championship, a build-up. A match goes into one folder.</p><p class="bmeta">Deleting a folder does not delete its matches: they go back to “No folder”.</p>
 <div class="bgrp"><button type="button" class="bbtn pri" id="bNewF">+ New folder</button></div><div class="bfold" id="bFold"></div></section>
-<section id="bib-doublons" data-no-i18n><h2>Duplicates</h2><p id="bDup"></p><div class="bgrp"><button type="button" class="bbtn pri" id="bDupBtn" hidden>Remove duplicates (keep one copy)</button></div></section>
-<section id="bib-sauvegarde" data-no-i18n><h2>Back up and restore</h2><p>The library is kept in this browser. Make a backup from time to time: it can be restored on any device.</p>
-<div class="bgrp"><button type="button" class="bbtn pri" id="bExpJ">Export the backup (.json)</button><button type="button" class="bbtn" id="bImp">Restore a backup</button><button type="button" class="bbtn" id="bExpC">Export as a spreadsheet (.csv)</button><input type="file" id="bFile" accept=".json,application/json" hidden></div>
-<div class="bdanger"><p>Careful</p><button type="button" class="bbtn warn" id="bClr">Delete everything</button></div></section>
 <section id="bib-compte" data-no-i18n><h2>My SQ account</h2><p>The library is kept on this device. When you are signed in to your SQ account, your matches and folders are also saved there automatically: you find them on your other devices, and a match added, edited or deleted on one is too on the others.</p><p>Your account results (list, export, deletion) are managed in “Manage your account”.</p><p class="bcloud" id="bCloud" hidden></p>
 <div class="bgrp"><button type="button" class="bbtn" id="bSyncNow" hidden>Sync now</button><a class="btn2 btnlink" href="gerer-compte.html">Manage your account →</a><a class="btn2 btnlink" href="enregistrer-match.html#my-matches">My matches and charts →</a> <a class="btn2 btnlink" href="comparer-matchs.html">Compare my matches →</a></div>
-<p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Back to top</a></p></section>
+</section>
+<section id="bib-sauvegarde" data-no-i18n><h2>Back up and restore</h2><p>The library is kept in this browser. Make a backup from time to time: it can be restored on any device.</p>
+<div class="bgrp"><button type="button" class="bbtn pri" id="bExpJ">Export the backup (.json)</button><button type="button" class="bbtn" id="bImp">Restore a backup</button><button type="button" class="bbtn" id="bExpC">Export as a spreadsheet (.csv)</button><input type="file" id="bFile" accept=".json,application/json" hidden></div>
+<div class="bdanger"><p>Careful</p><button type="button" class="bbtn warn" id="bClr">Delete everything</button></div><p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Back to top</a></p></section>
+<section id="bib-doublons" hidden data-no-i18n><h2>Duplicates</h2><p id="bDup"></p><div class="bgrp"><button type="button" class="bbtn pri" id="bDupBtn" hidden>Remove duplicates (keep one copy)</button></div></section>
 <div id="bToast" role="status" aria-live="polite"></div>
 <dialog id="bDlg" data-no-i18n aria-labelledby="bDlgT"><form id="bForm" method="dialog"><h2 id="bDlgT" style="margin:0 0 .3rem;font-size:1.25rem">Edit the match</h2>
 <label for="eN">Name</label><input id="eN" maxlength="80" autocomplete="off"><label for="eD">Date</label><input id="eD" type="date"><label for="eT">Type</label><select id="eT"></select><label for="eP">Place</label><input id="eP" maxlength="80"><label for="eC">Category</label><select id="eC"></select>
@@ -307,7 +311,7 @@ $('#nForm').addEventListener('submit',function(e){e.preventDefault();
   nClose();all();flash(fm(T.n_added,{n:h.name||T.unnamed}))});
 /* ----- doublons ----- */
 function dups(){var seen={},out=[];H.slice().sort(function(a,b){return a.saved-b.saved}).forEach(function(h){var s=sig(h);if(seen[s])out.push(h);else seen[s]=1});return out}
-function renderDup(){var d=dups();$('#bDup').textContent=d.length?fm(T.dupn,{n:d.length}):T.dup0;$('#bDupBtn').hidden=!d.length}
+function renderDup(){var d=dups();$('#bDup').textContent=d.length?fm(T.dupn,{n:d.length}):T.dup0;$('#bDupBtn').hidden=!d.length;var sd=$('#bib-doublons');if(sd)sd.hidden=!d.length;var sa=document.querySelector('.somm a[href="#bib-doublons"]');if(sa)sa.parentNode.hidden=!d.length}
 function renderFold(){var c={};H.forEach(function(h){var x=fid(h);c[x]=(c[x]||0)+1});var cur=FSEL;
   var card=function(id,name,n,tools){return '<div class="bfc'+(cur===id?' on':'')+'" data-f="'+id+'"><b>'+esc(name)+'</b><span class="bmeta">'+fm(T.fcount,{n:n||0})+'</span><div class="bact"><button type="button" class="bbtn pri" data-fa="see">'+esc(T.see)+'</button>'+(tools?'<button type="button" class="bbtn" data-fa="ren">'+esc(T.rename)+'</button><button type="button" class="bbtn warn" data-fa="del">'+esc(T.delf)+'</button>':'')+'</div></div>'};
   $('#bFold').innerHTML=fsorted().map(function(f){return card(f.id,f.name,c[f.id],true)}).join('')+(D.f.length?card('',T.f_none,c[''],false):'<p class="bmeta">'+esc(T.fempty)+'</p>')}
