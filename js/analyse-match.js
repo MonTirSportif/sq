@@ -163,7 +163,7 @@ function render() {
     !P.hit && [T('Somme des 10 et des 9'), bG.hi, T('{0} dix + {1} neuf', bG.n10, bG.n9) + ' · ' + T('{0} % des coups', Math.round(bG.hi / shots.length * 100))],
   ].concat(tz ? [] : timeT));
   if (tz) tz.innerHTML = tiles(timeT);
-  h += `<h3>${T('Par série')}</h3>` + tiles([
+  let hs = `<h3>${T('Par série')}</h3>` + tiles([
     [T('Moyenne des séries'), full.length ? virg(mean(tots), 1) : '–', T(full.length > 1 ? '{0} séries complètes' : '{0} série complète', full.length)],
     [T('Médiane des séries'), full.length ? virg(median(tots), 1) : '–'],
     [T('Écart type entre les séries'), f2(sdev(tots)), T('régularité d’une série à l’autre')],
@@ -172,10 +172,12 @@ function render() {
     best && [T('Écart meilleure – moins bonne'), virg(best.tot - worst.tot, dec ? 1 : 0)],
   ]);
   const serDur = s => { const t = s.shots.map(x => x.t).filter(Boolean); return t.length > 1 ? Math.max(...t) - Math.min(...t) : null; };
-  h += `<div class="an-tw"><table><thead><tr><th>${T('Série')}</th><th>${T('Score')}</th><th>${T('Moyenne')}</th><th>${T('Médiane')}</th><th>${T('Écart type')}</th><th>${T('Plus faible')}</th><th>${T('Meilleur')}</th><th>${T('Écart à la moy.')}</th>${P.hit ? '' : '<th>10</th><th>9</th><th>10 + 9</th>'}${P.hasT ? `<th>${T('Durée')}</th>` : ''}</tr></thead><tbody>` +
+  hs += `<div class="an-tw"><table><thead><tr><th>${T('Série')}</th><th>${T('Score')}</th><th>${T('Moyenne')}</th><th>${T('Médiane')}</th><th>${T('Écart type')}</th><th>${T('Plus faible')}</th><th>${T('Meilleur')}</th><th>${T('Écart à la moy.')}</th>${P.hit ? '' : '<th>10</th><th>9</th><th>10 + 9</th>'}${P.hasT ? `<th>${T('Durée')}</th>` : ''}</tr></thead><tbody>` +
     ser.map(s => { const v = s.shots.map(x => x.v), d = s.full && full.length ? s.tot - mean(tots) : null, bs = bands(s.shots, A);
       return `<tr class="${s === best ? 'best' : s === worst && best !== worst ? 'worst' : ''}"><td>${s.name}${s.ph ? ` <small>${esc(s.ph)}</small>` : ''}${s.full ? '' : ` <small>(${T('{0} coups', s.shots.length)})</small>`}</td><td class="b">${f(s.tot)}</td><td>${f2(mean(v))}</td><td>${virg(median(v), 1)}</td><td>${f2(sdev(v))}</td><td>${f(Math.min(...v))}</td><td>${f(Math.max(...v))}</td><td class="${d == null ? '' : d >= .05 ? 'pos' : d <= -.05 ? 'neg' : ''}">${d == null ? '–' : (d >= 0 ? '+' : '−') + virg(Math.abs(d), 1)}</td>${P.hit ? '' : `<td>${bs.n10}</td><td>${bs.n9}</td><td class="b">${bs.hi}</td>`}${P.hasT ? `<td>${dur(serDur(s))}</td>` : ''}</tr>`; }).join('') + '</tbody></table></div>';
-  $('an-score').innerHTML = h;
+  /* Le score global et le score par série : deux cartes (#an-score-ser), sinon à la suite */
+  const sb = $('an-score-ser');
+  if (sb) { $('an-score').innerHTML = h; sb.innerHTML = hs; } else $('an-score').innerHTML = h + hs;
 
   /* 2. Groupement */
   const gG = groupStats(shots);
