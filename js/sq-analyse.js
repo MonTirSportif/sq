@@ -12,15 +12,15 @@ const iv=p=>Math.floor(p.sd+1e-9);
 const virg=v=>String(v).replace('.',',');
 const sdev=a=>{if(!a||a.length<2)return null;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)*(y-m),0)/a.length)};
 const sdTxt=a=>{const s=sdev(a);return s==null?'':` · σ ${virg(s.toFixed(2))}`};
-function target(t,shots,view){
+function target(t,shots,view,gray){
   const R=view,s=[];
   s.push(`<svg viewBox="${-R} ${-R} ${2*R} ${2*R}" role="img" aria-label="Cible et impacts">`);
   s.push(`<rect x="${-R}" y="${-R}" width="${2*R}" height="${2*R}" fill="#fff"/>`);
   for(let k=1;k<=10;k++){const r=rad(t,k),black=k>=t.noirMin;
-    s.push(`<circle r="${r}" fill="${black?'#000':'#fff'}" stroke="${black?'#fff':'#000'}" stroke-width="${t.pas*0.025}"/>`)}
+    s.push(`<circle r="${r}" fill="${black?(gray?'#8a9099':'#000'):'#fff'}" stroke="${black?'#fff':(gray?'#8a9099':'#000')}" stroke-width="${t.pas*0.025}"/>`)}
   if(t.x)s.push(`<circle r="${t.x}" fill="none" stroke="#fff" stroke-width="${t.pas*0.025}"/>`);
   const fs=t.pas*0.42;
-  for(let k=1;k<=8;k++){const r1=rad(t,k),r2=rad(t,k+1),m=(r1+r2)/2;if(r1>R*1.05)continue;const col=k>=t.noirMin?'#fff':'#000';
+  for(let k=1;k<=8;k++){const r1=rad(t,k),r2=rad(t,k+1),m=(r1+r2)/2;if(r1>R*1.05)continue;const col=k>=t.noirMin?'#fff':(gray?'#8a9099':'#000');
     [[m,0],[-m,0],[0,m],[0,-m]].forEach(([x,y],i)=>{if((i<2&&Math.abs(x)<R)||(i>=2&&Math.abs(y)<R))s.push(`<text x="${x}" y="${y}" font-size="${fs}" fill="${col}" text-anchor="middle" dominant-baseline="central" font-family="Arial">${k}</text>`)})}
   const pr=2.25;
   shots.forEach(p=>{s.push(`<g><circle cx="${p.x}" cy="${p.y}" r="${pr}" fill="#2fd3b8" stroke="#fff" stroke-width="0.35"/><text x="${p.x}" y="${p.y}" font-size="${pr*0.95}" fill="#fff" font-weight="700" text-anchor="middle" dominant-baseline="central" font-family="Arial">${p.o}</text></g>`)});
@@ -62,7 +62,7 @@ function cibles(data,dec){
   groups.forEach((g,i)=>{
     const st=g.shots.reduce((a,p)=>a+val(p),0),sx=g.shots.filter(p=>p.x10).length,av=g.shots.reduce((a,p)=>a+p.sd,0)/g.shots.length;
     const vr=Math.min(rad(t,1)+1,Math.max(t.r10+t.pas*1.2,grpR(g.shots)+3.5));
-    h+=`<section class="sqa-card sqa-mini"><button type="button" class="sqa-zt" data-g="${i}" aria-label="Agrandir la cible : ${esc(g.name)}">${target(t,g.shots,vr)}</button><div class="sqa-mh"><span class="t">${g.name}</span><span class="v">${f(st)}</span><span class="m">${sx?sx+' ✱ · ':''}≈ ${virg(av.toFixed(2))}${g.shots.length>1?' · σ '+virg(sdev(g.shots.map(val)).toFixed(2)):''}</span></div></section>`;
+    h+=`<section class="sqa-card sqa-mini"><button type="button" class="sqa-zt" data-g="${i}" aria-label="Agrandir la cible : ${esc(g.name)}">${target(t,g.shots,vr,g.e)}</button><div class="sqa-mh"><span class="t">${g.name}</span><span class="v">${f(st)}</span><span class="m">${sx?sx+' ✱ · ':''}≈ ${virg(av.toFixed(2))}${g.shots.length>1?' · σ '+virg(sdev(g.shots.map(val)).toFixed(2)):''}</span></div></section>`;
   });
   return h+'</div><p class="sqa-note">✱ : 10 intérieur (mouche). σ : écart type, la dispersion des points autour de la moyenne (plus il est petit, plus le tir est régulier). Les flèches indiquent la direction de chaque impact par rapport au centre.</p>';
 }
@@ -77,7 +77,7 @@ function zoomHtml(){
   const st=sh.reduce((a,p)=>a+val(p),0),sx=sh.filter(p=>p.x10).length,av=sh.reduce((a,p)=>a+p.sd,0)/sh.length;
   const zb=(z,l)=>`<button type="button" data-zm="${z}" aria-pressed="${ZM===z}">${l}</button>`;
   const list=ZG==='top'?'':`<ul class="sqz-lst">${sh.map(p=>`<li><span class="n">#${p.o}</span><b>${virg(p.sd.toFixed(1))}</b>${arrow(p.x,p.y)}<span>${p.x10?'✱':''}</span></li>`).join('')}</ul>`;
-  return `<div class="sqz-box" role="dialog" aria-modal="true" aria-label="${esc(g.name)}"><div class="sqz-head"><div><b>${esc(g.name)}</b> · ${f(st)}${sx?' · '+sx+' ✱':''}<div class="sqz-sub">≈ ${virg(av.toFixed(2))} par coup${sh.length>1?' · σ '+virg(sdev(sh.map(val)).toFixed(2)):''}</div></div><button type="button" class="sqz-x" data-zclose aria-label="Fermer">✕</button></div><div class="sqz-t">${target(t,sh,R)}</div><div class="sqz-seg" role="group" aria-label="Zoom">${zb('groupe','Groupement')}${zb('noir','Zone noire')}${zb('cible','Cible entière')}</div>${list}</div>`;
+  return `<div class="sqz-box" role="dialog" aria-modal="true" aria-label="${esc(g.name)}"><div class="sqz-head"><div><b>${esc(g.name)}</b> · ${f(st)}${sx?' · '+sx+' ✱':''}<div class="sqz-sub">≈ ${virg(av.toFixed(2))} par coup${sh.length>1?' · σ '+virg(sdev(sh.map(val)).toFixed(2)):''}</div></div><button type="button" class="sqz-x" data-zclose aria-label="Fermer">✕</button></div><div class="sqz-t">${target(t,sh,R,g.e)}</div><div class="sqz-seg" role="group" aria-label="Zoom">${zb('groupe','Groupement')}${zb('noir','Zone noire')}${zb('cible','Cible entière')}</div>${list}</div>`;
 }
 function zoomOpen(g){ZG=g;ZM='groupe';ZBack=document.activeElement;let o=document.getElementById('sqz');
   if(!o){o=document.createElement('div');o.id='sqz';o.className='sqz';document.body.appendChild(o);
