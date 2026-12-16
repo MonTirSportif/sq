@@ -59,7 +59,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'enregistrer-match.html': ["Analyse des matchs SQ", 'groupe-utilisateurs.html'],
     'comparer-matchs.html': ["Comparer mes matchs", 'groupe-utilisateurs.html'],
     'bibliotheque-matchs.html': ["Ma bibliothèque de matchs", 'groupe-utilisateurs.html'],
-    'analyse-match.html': ["L’analyse du match", 'enregistrer-match.html'],
+    'analyse-match.html': ["L’analyse du match", 'groupe-utilisateurs.html'],
     'a-propos.html': ['À propos', 'index.html']
   };
   if (EN) T = {
@@ -85,7 +85,7 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     'enregistrer-match.html': ["SQ match analysis", 'groupe-utilisateurs.html'],
     'comparer-matchs.html': ["Compare my matches", 'groupe-utilisateurs.html'],
     'bibliotheque-matchs.html': ["My match library", 'groupe-utilisateurs.html'],
-    'analyse-match.html': ["Match analysis", 'enregistrer-match.html'],
+    'analyse-match.html': ["Match analysis", 'groupe-utilisateurs.html'],
     'a-propos.html': ['About', 'index.html']
   };
   if (window.MTS_ES && window.MTS_ESD) for (var _k in T) if (T[_k] && T[_k][0]) T[_k][0] = window.MTS_ESD(T[_k][0]);
@@ -960,5 +960,18 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
   if (document.getElementById('mts-hp-css')) return;
   var st = document.createElement('style'); st.id = 'mts-hp-css';
   st.textContent = 'main>.haut-page{max-width:1100px;margin-left:auto!important;margin-right:auto!important;padding:0 1rem;box-sizing:border-box}';
+  (document.head || document.documentElement).appendChild(st);
+})();
+
+/* MonTirSportif – Groupe SQ Air : barre des cinq étapes et liste des avantages */
+(function () {
+  if (document.getElementById('gsq-css')) return;
+  var st = document.createElement('style'); st.id = 'gsq-css';
+  st.textContent = '.gsq-steps{margin:1rem 0 .4rem}.gsq-steps ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}' +
+    '.gsq-steps a{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem .3rem .3rem;border:1px solid var(--line,#d5dbe3);border-radius:99px;background:var(--card,#fff);color:var(--txt,#1b2430);font-size:.85rem;font-weight:600;text-decoration:none}' +
+    '.gsq-steps a span{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:color-mix(in srgb,var(--acc,#e0601f) 14%,var(--card,#fff));color:var(--acc,#e0601f);font-size:.8rem}' +
+    '.gsq-steps a:hover{border-color:var(--acc,#e0601f)}.gsq-steps a[aria-current="page"]{background:var(--acc,#e0601f);border-color:var(--acc,#e0601f);color:#fff}.gsq-steps a[aria-current="page"] span{background:#fff}' +
+    '.gsq-plus{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}.gsq-plus li{padding:.9rem 1rem;border:1px solid var(--line,#d5dbe3);border-left:4px solid var(--acc,#e0601f);border-radius:12px;background:var(--card,#fff)}' +
+    '@media print{.gsq-steps{display:none}}';
   (document.head || document.documentElement).appendChild(st);
 })();
