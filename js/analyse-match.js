@@ -307,8 +307,22 @@ function extra(P) {
   if (full.length >= 2 && full.length % 2 === 0) {
     const half = full.length / 2, a = full.slice(0, half), b = full.slice(half), sa = sum(a.map(s => s.tot)), sb = sum(b.map(s => s.tot)), d = sb - sa;
     const lo = full.reduce((m, s) => s.tot < m.tot ? s : m);
-    h += `<h3>${T('Régularité')}</h3><p class="an-n" style="margin-top:0">` + T('Première moitié ({0} à {1}) : <b>{2}</b> · seconde moitié ({3} à {4}) : <b>{5}</b>, soit un écart de {6}.', a[0].name, a[a.length - 1].name, f(sa), b[0].name, b[b.length - 1].name, f(sb), `<b class="${d < 0 ? 'neg' : d > 0 ? 'pos' : ''}">${d > 0 ? '+' : d < 0 ? '−' : ''}${virg(Math.abs(d), dec ? 1 : 0)}</b>`) + ' ' +
+    h += `<h3>${T('Régularité dans le match')}</h3><p class="an-n" style="margin-top:0">` + T('Première moitié ({0} à {1}) : <b>{2}</b> · seconde moitié ({3} à {4}) : <b>{5}</b>, soit un écart de {6}.', a[0].name, a[a.length - 1].name, f(sa), b[0].name, b[b.length - 1].name, f(sb), `<b class="${d < 0 ? 'neg' : d > 0 ? 'pos' : ''}">${d > 0 ? '+' : d < 0 ? '−' : ''}${virg(Math.abs(d), dec ? 1 : 0)}</b>`) + ' ' +
       (Math.abs(d) < (dec ? 3 : 3) ? T('Match régulier d’une moitié à l’autre.') : d < 0 ? T('Baisse de régime en seconde partie de match (point bas : {0}).', lo.name) : T('Fin de match plus forte que le début.')) + '</p>';
+  }
+  /* Régularité dans les séries : début et fin de chaque série, écart type de la série */
+  const RS = ser.filter(s => s.shots.length >= 4).map(s => {
+    const v = s.shots.map(x => x.v), k = Math.floor(v.length / 2), m1 = mean(v.slice(0, k)), m2 = mean(v.slice(v.length - k));
+    return { s, m1, m2, d: m2 - m1, sd: sdev(v) };
+  });
+  if (RS.length) {
+    const dm = mean(RS.map(r => r.d)), sg = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${virg(Math.abs(v), 2)}`;
+    const reg = RS.reduce((m, r) => r.sd < m.sd ? r : m), irr = RS.reduce((m, r) => r.sd > m.sd ? r : m);
+    h += `<h3>${T('Régularité dans les séries')}</h3><p class="an-n" style="margin-top:0">${T('Moyenne par coup en début et en fin de chaque série (première et seconde moitié de la série), et écart type des coups de la série.')}</p>` +
+      `<div class="an-tw"><table class="an-sm"><thead><tr><th>${T('Série')}</th><th>${T('Début de série')}</th><th>${T('Fin de série')}</th><th>${T('Écart')}</th><th>${T('Écart type')}</th></tr></thead><tbody>` +
+      RS.map(r => `<tr><td>${r.s.name}</td><td>${virg(r.m1, 2)}</td><td>${virg(r.m2, 2)}</td><td class="b ${r.d < 0 ? 'neg' : r.d > 0 ? 'pos' : ''}">${sg(r.d)}</td><td>${virg(r.sd, 2)}</td></tr>`).join('') +
+      `</tbody></table></div><p class="an-n"><b>` + (Math.abs(dm) < 0.15 ? T('Séries régulières : pas de différence nette entre le début et la fin des séries.') : dm < 0 ? T('En moyenne, la fin de série est plus faible que le début ({0} point par coup).', sg(dm)) : T('En moyenne, la fin de série est meilleure que le début ({0} point par coup).', sg(dm))) + '</b>' +
+      (RS.length > 1 && reg !== irr ? ' ' + T('Série la plus régulière : {0} (écart type {1}) · la moins régulière : {2} ({3}).', reg.s.name, virg(reg.sd, 2), irr.s.name, virg(irr.sd, 2)) : '') + '</p>';
   }
   /* Répartition des impacts et bilan des séries : dans l'analyse spatiale (#an-zones), sinon sous le score */
   const zb = $('an-zones');

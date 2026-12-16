@@ -513,8 +513,7 @@ html.an-lock{overflow:hidden}
   <div class="msg" id="msg" aria-live="polite"></div>
 </div></div>
 <div class="an-part" id="analyse-du-score"><h2><span class="an-pn">1</span>L’analyse du score</h2><p>Tout ce qui concerne la valeur des points : total, moyennes, séries, régularité.</p><div class="fmx sqa-only" hidden style="margin-top:.5rem"><span class="an-n" style="margin:0 .5rem 0 0">Points SQ :</span><div class="sqa-seg" id="sqaMode" role="group" aria-label="Affichage des points SQ" hidden><button type="button" data-dec="1">Décimal</button><button type="button" data-dec="0">Point entier</button></div></div></div>
-<div class="card"><h3 class="an-h" id="le-score">Le score global</h3><p class="an-n" style="margin-top:0">Les statistiques de base sur tout le match, et les essais.</p><div id="an-score"></div><div id="ap-ess"></div></div> <div class="card"><h3 class="an-h" id="le-score-par-serie">Le score par série</h3><p class="an-n" style="margin-top:0">Les statistiques série par série et la régularité d’une moitié du match à l’autre.</p><div id="an-score-ser"></div><div id="an-score2"></div></div>
-<div class="card"><h3 class="an-h" id="les-chiffres-du-match">Les chiffres du match</h3><p class="an-n" style="margin-top:0">Total, moyenne, séries, impacts par cible et répartition des coups.</p><div id="stResume" class="fmx">
+<div class="card"><h3 class="an-h" id="le-score">Le score global</h3><p class="an-n" style="margin-top:0">Les statistiques de base sur tout le match, les essais, puis les chiffres du match : total, séries et impacts par cible.</p><div id="an-score"></div><div id="ap-ess"></div><style>#stResume svg.chart{display:block;width:100%;max-width:640px!important;height:auto}</style><h3 id="les-chiffres-du-match">Les chiffres du match</h3><div id="stResume" class="fmx">
       <div class="tiles">
         <div class="tile fm-hero"><div><b id="tTot">0</b><span id="tTotSub">points sur 0 coup</span></div></div>
         <div class="tile"><b id="tAvg">–</b><span>Moyenne par coup</span></div>
@@ -541,7 +540,8 @@ html.an-lock{overflow:hidden}
 
 
       <p class="muted sqa-hint" id="sqaHint" style="margin:0">Importez un match depuis une cible SQ : les cibles, les séries, la position des impacts et les temps de la SQ s’ajoutent dans les analyses ci-dessous.</p>
-    </div></div>
+    </div></div> <div class="card"><h3 class="an-h" id="le-score-par-serie">Le score par série</h3><p class="an-n" style="margin-top:0">Les statistiques série par série, puis la régularité dans le match et dans les séries.</p><div id="an-score-ser"></div><div id="an-score2"></div></div>
+
 <div class="card sqa-only" hidden><h3 class="an-h" id="les-series-sq">Les séries (cible SQ)</h3><p class="an-n" style="margin-top:0">Évolution des scores de série et score de chaque coup, série par série.</p><div class="fmx" id="sqSeries"></div></div>
 <div class="card"><h3 class="an-h" id="la-progression">La progression</h3><p class="an-n" style="margin-top:0">Le score de chaque série dans l’ordre du match.</p><div id="an-prog"></div></div>
 <div class="card"><h3 class="an-h" id="le-rang-dans-la-serie">Le rang dans la série</h3><p class="an-n" style="margin-top:0">La valeur moyenne du 1er coup de chaque série, du 2e, etc.</p><div id="ap-rank"></div></div>
@@ -590,7 +590,7 @@ html.an-lock{overflow:hidden}
 <script src="js/nav.js?v=20261216cmp" defer></script>
 <script src="js/search.js?v=20261207ptq14" data-base=""></script>
 <script src="js/listen.js?v=20261207pt"></script>
-<script src="js/vendor/supabase-2.120.0.js" defer></script><script src="js/analyse-i18n.js?v=20261216rep" defer></script><script src="js/analyse-match.js?v=20261216ser" defer></script>
+<script src="js/vendor/supabase-2.120.0.js" defer></script><script src="js/analyse-i18n.js?v=20261216reg" defer></script><script src="js/analyse-match.js?v=20261216reg" defer></script>
 <script src="js/sq-analyse.js?v=20261216fmx"></script>
 <script>
 (function(){
