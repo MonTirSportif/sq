@@ -22,8 +22,8 @@ let A = null;
 
 function load() {
   try { A = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { A = null; }
-  if (!A || !A.shots || !A.shots.length) { $('an-empty').hidden = false; $('an-app').hidden = true; return; }
-  $('an-empty').hidden = true; $('an-app').hidden = false;
+  if (!A || !A.shots || !A.shots.length) { $('an-empty').hidden = false; $('an-app').hidden = true; if ($('an-head')) $('an-head').hidden = true; return; }
+  $('an-empty').hidden = true; $('an-app').hidden = false; if ($('an-head')) $('an-head').hidden = false;
   render();
 }
 
