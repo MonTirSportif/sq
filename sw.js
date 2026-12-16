@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-16-mails';
+var VERSION = 'mts-sq-2026-12-16-mes-matchs';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -12,6 +12,7 @@ var PRECACHE = [
   "c-est-nouveau.html",
   "enregistrer-match.html",
   "comparer-matchs.html",
+  "mes-matchs.html",
   "bibliotheque-matchs.html",
   "js/sq-analyse.js",
   "analyse-match.html",
@@ -24,6 +25,7 @@ var PRECACHE = [
   "en/gerer-compte.html",
   "en/enregistrer-match.html",
   "en/comparer-matchs.html",
+  "en/mes-matchs.html",
   "en/bien-demarrer.html",
   "en/la-sq-air.html",
   "en/questions-frequentes.html",
@@ -32,6 +34,7 @@ var PRECACHE = [
   "de/gerer-compte.html",
   "de/enregistrer-match.html",
   "de/comparer-matchs.html",
+  "de/mes-matchs.html",
   "de/bien-demarrer.html",
   "de/la-sq-air.html",
   "de/questions-frequentes.html",
@@ -40,6 +43,7 @@ var PRECACHE = [
   "es/gerer-compte.html",
   "es/enregistrer-match.html",
   "es/comparer-matchs.html",
+  "es/mes-matchs.html",
   "es/bien-demarrer.html",
   "es/la-sq-air.html",
   "es/questions-frequentes.html",
@@ -48,6 +52,7 @@ var PRECACHE = [
   "it/gerer-compte.html",
   "it/enregistrer-match.html",
   "it/comparer-matchs.html",
+  "it/mes-matchs.html",
   "it/bien-demarrer.html",
   "it/la-sq-air.html",
   "it/questions-frequentes.html",
@@ -56,6 +61,7 @@ var PRECACHE = [
   "pt/gerer-compte.html",
   "pt/enregistrer-match.html",
   "pt/comparer-matchs.html",
+  "pt/mes-matchs.html",
   "pt/bien-demarrer.html",
   "pt/la-sq-air.html",
   "pt/questions-frequentes.html",
