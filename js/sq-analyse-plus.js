@@ -249,21 +249,28 @@ function temporal(D) {
   var sc1 = f(H1, function (s) { return s.v; }), sc2 = f(H2, function (s) { return s.v; }), d1 = f(H1, function (s) { return s.x != null ? Math.hypot(s.x, s.y) : null; }), d2 = f(H2, function (s) { return s.x != null ? Math.hypot(s.x, s.y) : null; }), g1 = f(H1, function (s) { return s.gap; }), g2 = f(H2, function (s) { return s.gap; });
   var diff = sc2 - sc1, thr = D.dec ? .08 : .1, msg = diff < -thr ? fm(T.fatigue, { d: '−' + nf(-diff, 2) }) : diff > thr ? fm(T.better2, { d: nf(diff, 2) }) : T.even;
   var row = function (lab, a, b, fmt) { return '<tr><th scope="row">' + esc(lab) + '</th><td>' + (a == null ? '–' : fmt(a)) + '</td><td>' + (b == null ? '–' : fmt(b)) + '</td></tr>'; };
-  h += '<h3 class="ap-t">' + esc(T.half) + '</h3><div class="ap-tab"><table><thead><tr><th></th><th scope="col">' + esc(T.first) + '</th><th scope="col">' + esc(T.second) + '</th></tr></thead><tbody>'
+  D._half = '<h3 class="ap-t">' + esc(T.half) + '</h3><div class="ap-tab"><table><thead><tr><th></th><th scope="col">' + esc(T.first) + '</th><th scope="col">' + esc(T.second) + '</th></tr></thead><tbody>'
     + row(T.h_score, sc1, sc2, function (v) { return nf(v, 2); }) + (d1 != null ? row(T.h_dist, d1, d2, function (v) { return nf(v, 1) + ' mm'; }) : '') + row(T.h_gap, g1, g2, dur) + '</tbody></table></div><p class="an-n"><b>' + esc(msg) + '</b></p>';
-  // rang dans la série
-  var rk = []; for (var q = 0; q < D.per; q++) rk.push(mean(D.shots.filter(function (s) { return s.r === q; }).map(function (s) { return s.v; })));
-  if (D.shots.length >= D.per * 2) {
-    var ok = rk.filter(function (v) { return v != null; }), lo = Math.min.apply(null, ok), hi2 = Math.max.apply(null, ok), base = Math.max(0, lo - (hi2 - lo || 1) * .6), W3 = 680, H3 = 200, bw3 = (W3 - 50) / D.per, y3 = function (v) { return 14 + (H3 - 40) * (1 - (v - base) / ((hi2 - base) || 1)); }, g3 = '';
-    rk.forEach(function (v, i) { if (v == null) return; g3 += '<rect x="' + (40 + i * bw3 + 4) + '" y="' + y3(v) + '" width="' + (bw3 - 8) + '" height="' + (H3 - 26 - y3(v)) + '" fill="' + (v === lo ? '#AEB9C6' : '#14E5BF') + '"/><text x="' + (40 + i * bw3 + bw3 / 2) + '" y="' + (y3(v) - 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + css('--txt', '#1c2430') + '">' + nf(v, 2) + '</text><text x="' + (40 + i * bw3 + bw3 / 2) + '" y="' + (H3 - 8) + '" text-anchor="middle" font-size="11" fill="' + css('--mut', '#5a6676') + '">' + (i + 1) + '</text>'; });
-    h += '<h3 class="ap-t">' + esc(T.rank) + '</h3>' + svg(W3, H3, g3, T.rank) + '<p class="ap-cap">' + esc(T.rank_h) + '</p><p class="an-n"><b>' + esc(fm(T.rank_lo, { k: rk.indexOf(lo) + 1, v: nf(lo, 2) })) + '</b></p>';
-  }
   // essais
   if (D.ess.length) {
     var first = D.shots.find(function (s) { return s.t != null; }), tEss = first ? first.t - D.ess[0].t : null, mEss = mean(D.ess.filter(function (e) { return !isNaN(e.v); }).map(function (e) { return D.dec ? e.v : Math.floor(e.v + 1e-9); })), m10 = mean(D.shots.slice(0, 10).map(function (s) { return s.v; }));
     h += '<h3 class="ap-t">' + esc(T.sight) + '</h3><div class="ap-cards ap-row">' + card(T.sight, esc(fm(T.sight_v, { n: D.ess.length })), esc(fm(T.sight_t, { t: dur(tEss) })), esc(fm(T.sight_m, { a: mEss == null ? '–' : nf(mEss, 2), b: nf(m10, 2) }))) + '</div>';
   }
   return h;
+}
+
+
+/* ---------- rang du coup dans la série (score) ---------- */
+function rankBlock(D) {
+  var r = '';
+  // rang dans la série
+  var rk = []; for (var q = 0; q < D.per; q++) rk.push(mean(D.shots.filter(function (s) { return s.r === q; }).map(function (s) { return s.v; })));
+  if (D.shots.length >= D.per * 2) {
+    var ok = rk.filter(function (v) { return v != null; }), lo = Math.min.apply(null, ok), hi2 = Math.max.apply(null, ok), base = Math.max(0, lo - (hi2 - lo || 1) * .6), W3 = 680, H3 = 200, bw3 = (W3 - 50) / D.per, y3 = function (v) { return 14 + (H3 - 40) * (1 - (v - base) / ((hi2 - base) || 1)); }, g3 = '';
+    rk.forEach(function (v, i) { if (v == null) return; g3 += '<rect x="' + (40 + i * bw3 + 4) + '" y="' + y3(v) + '" width="' + (bw3 - 8) + '" height="' + (H3 - 26 - y3(v)) + '" fill="' + (v === lo ? '#AEB9C6' : '#14E5BF') + '"/><text x="' + (40 + i * bw3 + bw3 / 2) + '" y="' + (y3(v) - 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + css('--txt', '#1c2430') + '">' + nf(v, 2) + '</text><text x="' + (40 + i * bw3 + bw3 / 2) + '" y="' + (H3 - 8) + '" text-anchor="middle" font-size="11" fill="' + css('--mut', '#5a6676') + '">' + (i + 1) + '</text>'; });
+    r += '<h3 class="ap-t">' + esc(T.rank) + '</h3>' + svg(W3, H3, g3, T.rank) + '<p class="ap-cap">' + esc(T.rank_h) + '</p><p class="an-n"><b>' + esc(fm(T.rank_lo, { k: rk.indexOf(lo) + 1, v: nf(lo, 2) })) + '</b></p>';
+  }
+  return r;
 }
 
 /* ---------- 8. autres repères ---------- */
@@ -287,13 +294,55 @@ function others(D) {
   return h;
 }
 
+/* ---------- analyse spatio-temporelle : le temps et la position des impacts ---------- */
+var STX = { fr: {
+  none: 'L’analyse spatio-temporelle demande une séance importée de la cible SQ, avec les positions des impacts et les heures des coups.',
+  sc: 'Temps avant le coup et distance au centre', sc_h: 'Chaque point est un coup : à droite les coups longs à partir, en haut les coups loin du centre. Couleur selon la valeur du coup.',
+  grp: 'Groupement selon le rythme', grp_h: 'Les coups classés en trois groupes selon le temps qui les précède : distance moyenne au centre et position du point moyen de chaque groupe.',
+  dist_v: '{d} mm', dist_s: 'du centre en moyenne · {n} coups', pt: 'point moyen à {d} mm vers {dir}', pt0: 'point moyen centré',
+  best: 'Le groupement est le plus serré pour les coups {w}.',
+  corr: 'Lien entre temps et distance au centre', c_none: 'pratiquement aucun lien : le temps pris ne change pas la précision', c_pos: 'les coups pris plus longtemps partent plutôt plus loin du centre', c_neg: 'les coups pris plus longtemps sont plutôt plus près du centre',
+  norank: 'Le rang dans la série apparaît à partir de deux séries complètes.', nohalf: 'La comparaison début / fin de match demande une séance importée de la cible SQ (heures des coups).' } };
+var TS = STX[LANG] || STX.fr;
+function dirOf(x, y) { var a = (Math.atan2(x, y) * 180 / Math.PI + 360) % 360; return T.dirs[Math.round(a / 45) % 8]; }
+function spatioTemp(D) {
+  var S = D.shots.filter(function (s) { return s.gap != null && s.x != null; });
+  if (!D.hasPos || !D.hasTime || S.length < 6) return '<p class="an-n">' + esc(TS.none) + '</p>';
+  var h = '', dst = function (s) { return Math.hypot(s.x, s.y); }, gaps = S.map(function (s) { return s.gap; }), med = median(gaps);
+  var hi = function (s) { return D.hit ? s.v >= 1 : s.v >= 10; }, midf = function (s) { return !D.hit && Math.floor(s.v + 1e-9) === 9; };
+  // nuage temps / distance
+  var W = 680, H = 240, Lm = 62, R = 14, Tp = 14, B = 30, mxg = Math.min(Math.max.apply(null, gaps), med * 4) * 1.08, mxd = Math.max.apply(null, S.map(dst)) * 1.1 || 1;
+  var X = function (v) { return Lm + (W - Lm - R) * Math.min(v, mxg) / mxg; }, Y = function (v) { return Tp + (H - Tp - B) * (1 - v / mxd); }, g = '', ln = css('--line', '#ccd'), mu = css('--mut', '#5a6676');
+  [0, mxd / 2, mxd / 1.1].forEach(function (v) { g += '<line x1="' + Lm + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + ln + '"/><text x="' + (Lm - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" fill="' + mu + '">' + nf(v, 1) + ' ' + T.mm + '</text>'; });
+  [0, mxg / 2, mxg / 1.08].forEach(function (v) { g += '<text x="' + X(v) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="' + mu + '">' + esc(dur(v)) + '</text>'; });
+  g += '<line x1="' + X(med) + '" x2="' + X(med) + '" y1="' + Tp + '" y2="' + (H - B) + '" stroke="' + css('--txt', '#1c2430') + '" stroke-width="1.5" stroke-dasharray="6 5"/><text x="' + (X(med) + 4) + '" y="' + (Tp + 10) + '" font-size="11" fill="' + css('--txt', '#1c2430') + '">' + esc(fm(T.med, { t: dur(med) })) + '</text>';
+  S.forEach(function (s) { g += '<circle cx="' + X(s.gap) + '" cy="' + Y(dst(s)) + '" r="4" fill="' + (hi(s) ? '#08705F' : midf(s) ? '#14E5BF' : '#AEB9C6') + '" stroke="' + css('--card', '#fff') + '"/>'; });
+  h += '<h3 class="ap-t">' + esc(TS.sc) + '</h3>' + svg(W, H, g, TS.sc) + '<ul class="ap-leg"><li><i style="background:#08705F"></i>' + esc(T.c_hi) + '</li><li><i style="background:#14E5BF"></i>' + esc(T.c_mid) + '</li><li><i style="background:#AEB9C6"></i>' + esc(T.c_lo) + '</li></ul><p class="ap-cap">' + esc(TS.sc_h) + '</p>';
+  // trois groupes de rythme
+  var srt = S.slice().sort(function (a, b) { return a.gap - b.gap; }), t1 = Math.floor(srt.length / 3), grp = [srt.slice(0, t1), srt.slice(t1, srt.length - t1), srt.slice(srt.length - t1)];
+  var md = grp.map(function (a) { return a.length ? mean(a.map(dst)) : null; }), ok = md.filter(function (v) { return v != null; }), best = md.indexOf(Math.min.apply(null, ok));
+  var lab = [T.fast, T.mid, T.slow], cards = '';
+  grp.forEach(function (a, i) { if (!a.length) return; var px = mean(a.map(function (s) { return s.x; })), py = mean(a.map(function (s) { return s.y; })), off = Math.hypot(px, py);
+    cards += card(lab[i], esc(fm(TS.dist_v, { d: nf(md[i], 1) })), esc(fm(TS.dist_s, { n: a.length })), esc(off < 1 ? TS.pt0 : fm(TS.pt, { d: nf(off, 1), dir: dirOf(px, py) })), i === best ? 'good' : ''); });
+  var r = pearson(S.map(function (s) { return s.gap; }), S.map(dst)), ar = Math.abs(r || 0);
+  cards += card(TS.corr, fm(T.corr_v, { r: r == null ? '–' : nf(r, 2) }), esc(ar < .15 ? TS.c_none : r > 0 ? TS.c_pos : TS.c_neg), esc(ar < .15 ? '' : ar < .35 ? T.weak : ar < .6 ? T.modr : T.strong));
+  h += '<h3 class="ap-t">' + esc(TS.grp) + '</h3><p class="ap-cap">' + esc(TS.grp_h) + '</p><div class="ap-cards ap-row">' + cards + '</div><p class="an-n"><b>' + esc(fm(TS.best, { w: [T.w_fast, T.w_mid, T.w_slow][best] })) + '</b></p>';
+  return h;
+}
+
 function render() {
   var A = null; try { A = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   var a = $('ap-spat'), b = $('ap-temp'), c = $('ap-autres'); if (!a || !b || !c) return;
-  if (!A || !A.shots || !A.shots.length) { a.innerHTML = b.innerHTML = c.innerHTML = ''; return; }
+  if (!A || !A.shots || !A.shots.length) { a.innerHTML = b.innerHTML = c.innerHTML = ''; ['ap-half', 'ap-rank', 'ap-st'].forEach(function (k) { var e = $(k); if (e) e.innerHTML = ''; }); return; }
   var D = prep(A);
   try { a.innerHTML = spatial(D); } catch (e) { a.innerHTML = ''; console.error(e); }
+  D._half = '';
   try { b.innerHTML = temporal(D); } catch (e) { b.innerHTML = ''; console.error(e); }
+  var hf = $('ap-half'), rb = $('ap-rank'), st = $('ap-st'), rh = '';
+  try { rh = rankBlock(D); } catch (e) { console.error(e); }
+  if (hf) hf.innerHTML = D._half || '<p class="an-n">' + esc(TS.nohalf) + '</p>'; else b.innerHTML += D._half;
+  if (rb) rb.innerHTML = rh || '<p class="an-n">' + esc(TS.norank) + '</p>'; else b.innerHTML += rh;
+  if (st) { try { st.innerHTML = spatioTemp(D); } catch (e) { st.innerHTML = ''; console.error(e); } }
   try { c.innerHTML = others(D); } catch (e) { c.innerHTML = ''; console.error(e); }
 }
 window.addEventListener('storage', function (e) { if (e.key === KEY) render(); });

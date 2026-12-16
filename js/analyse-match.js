@@ -147,6 +147,10 @@ function render() {
   const tMatch = P.hasT ? Math.max(...tAll) - Math.min(...tAll) : null;
   const tTot = P.hasT && tEss.length ? Math.max(...tAll, ...tEss) - Math.min(...tAll, ...tEss) : null;
   const best = full.length ? full.reduce((a, s) => s.tot > a.tot ? s : a) : null, worst = full.length ? full.reduce((a, s) => s.tot < a.tot ? s : a) : null;
+  const tz = $('an-time0'), timeT = [
+    [T('Temps du match'), P.hasT ? dur(tMatch) : '–', P.hasT ? (tTot ? T('{0} avec les essais', dur(tTot)) : T('du 1er au dernier coup')) : T('import SQ nécessaire')],
+    P.hasT && [T('Temps moyen par coup'), dur(tMatch / Math.max(1, tAll.length - 1)), T('entre deux coups')],
+  ];
   let h = `<h3>${T('Globalement')}</h3>` + tiles([
     [T('Score'), `${f(tot)}<small> / ${f(A.max * nShots)}</small>`, P.hasT || shots.length < nShots ? (shots.length < nShots ? T('{0} coups sur {1}', shots.length, nShots) : '') : ''],
     totDec != null && [T('Total décimal (SQ)'), virg(totDec, 1)],
@@ -157,9 +161,8 @@ function render() {
     !P.hit && [T('Nombre de 10'), bG.n10, A.mouche || bG.x ? T(bG.x > 1 ? 'dont {0} mouches' : 'dont {0} mouche', bG.x) : ''],
     !P.hit && [T('Nombre de 9'), bG.n9],
     !P.hit && [T('Somme des 10 et des 9'), bG.hi, T('{0} dix + {1} neuf', bG.n10, bG.n9) + ' · ' + T('{0} % des coups', Math.round(bG.hi / shots.length * 100))],
-    [T('Temps du match'), P.hasT ? dur(tMatch) : '–', P.hasT ? (tTot ? T('{0} avec les essais', dur(tTot)) : T('du 1er au dernier coup')) : T('import SQ nécessaire')],
-    P.hasT && [T('Temps moyen par coup'), dur(tMatch / Math.max(1, tAll.length - 1)), T('entre deux coups')],
-  ]);
+  ].concat(tz ? [] : timeT));
+  if (tz) tz.innerHTML = tiles(timeT);
   h += `<h3>${T('Par série')}</h3>` + tiles([
     [T('Moyenne des séries'), full.length ? virg(mean(tots), 1) : '–', T(full.length > 1 ? '{0} séries complètes' : '{0} série complète', full.length)],
     [T('Médiane des séries'), full.length ? virg(median(tots), 1) : '–'],
