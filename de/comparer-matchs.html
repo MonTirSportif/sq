@@ -85,8 +85,7 @@
 <nav class="somm" aria-label="Inhalt"><p class="somm-t">Inhalt</p><ul><li><a href="#cmp-ref">Der zu vergleichende Wettkampf</a></li><li><a href="#cmp-avec">Vergleichen mit</a></li><li><a href="#cmp-resume">Auf einen Blick</a></li><li><a href="#cmp-series">Ringe pro Serie</a></li><li><a href="#cmp-repartition">Verteilung der Schüsse</a></li><li><a href="#cmp-temps">Zeit pro Serie</a></li><li><a href="#cmp-tableau">Alle verglichenen Wettkämpfe</a></li></ul></nav></div>
 <div id="cNone" hidden data-no-i18n><section class="first"><p class="cnote">Für einen Vergleich brauchen Sie mindestens zwei Wettkämpfe derselben Disziplin in Ihrer Bibliothek.</p><div class="cgrp"><a class="btn2 btnlink" href="enregistrer-match.html">Einen Wettkampf übernehmen →</a><a class="btn2 btnlink" href="bibliotheque-matchs.html">Meine Wettkampfbibliothek →</a></div></section></div>
 <div id="cBody" data-no-i18n>
-<section class="first" id="cmp-ref"><h2>Der zu vergleichende Wettkampf</h2><label class="cfld" for="cRef">Wettkampf<select id="cRef"></select></label>
-<div class="cgrp"><button type="button" class="cbtn pri" id="cAna">Diesen Wettkampf auswerten →</button><a class="btn2 btnlink" href="bibliotheque-matchs.html">Meine Wettkampfbibliothek →</a></div></section>
+<section class="first" id="cmp-ref"><h2>Der zu vergleichende Wettkampf</h2><label class="cfld" for="cRef">Wettkampf<select id="cRef"></select></label></section>
 <section id="cmp-avec"><h2>Vergleichen mit</h2><fieldset id="cModes"><legend class="cmeta" id="cN" style="margin-bottom:8px"></legend><div class="cmode">
 <label><input type="radio" name="cm" value="all" checked>Alle Wettkämpfe derselben Disziplin</label><label><input type="radio" name="cm" value="last">Die letzten 5 derselben Disziplin</label><label id="cModeFol"><input type="radio" name="cm" value="fol">Ein Ordner</label><label><input type="radio" name="cm" value="pick">Wettkämpfe auswählen</label></div></fieldset>
 <label class="cfld" id="cFolF" for="cFol" style="margin-top:8px">Ordner<select id="cFol"></select></label>
@@ -213,7 +212,7 @@ function render(){
   $('#cNone').hidden=can;$('#cBody').hidden=!can;if(!can)return;
   if(!REF||H.indexOf(REF)<0){var keep=REF&&REF.saved;REF=(keep&&H.find(function(h){return h.saved===keep}))||pickRef()}
   fillRef();fillPick();
-  $('#cAna').hidden=!(REF.shots||[]).length;
+  if($('#cAna'))$('#cAna').hidden=!(REF.shots||[]).length;
   var O=others(),Rs=stats(REF),Os=O.map(stats);
   $('#cN').textContent=fm(T.n_cmp,{n:O.length});
   $('#cRes').hidden=!O.length;$('#cNothing').hidden=!!O.length;if(!O.length)return;
@@ -239,7 +238,7 @@ $('#cModes').addEventListener('change',function(e){if(e.target.name==='cm'){MODE
 $('#cFol').addEventListener('change',function(e){FOL=e.target.value;if(MODE!=='fol'){MODE='fol';$('#cModes input[value=fol]').checked=true}render()});
 $('#cPick').addEventListener('change',function(e){var id=e.target.dataset.p;if(!id)return;if(e.target.checked)PICK[id]=1;else delete PICK[id];render()});
 $('#cTab').addEventListener('click',function(e){var b=e.target.closest('[data-ref]');if(b){setRef(b.dataset.ref);document.getElementById('cmp-ref').scrollIntoView({behavior:'smooth',block:'start'})}});
-$('#cAna').addEventListener('click',function(){if(!REF)return;var h=REF,M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,type:h.type||'entrainement',place:h.place,goal:h.goal,shots:(h.shots||[]).map(function(s){return Object.assign({},s)}),sample:false,from:h.saved};if(h.sqv){M.sqv=h.sqv;try{localStorage.setItem('mts-sq-view',JSON.stringify(h.sqv))}catch(e){}}try{localStorage.setItem('mts-solo-cur',JSON.stringify(M))}catch(e){}location.href='analyse-match.html'});
+if($('#cAna'))$('#cAna').addEventListener('click',function(){if(!REF)return;var h=REF,M={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,type:h.type||'entrainement',place:h.place,goal:h.goal,shots:(h.shots||[]).map(function(s){return Object.assign({},s)}),sample:false,from:h.saved};if(h.sqv){M.sqv=h.sqv;try{localStorage.setItem('mts-sq-view',JSON.stringify(h.sqv))}catch(e){}}try{localStorage.setItem('mts-solo-cur',JSON.stringify(M))}catch(e){}location.href='analyse-match.html'});
 window.addEventListener('mts-bib-synced',render);
 window.addEventListener('storage',function(e){if(e.key==='mts-solo-hist'||e.key==='mts-sq-dossiers')render()});
 render();
