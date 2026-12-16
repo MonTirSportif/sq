@@ -241,6 +241,27 @@ function lineShots(D, vals, unit, d, slope, idx) {
 }
 
 /* ---------- 7. temporel ---------- */
+var PS = {
+  fr: ['Globalement', 'Par série', 'Série', 'Score', 'Temps moyen avant le coup', 'Plus court', 'Plus long', 'Moyenne des coups rapides', 'Moyenne des coups lents', 'Rapides / lents : moins / plus de {t} avant le coup (temps médian du match).'],
+  en: ['Overall', 'By series', 'Series', 'Score', 'Average time before the shot', 'Shortest', 'Longest', 'Average of quick shots', 'Average of slow shots', 'Quick / slow: less / more than {t} before the shot (median time of the match).'],
+  es: ['Globalmente', 'Por serie', 'Serie', 'Puntuación', 'Tiempo medio antes del disparo', 'Más corto', 'Más largo', 'Media de los disparos rápidos', 'Media de los disparos lentos', 'Rápidos / lentos: menos / más de {t} antes del disparo (tiempo mediano del match).'],
+  de: ['Insgesamt', 'Pro Serie', 'Serie', 'Ergebnis', 'Mittlere Zeit vor dem Schuss', 'Kürzeste', 'Längste', 'Mittel der schnellen Schüsse', 'Mittel der langsamen Schüsse', 'Schnell / langsam: weniger / mehr als {t} vor dem Schuss (Median des Wettkampfs).'],
+  it: ['Nel complesso', 'Per serie', 'Serie', 'Punteggio', 'Tempo medio prima del colpo', 'Più breve', 'Più lungo', 'Media dei colpi rapidi', 'Media dei colpi lenti', 'Rapidi / lenti: meno / più di {t} prima del colpo (tempo mediano della gara).'],
+  pt: ['Globalmente', 'Por série', 'Série', 'Pontuação', 'Tempo médio antes do tiro', 'Mais curto', 'Mais longo', 'Média dos tiros rápidos', 'Média dos tiros lentos', 'Rápidos / lentos: menos / mais de {t} antes do tiro (tempo mediano da prova).']
+};
+var TP = PS[LANG] || PS.fr;
+function paceBySeries(D, med) {
+  var rows = '', nS = Math.ceil(D.shots.length / D.per), fv = function (v) { return v == null ? '–' : nf(v, 2); };
+  for (var k = 0; k < nS; k++) {
+    var sh = D.shots.filter(function (s) { return s.ser === k; }), G = sh.filter(function (s) { return s.gap != null; });
+    if (!sh.length) continue;
+    var gp = G.map(function (s) { return s.gap; }), q = G.filter(function (s) { return s.gap <= med; }), l = G.filter(function (s) { return s.gap > med; });
+    var sc = sh.reduce(function (a, s) { return a + s.v; }, 0);
+    rows += '<tr><th scope="row">S' + (k + 1) + '</th><td>' + nf(sc, D.dec ? 1 : 0) + '</td><td>' + (gp.length ? dur(mean(gp)) : '–') + '</td><td>' + (gp.length ? dur(Math.min.apply(null, gp)) : '–') + '</td><td>' + (gp.length ? dur(Math.max.apply(null, gp)) : '–') + '</td><td>' + fv(q.length ? mean(q.map(function (s) { return s.v; })) : null) + '</td><td>' + fv(l.length ? mean(l.map(function (s) { return s.v; })) : null) + '</td></tr>';
+  }
+  if (!rows) return '';
+  return '<h3>' + esc(TP[1]) + '</h3><div class="ap-tab" style="overflow-x:auto"><table style="max-width:none"><thead><tr><th scope="col">' + esc(TP[2]) + '</th><th scope="col">' + esc(TP[3]) + '</th><th scope="col">' + esc(TP[4]) + '</th><th scope="col">' + esc(TP[5]) + '</th><th scope="col">' + esc(TP[6]) + '</th><th scope="col">' + esc(TP[7]) + '</th><th scope="col">' + esc(TP[8]) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="ap-cap">' + esc(fm(TP[9], { t: dur(med) })) + '</p>';
+}
 function temporal(D) {
   if (!D.hasTime) return '<p class="an-n">' + esc(T.notime) + '</p>';
   var S = D.shots.filter(function (s) { return s.gap != null; }), h = '', gaps = S.map(function (s) { return s.gap; }), med = median(gaps);
@@ -253,6 +274,7 @@ function temporal(D) {
     g += '<rect x="' + (Lm + i * bw + 1) + '" y="' + y(s.gap) + '" width="' + Math.max(1, bw - 2) + '" height="' + (H - B - y(s.gap)) + '" fill="' + c + '"/>' + (s.gap > mx ? '<text x="' + (Lm + i * bw + bw / 2) + '" y="' + (Tp + 10) + '" text-anchor="middle" font-size="10" fill="' + mu + '">↑</text>' : ''); });
   for (var k = 0; k * D.per < n; k++) g += '<text x="' + (Lm + (k * D.per + D.per / 2) * bw) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="' + mu + '">S' + (k + 1) + '</text>';
   g += '<line x1="' + Lm + '" x2="' + (W - R) + '" y1="' + y(med) + '" y2="' + y(med) + '" stroke="' + css('--txt', '#1c2430') + '" stroke-width="1.5" stroke-dasharray="6 5"/><text x="' + (W - R) + '" y="' + (y(med) - 4) + '" text-anchor="end" font-size="11" fill="' + css('--txt', '#1c2430') + '">' + esc(fm(T.med, { t: dur(med) })) + '</text>';
+  h += '<h3>' + esc(TP[0]) + '</h3>';
   h += '<h3 class="ap-t">' + esc(T.gap) + '</h3>' + svg(W, H, g, T.gap) + '<ul class="ap-leg"><li><i style="background:#08705F"></i>' + esc(T.c_hi) + '</li><li><i style="background:#14E5BF"></i>' + esc(T.c_mid) + '</li><li><i style="background:#AEB9C6"></i>' + esc(T.c_lo) + '</li></ul><p class="ap-cap">' + esc(T.gap_h) + '</p>';
   // rythme
   var srt = S.slice().sort(function (a, b) { return a.gap - b.gap; }), t1 = Math.floor(srt.length / 3), grp = [srt.slice(0, t1), srt.slice(t1, srt.length - t1), srt.slice(srt.length - t1)];
@@ -264,6 +286,7 @@ function temporal(D) {
   var r = pearson(S.map(function (s) { return s.gap; }), S.map(function (s) { return s.v; })), ar = Math.abs(r || 0);
   cards += card(T.corr, fm(T.corr_v, { r: r == null ? '–' : nf(r, 2) }), esc(ar < .15 ? T.c_none : r > 0 ? T.c_pos : T.c_neg), esc(ar < .15 ? '' : ar < .35 ? T.weak : ar < .6 ? T.modr : T.strong));
   h += '<h3 class="ap-t">' + esc(T.pace) + '</h3><p class="ap-cap">' + esc(T.pace_h) + '</p><div class="ap-cards ap-row">' + cards + '</div><p class="an-n"><b>' + esc(fm(T.pace_best, { w: [T.w_fast, T.w_mid, T.w_slow][best] })) + '</b></p>';
+  h += paceBySeries(D, med);
   // moitiés
   var half = Math.floor(D.shots.length / 2), H1 = D.shots.slice(0, half), H2 = D.shots.slice(half);
   var f = function (a, k) { var v = a.map(k).filter(function (x) { return x != null; }); return v.length ? mean(v) : null; };
