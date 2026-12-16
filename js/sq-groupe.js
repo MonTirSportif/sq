@@ -196,7 +196,7 @@
   document.head.appendChild(st);
 
   var st2 = document.createElement('style');
-  st2.textContent = '.sqg-keep{display:flex;gap:.55rem;align-items:flex-start;flex-basis:100%;margin-top:.2rem;font-size:.92rem;cursor:pointer}.sqg-keep input{width:1.15rem;height:1.15rem;margin-top:.15rem;accent-color:var(--acc);flex:none}.sqg-keep small{display:block;color:var(--mut);font-size:.8rem}.sqg-off{background:#fff4e0;border:1px solid #f0c674;border-radius:12px;padding:.6rem .9rem;margin:-.4rem 0 1rem;font-weight:600}.sqg-pend{color:#b26a00;font-size:.8rem;font-weight:600}' + '#sqg-app{max-width:1100px;margin:1.2rem auto 0;padding:0 1rem;box-sizing:border-box}.sqg-f{align-items:end}.sqg-chk input,.sqg-prefs input{accent-color:var(--acc)}.sqg-acct{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--card));border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1rem}' +
+  st2.textContent = '.sqg-keep{display:flex;gap:.55rem;align-items:flex-start;flex-basis:100%;margin-top:.2rem;font-size:.92rem;cursor:pointer}.sqg-keep input{width:1.15rem;height:1.15rem;margin-top:.15rem;accent-color:var(--acc);flex:none}.sqg-keep small{display:block;color:var(--mut);font-size:.8rem}.sqg-off{background:#fff4e0;border:1px solid #f0c674;border-radius:12px;padding:.6rem .9rem;margin:-.4rem 0 1rem;font-weight:600}.sqg-pend{color:#b26a00;font-size:.8rem;font-weight:600}' + '#sqg-app{max-width:1100px;margin:1.2rem auto 0;padding:0 1rem;box-sizing:border-box}#enregistrer #sqg-app{max-width:none;margin:0 0 1rem;padding:0}#enregistrer #sqg-auto{margin:0 0 .5rem}.sqg-etat-ok{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20;border-radius:12px;padding:.6rem .9rem;margin:0;font-weight:600}.sqg-etat-ok span{flex:1;min-width:14rem}.sqg-etat-ok small{font-weight:400;color:#2e7d32}.sqg-etat-ok a{white-space:nowrap}.sqg-etat-in{margin:0;max-width:none!important;width:auto}.sqg-etat-in p{margin:0 0 .6rem}.sqg-f{align-items:end}.sqg-chk input,.sqg-prefs input{accent-color:var(--acc)}.sqg-acct{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--card));border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1rem}' +
     '.sqg-av{width:3.2rem;height:3.2rem;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:1.4rem;font-weight:700;flex:none;text-transform:uppercase}' +
     '.sqg-acct-t{flex:1;min-width:12rem}.sqg-acct-t b{display:block;font-size:1.15rem;line-height:1.25}.sqg-acct-t small{display:block;color:var(--mut);font-size:.85rem;overflow-wrap:anywhere}' +
     '.sqg-badge{display:inline-block;margin-top:.3rem;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.15rem .55rem;border-radius:99px;background:#e6f4ea;color:#2e7d32}.sqg-badge.todo{background:#fff4e5;color:#a15c00}' +
@@ -220,8 +220,17 @@
     if (window.MTS_SQG_STATUS) window.MTS_SQG_STATUS();
   }
 
+  function ETAT() {
+    var T = { fr: { ok: 'Vos matchs s’enregistrent automatiquement dans votre compte SQ Air.', acct: 'Mon compte', in: 'Connectez-vous pour garder vos matchs dans votre compte SQ Air : indiquez votre adresse mail, vous recevrez un lien de connexion.' },
+      en: { ok: 'Your matches are saved automatically to your SQ Air account.', acct: 'My account', in: 'Log in to keep your matches in your SQ Air account: enter your email address and you will receive a login link.' },
+      de: { ok: 'Ihre Wettkämpfe werden automatisch in Ihrem SQ-Air-Konto gespeichert.', acct: 'Mein Konto', in: 'Melden Sie sich an, um Ihre Wettkämpfe in Ihrem SQ-Air-Konto zu behalten: Geben Sie Ihre E-Mail-Adresse ein, Sie erhalten einen Anmeldelink.' },
+      es: { ok: 'Sus matches se guardan automáticamente en su cuenta SQ Air.', acct: 'Mi cuenta', in: 'Inicie sesión para conservar sus matches en su cuenta SQ Air: indique su correo y recibirá un enlace de conexión.' },
+      it: { ok: 'Le tue gare vengono salvate automaticamente nel tuo account SQ Air.', acct: 'Il mio account', in: 'Accedi per conservare le tue gare nel tuo account SQ Air: indica il tuo indirizzo email e riceverai un link di accesso.' },
+      pt: { ok: 'As suas provas são guardadas automaticamente na sua conta SQ Air.', acct: 'A minha conta', in: 'Inicie sessão para guardar as suas provas na sua conta SQ Air: indique o seu e-mail e receberá uma ligação de acesso.' } };
+    return T[LANG] || T.fr;
+  }
   function viewLogin() {
-    render('<div class="sqg-card sqg-login"><h2>✉️ ' + esc(L.login_t) + '</h2><p>' + esc(L.login_p) + '</p><ol class="sqg-steps">' + U.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+    render((PAGE === 'match' ? '<div class="sqg-card sqg-login sqg-etat-in"><p><b>🔒 ' + esc(ETAT().in) + '</b></p>' : '<div class="sqg-card sqg-login"><h2>✉️ ' + esc(L.login_t) + '</h2><p>' + esc(L.login_p) + '</p><ol class="sqg-steps">' + U.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>') +
       '<form id="sqg-login" class="sqg-f sqg-inline"><label>' + esc(L.email) + '<input type="email" id="sqg-email" required autocomplete="email" inputmode="email"></label><button class="sqg-btn">' + esc(L.send) + '</button></form>' +
       '<div class="sqg-row"><span id="sqg-m" class="sqg-msg"></span></div></div>');
     $('#sqg-login').addEventListener('submit', function (e) {
@@ -400,9 +409,9 @@
     if (!membre) { render(header() + '<div class="sqg-card"><p>' + esc(L.need_prof) + '</p></div>' + profileForm(true)); bindHeader(); bindProfile(viewMatch); return; }
     var today = new Date(); var iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     var d0 = (membre.disciplines && membre.disciplines[0]) || 'pistolet_10m';
-    render(header() +
-      '<p><a href="' + BASE + 'gerer-compte.html">' + esc(L.go_prof) + '</a></p>');
-    bindHeader();
+    var E = ETAT();
+    render('<p class="sqg-etat-ok">✅ <span>' + esc(E.ok) + ' <small>(' + esc((membre && membre.pseudo) || user.email) + ')</small></span> <a href="' + BASE + 'gerer-compte.html">' + esc(E.acct) + ' →</a></p>' +
+      (OFF ? '<p class="sqg-off">📶 ' + esc(K.off) + '</p>' : ''));
     if ($('#r-dec')) $('#r-dec').addEventListener('change', function () { $('#r-score').step = this.checked ? '0.1' : '1'; });
     if ($('#sqg-res')) $('#sqg-res').addEventListener('submit', function (e) {
       e.preventDefault(); var rm = $('#sqg-rm'), n = +$('#r-coups').value, s = +$('#r-score').value, dec = $('#r-dec').checked;
@@ -491,12 +500,12 @@
   window.addEventListener('offline', function () { if (user && membre) { OFF = true; start(); } });
   /* Analyse des matchs SQ : enregistrement automatique dans le compte après un import depuis la cible SQ */
   var AUTO = {
-    fr: { ok: 'Match enregistré dans votre compte SQ Air.', dup: 'Ce match est déjà dans votre compte SQ Air.', login: 'Connectez-vous en bas de la page pour enregistrer vos matchs dans votre compte SQ Air.', prof: 'Complétez votre profil en bas de la page pour enregistrer vos matchs dans votre compte SQ Air.' },
-    en: { ok: 'Match saved to your SQ Air account.', dup: 'This match is already in your SQ Air account.', login: 'Log in at the bottom of the page to save your matches to your SQ Air account.', prof: 'Complete your profile at the bottom of the page to save your matches to your SQ Air account.' },
-    es: { ok: 'Match guardado en su cuenta SQ Air.', dup: 'Este match ya está en su cuenta SQ Air.', login: 'Inicie sesión al final de la página para guardar sus matches en su cuenta SQ Air.', prof: 'Complete su perfil al final de la página para guardar sus matches en su cuenta SQ Air.' },
-    de: { ok: 'Wettkampf in Ihrem SQ-Air-Konto gespeichert.', dup: 'Dieser Wettkampf ist bereits in Ihrem SQ-Air-Konto.', login: 'Melden Sie sich unten auf der Seite an, um Ihre Wettkämpfe in Ihrem SQ-Air-Konto zu speichern.', prof: 'Vervollständigen Sie Ihr Profil unten auf der Seite, um Ihre Wettkämpfe in Ihrem SQ-Air-Konto zu speichern.' },
-    it: { ok: 'Gara salvata nel tuo account SQ Air.', dup: 'Questa gara è già nel tuo account SQ Air.', login: 'Accedi in fondo alla pagina per salvare le tue gare nel tuo account SQ Air.', prof: 'Completa il tuo profilo in fondo alla pagina per salvare le tue gare nel tuo account SQ Air.' },
-    pt: { ok: 'Prova guardada na sua conta SQ Air.', dup: 'Esta prova já está na sua conta SQ Air.', login: 'Inicie sessão no fundo da página para guardar as suas provas na sua conta SQ Air.', prof: 'Complete o seu perfil no fundo da página para guardar as suas provas na sua conta SQ Air.' }
+    fr: { ok: 'Match enregistré dans votre compte SQ Air.', dup: 'Ce match est déjà dans votre compte SQ Air.', login: 'Connectez-vous ci-dessous pour enregistrer vos matchs dans votre compte SQ Air.', prof: 'Complétez votre profil ci-dessous pour enregistrer vos matchs dans votre compte SQ Air.' },
+    en: { ok: 'Match saved to your SQ Air account.', dup: 'This match is already in your SQ Air account.', login: 'Log in below to save your matches to your SQ Air account.', prof: 'Complete your profile below to save your matches to your SQ Air account.' },
+    es: { ok: 'Match guardado en su cuenta SQ Air.', dup: 'Este match ya está en su cuenta SQ Air.', login: 'Inicie sesión aquí abajo para guardar sus matches en su cuenta SQ Air.', prof: 'Complete su perfil aquí abajo para guardar sus matches en su cuenta SQ Air.' },
+    de: { ok: 'Wettkampf in Ihrem SQ-Air-Konto gespeichert.', dup: 'Dieser Wettkampf ist bereits in Ihrem SQ-Air-Konto.', login: 'Melden Sie sich hier unten an, um Ihre Wettkämpfe in Ihrem SQ-Air-Konto zu speichern.', prof: 'Vervollständigen Sie Ihr Profil hier unten, um Ihre Wettkämpfe in Ihrem SQ-Air-Konto zu speichern.' },
+    it: { ok: 'Gara salvata nel tuo account SQ Air.', dup: 'Questa gara è già nel tuo account SQ Air.', login: 'Accedi qui sotto per salvare le tue gare nel tuo account SQ Air.', prof: 'Completa il tuo profilo qui sotto per salvare le tue gare nel tuo account SQ Air.' },
+    pt: { ok: 'Prova guardada na sua conta SQ Air.', dup: 'Esta prova já está na sua conta SQ Air.', login: 'Inicie sessão aqui em baixo para guardar as suas provas na sua conta SQ Air.', prof: 'Complete o seu perfil aqui em baixo para guardar as suas provas na sua conta SQ Air.' }
   };
   var DMAP = { p10: 'pistolet_10m', c10: 'carabine_10m', vit10: 'pistolet_vitesse_10m', std10: 'pistolet_standard_10m' };
   function autoTell(text, ok) {
