@@ -76,6 +76,111 @@
 #comparer-matchs .cnote{background:var(--bg2);border-left:4px solid #14E5BF;border-radius:var(--c-r);padding:8px 12px;margin:8px 0}
 @media print{#comparer-matchs .cmode,#comparer-matchs .cpick,#comparer-matchs td .cbtn{display:none!important}}
 </style>
+<style id="ccib-css">
+#cmp-cibles{--bg:var(--bg2);--surface:var(--card);--ink:var(--txt);--muted:var(--mut);--soft:var(--bg2);--accent:#c41e3a;--good:var(--ok);--warn:var(--acc2);--display:"Barlow Condensed","Arial Narrow",sans-serif}
+#cmp-cibles .ccib{margin-top:1rem}
+#cmp-cibles .ccib-h{font-weight:700;margin:0 0 .4rem}
+#cmp-cibles .ccib-h em{font-style:normal;font-size:.75rem;background:#0e756e;color:#fff;border-radius:99px;padding:.1rem .5rem;margin-left:.3rem;vertical-align:middle}
+#cmp-cibles .ccib-st{margin:2rem 0 .2rem}
+#cmp-cibles .ccib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+#cmp-cibles .ccib-grid .ccib{margin-top:.6rem}
+#cmp-cibles .ccib-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+#cmp-cibles .ccib-grid .sqa-top{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0}
+#cmp-cibles .ccib-grid .sqa-top>div:first-child{padding:10px 10px 0}
+#cmp-cibles .ccib-grid .sqa-top svg{max-height:200px;margin:auto}
+#cmp-cibles .ccib-grid .sqa-big{font-size:2rem;margin:.1rem 0}
+#cmp-cibles .ccib-grid .sqa-info{padding:.4rem .9rem .8rem}
+#cmp-cibles .ccib-grid .sqa-cn{font-size:.82rem}
+#cmp-cibles .sqa-top{min-height:0}
+#cmp-cibles .ccib-no{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:.8rem 1rem}
+#cmp-cibles .ccib-m{color:var(--mut);font-size:.9rem;margin:.2rem 0}
+#cmp-cibles .ccib-t{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:2rem;font-weight:700;margin:0}
+#cmp-cibles .sqa-zt{cursor:default}
+@media print{#cmp-cibles .ccib{break-inside:avoid}}
+#cmp-cibles .sqa-pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+#cmp-cibles .sqa-pane[hidden]{display:none}
+#cmp-cibles .sqa-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+#cmp-cibles .sqa-tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);padding:8px 12px;white-space:nowrap;min-height:44px}
+#cmp-cibles .sqa-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:#0e756e;font-weight:600}
+#cmp-cibles .sqa-tabs button[hidden]{display:none}
+#cmp-cibles .sqa-seg{display:inline-flex;align-self:flex-start;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#cmp-cibles .sqa-seg[hidden]{display:none}
+#cmp-cibles .sqa-seg button{border:0;border-radius:0;min-height:36px;padding:6px 12px;font-size:.88rem}
+#cmp-cibles .sqa-seg button[aria-pressed="true"]{background:#0e756e;color:#fff}
+#cmp-cibles .sqa-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+#cmp-cibles .sqa-top{display:grid;grid-template-columns:minmax(220px,1fr) 1fr;gap:1rem;align-items:center;border:2px solid #2fd3b8}
+#cmp-cibles .sqa-top svg{width:100%;max-height:340px;display:block}
+#cmp-cibles .sqa-info{padding:1rem}
+#cmp-cibles .sqa-cn{color:var(--muted);font-size:.95rem}
+#cmp-cibles .sqa-big{font-family:var(--display);font-size:3rem;font-weight:700;line-height:1.1;margin:.3rem 0}
+#cmp-cibles .sqa-x{font-size:.65em}
+#cmp-cibles .sqa-sers{display:flex;flex-wrap:wrap;color:var(--muted);font-size:1.1rem;font-variant-numeric:tabular-nums}
+#cmp-cibles .sqa-sers span{padding:0 .5rem;border-left:1px solid var(--line)}
+#cmp-cibles .sqa-sers span:first-child{border-left:0;padding-left:0}
+#cmp-cibles .sqa-avg{color:var(--muted)}
+#cmp-cibles .sqa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:.8rem}
+#cmp-cibles .sqa-ser{display:grid;grid-template-columns:1fr auto;align-items:center}
+#cmp-cibles .sqa-ser>div:first-child{grid-column:1/-1;display:flex;justify-content:center;padding:8px 8px 0}
+#cmp-cibles .sqa-ser>div:first-child svg{width:min(100%,300px)}
+#cmp-cibles .sqa-ser .sqa-lst{padding:.4rem .8rem;columns:2;column-gap:1rem}
+#cmp-cibles .sqa-ser .sqa-lst li{break-inside:avoid}
+#cmp-cibles .sqa-ser svg{width:100%;display:block}
+#cmp-cibles .sqa-lst{list-style:none;margin:0;padding:.3rem .2rem;font-variant-numeric:tabular-nums}
+#cmp-cibles .sqa-lst li{display:grid;grid-template-columns:2.3rem 2.8rem 1.1rem 1rem;align-items:center;gap:.15rem;font-size:.95rem;line-height:1.35}
+#cmp-cibles .sqa-lst .n{color:var(--muted);font-size:.75rem}
+#cmp-cibles .sqa-lst svg{width:14px;height:14px}
+#cmp-cibles .sqa-lst .st{font-weight:800}
+#cmp-cibles .sqa-sum{padding:.6rem .8rem .6rem .3rem;min-width:5rem}
+#cmp-cibles .sqa-sum .t{font-size:.9rem}
+#cmp-cibles .sqa-sum .v{font-family:var(--display);font-size:2.3rem;font-weight:700;line-height:1.1}
+#cmp-cibles .sqa-sum .m{color:var(--muted);font-size:.9rem}
+#cmp-cibles .sqa-chart{padding:.6rem .8rem}
+#cmp-cibles .sqa-chart h3{font-size:.95rem;text-align:center;margin:.2rem 0 .4rem;color:var(--muted);font-weight:600}
+#cmp-cibles .sqa-chart svg{width:100%;height:auto;display:block}
+#cmp-cibles .sqa-leg{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;font-size:.8rem;color:var(--muted)}
+#cmp-cibles .sqa-leg i{display:inline-block;width:22px;height:8px;border-radius:2px;margin-right:.3rem;vertical-align:middle}
+#cmp-cibles .sqa-pos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.8rem;align-items:start}
+#cmp-cibles .sqa-zoom{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:.2rem 0 .4rem}
+#cmp-cibles .sqa-zoom button{min-height:38px;padding:6px 12px;font-size:.88rem;border-radius:999px}
+#cmp-cibles .sqa-zoom button[aria-pressed="true"]{background:#0e756e;border-color:#0e756e;color:#fff}
+#cmp-cibles .sqa-chk{flex-direction:row;align-items:center;justify-content:center;gap:6px;font-size:.88rem;margin:0 0 .4rem}
+#cmp-cibles .sqa-chk input{width:auto;min-height:0}
+#cmp-cibles .sqa-pt{text-align:center;font-weight:600;margin:.8rem 0 .2rem}
+#cmp-cibles .sqa-pbar{height:12px;border-radius:99px;background:var(--line);display:flex;overflow:hidden;margin:.3rem 0}
+#cmp-cibles .sqa-pbar b{background:#2fd3b8}
+#cmp-cibles .sqa-pbar span{background:#6b7684}
+#cmp-cibles .sqa-prow{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+#cmp-cibles .sqa-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#cmp-cibles .sqa-tile{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface)}
+#cmp-cibles .sqa-tile b{display:block;font-family:var(--display);font-size:1.7rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#cmp-cibles .sqa-tile span{font-size:.8rem;color:var(--muted)}
+#cmp-cibles .sqa-tt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#cmp-cibles .sqa-tt th,#cmp-cibles .sqa-tt td{padding:6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+#cmp-cibles .sqa-tt td:first-child,#cmp-cibles .sqa-tt th:first-child{text-align:left}
+#cmp-cibles .sqa-tt tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
+#cmp-cibles .sqa-tt tr.e td{color:var(--muted);font-style:italic}
+#cmp-cibles .sqa-note{color:var(--muted);font-size:.8rem;margin:.4rem 0 0}
+#cmp-cibles .sqa-empty{padding:2rem;text-align:center;color:var(--muted)}
+@media(max-width:700px){#cmp-cibles .sqa-top{grid-template-columns:1fr}#cmp-cibles .sqa-big{font-size:2.4rem}}
+@media print{#cmp-cibles .sqa-tabs,#cmp-cibles .sqa-seg{display:none}}
+#cmp-cibles .sqa-zt{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;min-height:0;border-radius:8px}
+#cmp-cibles .sqa-zt:focus-visible{outline:3px solid #0e756e;outline-offset:2px}
+#cmp-cibles .sqa-zt svg{width:100%;height:auto;display:block}
+#cmp-cibles .sqa-top{grid-template-columns:minmax(120px,200px) 1fr;gap:.8rem}
+#cmp-cibles .sqa-top>div:first-child{padding:8px}
+#cmp-cibles .sqa-top .sqa-zt svg{max-height:200px}
+#cmp-cibles .sqa-info{min-width:0;padding:.8rem .8rem .8rem 0}
+#cmp-cibles .sqa-big{font-size:clamp(1.8rem,7vw,3rem)}
+#cmp-cibles .sqa-tip{margin:0}
+#cmp-cibles .sqa-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem}
+#cmp-cibles .sqa-mini{display:flex;flex-direction:column;padding:8px;gap:6px;min-width:0}
+#cmp-cibles .sqa-mini .sqa-zt{max-width:180px;margin:0 auto}
+#cmp-cibles .sqa-mh{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2;min-width:0}
+#cmp-cibles .sqa-mh .t{font-size:.85rem;color:var(--muted)}
+#cmp-cibles .sqa-mh .v{font-family:var(--display);font-size:1.7rem;font-weight:700}
+#cmp-cibles .sqa-mh .m{font-size:.78rem;color:var(--muted)}
+@media (max-width:420px){#cmp-cibles .sqa-top{grid-template-columns:1fr}#cmp-cibles .sqa-top .sqa-zt{max-width:220px;margin:0 auto}#cmp-cibles .sqa-info{padding:0 .8rem .8rem;text-align:center}#cmp-cibles .sqa-sers{justify-content:center}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#comparer-matchs">Ir para o conteúdo</a>
@@ -86,7 +191,7 @@
 <div class="theme-head"><img class="th-illus" src="../img/illus/scatt-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← Voltar</a><div class="kicker">O grupo SQ Air · etapa 4 de 5</div><h1>Comparar as minhas provas</h1>
 <p class="maj" style="font-size:.875rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-15">Atualizado em 15 de dezembro de 2026</time></p>
 <p class="lead">Escolha uma prova e depois as provas com que a comparar. Vê logo onde é melhor, onde é pior e por quanto.</p><nav class="gsq-steps" aria-label="O grupo SQ Air em cinco etapas"><ol><li><a href="gerer-compte.html"><span>1</span>A minha conta</a></li><li><a href="enregistrer-match.html"><span>2</span>A folha de prova</a></li><li><a href="analyse-match.html"><span>3</span>A análise da prova</a></li><li><a href="comparer-matchs.html" aria-current="page"><span>4</span>Comparar as provas</a></li><li><a href="bibliotheque-matchs.html"><span>5</span>A minha biblioteca</a></li></ol></nav>
-<nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#cmp-ref">A prova a comparar</a></li><li><a href="#cmp-avec">Comparar com</a></li><li><a href="#cmp-resume">Em resumo</a></li><li><a href="#cmp-series">Pontos por série</a></li><li><a href="#cmp-repartition">Distribuição dos tiros</a></li><li><a href="#cmp-temps">Tempo por série</a></li><li><a href="#cmp-tableau">Todas as provas comparadas</a></li></ul></nav></div>
+<nav class="somm" aria-label="Índice"><p class="somm-t">Índice</p><ul><li><a href="#cmp-ref">A prova a comparar</a></li><li><a href="#cmp-avec">Comparar com</a></li><li><a href="#cmp-resume">Em resumo</a></li><li><a href="#cmp-cibles">Os alvos</a></li><li><a href="#cmp-series">Pontos por série</a></li><li><a href="#cmp-repartition">Distribuição dos tiros</a></li><li><a href="#cmp-temps">Tempo por série</a></li><li><a href="#cmp-tableau">Todas as provas comparadas</a></li></ul></nav></div>
 <div id="cNone" hidden data-no-i18n><section class="first"><p class="cnote">Precisa de pelo menos duas provas da mesma disciplina na biblioteca para comparar.</p><div class="cgrp"><a class="btn2 btnlink" href="enregistrer-match.html">Recuperar uma prova →</a><a class="btn2 btnlink" href="bibliotheque-matchs.html">A minha biblioteca de provas →</a></div></section></div>
 <div id="cBody" data-no-i18n>
 <section class="first" id="cmp-ref"><h2>A prova a comparar</h2><label class="cfld" for="cRef">Prova<select id="cRef"></select></label></section>
@@ -97,6 +202,7 @@
 <p class="cnote" id="cNothing" hidden>Nenhuma outra prova corresponde a esta escolha.</p>
 <div id="cRes">
 <section id="cmp-resume"><h2>Em resumo</h2><ul class="ccards" id="cCards"></ul></section>
+<section id="cmp-cibles"><h2>Os alvos</h2><p class="cnote">Cada prova tal como foi disparada: os impactos numerados por ordem, o total e os pontos de cada série. A prova escolhida é mostrada série a série, as outras por inteiro.</p><div id="cCib"></div></section>
 <section id="cmp-series"><h2>Pontos por série</h2><svg id="cSer" class="chart" role="img" aria-label="Pontos por série"></svg><ul class="clegend"><li><i></i>Esta prova</li><li><i class="o"></i>Outras provas</li><li><i class="m"></i>Média das outras</li></ul></section>
 <section id="cmp-repartition"><h2>Distribuição dos tiros</h2><svg id="cDist" class="chart" role="img" aria-label="Distribuição dos tiros"></svg></section>
 <section id="cmp-temps"><h2>Tempo por série</h2><svg id="cTime" class="chart" role="img" aria-label="Tempo por série"></svg><ul class="clegend"><li><i></i>Esta prova</li><li><i class="o"></i>Outras provas</li><li><i class="m"></i>Média das outras</li></ul></section>
@@ -117,6 +223,7 @@
 <script defer="" src="../js/nav.js?v=20261216cmp"></script>
 <script data-base="../" data-index="js/search-index-pt.js" src="../js/search.js?v=20261207ptq14"></script>
 <script src="../js/listen.js?v=20261207pt"></script>
+<script src="../js/sq-analyse.js?v=20261213contraste"></script>
 <script>
 (function(){
 var T={"loc": "pt-PT", "maj": "Atualizado em 15 de dezembro de 2026", "t": "Comparar as minhas provas", "st": "Comparar as minhas provas – MonTirSportif", "d": "Compare uma prova SQ com as suas outras provas da mesma disciplina: total, pontos por tiro, regularidade, distribuição dos tiros, tempo e agrupamento.", "lead": "Escolha uma prova e depois as provas com que a comparar. Vê logo onde é melhor, onde é pior e por quanto.", "hub": "Uma prova frente às suas outras provas da mesma disciplina", "s_ref": "A prova a comparar", "s_with": "Comparar com", "s_sum": "Em resumo", "s_ser": "Pontos por série", "s_dist": "Distribuição dos tiros", "s_time": "Tempo por série", "s_tab": "Todas as provas comparadas", "ref_l": "Prova", "w_all": "Todas as provas da mesma disciplina", "w_last": "As {n} últimas da mesma disciplina", "w_fol": "Uma pasta", "w_pick": "Escolher as provas", "fol_l": "Pasta", "none": "Precisa de pelo menos duas provas da mesma disciplina na biblioteca para comparar.", "get": "Recuperar uma prova →", "lib": "A minha biblioteca de provas →", "ana": "Analisar esta prova →", "mm": "A minha folha de prova SQ →", "nothing": "Nenhuma outra prova corresponde a esta escolha.", "n_cmp": "Comparada com {n} prova(s)", "k_tot": "Total", "k_ppc": "Pontos por tiro", "k_reg": "Regularidade das séries", "k_reg_h": "desvio-padrão entre séries: quanto menor, mais regular", "k_ten": "Tiros de 10 ou mais", "k_time": "Tempo médio por tiro", "k_grp": "Agrupamento", "k_grp_h": "raio médio em torno do centro do grupo", "ref": "Esta prova", "avg": "Média das outras", "rank": "{r}.ª de {n}", "rank1": "1.ª de {n}", "better": "melhor", "worse": "pior", "same": "igual", "sec": "s", "mm_u": "mm", "pct": "%", "ser": "S{n}", "legend_ref": "Esta prova", "legend_oth": "Outras provas", "legend_avg": "Média das outras", "nodata": "Sem detalhe dos tiros para esta prova (introduzida à mão).", "notime": "Os tempos só são conhecidos para as provas recuperadas do alvo SQ.", "c_date": "Data", "c_name": "Prova", "c_tot": "Total", "c_diff": "Diferença", "c_ppc": "Pts/tiro", "c_best": "Melhor série", "c_reg": "Regularidade", "c_time": "Tempo/tiro", "c_set": "Usar como referência", "unnamed": "Prova sem nome"},LB={"disc": {"std10": "Pistola standard 10 m", "vit10": "Pistola tiro rápido 10 m", "v37": "Pistola tiro rápido 3/7 (escola de tiro)", "c3x20": "Carabina 3x20 (escola de tiro)", "cm10": "Alvo móvel 10 m (escola de tiro)", "p10": "Pistola de ar 10 m", "c10": "Carabina de ar 10 m", "p25": "Pistola 25 m", "pc25": "Pistola 25 m percussão central", "vo25": "Pistola 25 m tiro rápido", "std25": "Pistola standard 25 m", "t830": "TAR Pistola / revólver, armas de serviço modernas", "t831": "TAR Tiro rápido de serviço", "t832": "TAR Pistola / revólver, armas de serviço históricas", "t810": "TAR Espingarda de ferrolho", "t811": "TAR Espingarda modificada, grande calibre", "t812": "TAR Espingarda modificada, pequeno calibre", "t813": "TAR Espingarda livre, sentado", "t815": "TAR Espingarda semiautomática, grande calibre", "t816": "TAR Espingarda semiautomática, pequeno calibre", "t820": "TAR Espingarda de instrução militar", "t821": "TAR Espingarda semiautomática .22 LR", "t822": "TAR Espingarda de instrução, sentado", "t823": "TAR Espingarda de match militar", "p50": "Pistola 50 m (pistola livre)"}, "catn": {"PO": "Poussin", "BE": "Benjamin", "MI": "Minime", "CA": "Cadet", "JU": "Junior", "S1": "Senior 1", "S2": "Senior 2", "S3": "Senior 3", "D1": "Dame 1", "D2": "Dame 2", "D3": "Dame 3"}, "typn": {"entrainement": "Treino", "match": "Prova"}, "dcode": {"t830": "830", "t831": "831", "t832": "832", "t810": "810", "t811": "811", "t812": "812", "t813": "813", "t815": "815", "t816": "816", "t820": "820", "t821": "821", "t822": "822", "t823": "823", "c3x20": "3x20", "cm10": "CM", "v37": "3/7", "p10": "100", "c10": "104", "vit10": "102", "std10": "103", "p25": "252", "pc25": "251", "vo25": "253", "std25": "250", "p50": "500"}, "spec": {"std10": [40, 10.0, false, 5, "int"], "vit10": [40, 1.0, false, 5, "hit"], "v37": [30, 10.0, false, 5, "int"], "c3x20": [60, 10.0, false, 10, "int"], "cm10": [40, 10.0, false, 10, "int"], "p10": [60, 10.0, false, 10, "int"], "c10": [60, 10.9, true, 10, "dec"], "p25": [60, 10.0, false, 5, "int"], "pc25": [60, 10.0, false, 5, "int"], "vo25": [60, 10.0, false, 5, "int"], "std25": [60, 10.0, false, 5, "int"], "t830": [30, 10.0, false, 5, "int"], "t831": [20, 10.0, false, 5, "int"], "t832": [30, 10.0, false, 5, "int"], "t810": [20, 10.0, false, 5, "int"], "t811": [20, 10.0, false, 5, "int"], "t812": [20, 10.0, false, 5, "int"], "t813": [20, 10.0, false, 5, "int"], "t815": [20, 10.0, false, 5, "int"], "t816": [20, 10.0, false, 5, "int"], "t820": [20, 10.0, false, 5, "int"], "t821": [40, 10.0, false, 10, "int"], "t822": [20, 10.0, false, 5, "int"], "t823": [20, 10.0, false, 5, "int"], "p50": [60, 10.0, false, 10, "int"]}};
@@ -210,6 +317,25 @@ function distChart(el,R,O){
     r[1].forEach(function(p,j){var w=(W-L-Rr)*p;if(w<=0)return;g+='<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+rh+'" fill="'+COL[j]+'" stroke="'+css('--card')+'"/>';if(w>34)g+='<text x="'+(x0+w/2)+'" y="'+(y0+rh/2+5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+INK[j]+'">'+Math.round(p*100)+' %</text>';x0+=w})});
   var lx=L,ly=Hh-12;CAT.forEach(function(c,j){g+='<rect x="'+lx+'" y="'+(ly-11)+'" width="14" height="14" fill="'+COL[j]+'" stroke="'+mu+'" stroke-width=".5"/><text x="'+(lx+19)+'" y="'+ly+'" font-size="12" fill="'+mu+'">'+esc(c[0])+'</text>';lx+=64});
   el.setAttribute('viewBox','0 0 '+W+' '+Hh);el.innerHTML=g}
+function drawCib(O){var w=$('#cCib');if(!w)return;
+ if(!(window.SQA&&SQA.ok&&SQA.cibles)){w.innerHTML='';return}
+ var C={"s": "Os alvos", "h": "Cada prova tal como foi disparada: os impactos numerados por ordem, o total e os pontos de cada série. A prova escolhida é mostrada série a série, as outras por inteiro.", "oth": "As provas comparadas", "none": "Sem impactos para esta prova (introduzida à mão).", "ess": "Ensaios", "ser": "Série", "mc": "Prova completa", "pc": "por tiro", "ref": "Esta prova", "ss": "σ séries"};
+ function lbl(h){return (h.date?dl(h.date)+' · ':'')+nm(h)}
+ function tr(n){var it=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),t;while((t=it.nextNode())){var v=t.nodeValue;v=v.replace(/^Essais$/,C.ess).replace(/^Série (\d+)$/,C.ser+' $1').replace(/^Match complet$/,C.mc).replace(/ par coup/,' '+C.pc).replace(/σ séries/,C.ss);if(v!==t.nodeValue)t.nodeValue=v}
+  n.querySelectorAll('[aria-label]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('aria-label').replace('Série ',C.ser+' ').replace('Essais',C.ess))})}
+ function one(h,full){var v=h.sqv;
+  if(!v||!SQA.ok(v))return '<div class="ccib ccib-no'+(full?' ref':'')+'"><p class="ccib-h">'+esc(lbl(h))+(full?' <em>'+esc(C.ref)+'</em>':'')+'</p><p class="ccib-m">'+esc(C.none)+'</p><p class="ccib-t">'+fmt(h,num(h.tot))+'</p></div>';
+  var d=document.createElement('div');d.innerHTML=SQA.cibles(v,v.disc==='c10');
+  d.querySelectorAll('.sqa-note').forEach(function(n){n.remove()});
+  d.querySelectorAll('button.sqa-zt').forEach(function(b){var s=document.createElement('div');s.className='sqa-zt';s.innerHTML=b.innerHTML;b.replaceWith(s)});
+  if(!full)d.querySelectorAll('.sqa-mini').forEach(function(n){n.remove()});
+  d.querySelectorAll('.sqa-tip').forEach(function(n){n.remove()});
+  d.querySelectorAll('.sqa-cn').forEach(function(n){if(v.start){var dt=new Date(v.start);n.innerHTML=esc(v.card||'')+'<br>'+esc(dt.toLocaleDateString(T.loc,{day:'numeric',month:'short',year:'numeric'})+', '+dt.toLocaleTimeString(T.loc,{hour:'2-digit',minute:'2-digit'}))}});
+  tr(d);
+  return '<div class="ccib'+(full?' ref':'')+'"><p class="ccib-h">'+esc(lbl(h))+(full?' <em>'+esc(C.ref)+'</em>':'')+'</p>'+d.innerHTML+'</div>'}
+ var oth=O.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b.saved-a.saved});
+ w.innerHTML=one(REF,true)+(oth.length?'<h3 class="ccib-st">'+esc(C.oth)+'</h3><div class="ccib-grid">'+oth.map(function(h){return one(h,false)}).join('')+'</div>':'');
+}
 function render(){
   load();var G=groups(),can=Object.keys(G).some(function(k){return G[k].length>1});
   $('#cNone').hidden=can;$('#cBody').hidden=!can;if(!can)return;
@@ -219,6 +345,7 @@ function render(){
   var O=others(),Rs=stats(REF),Os=O.map(stats);
   $('#cN').textContent=fm(T.n_cmp,{n:O.length});
   $('#cRes').hidden=!O.length;$('#cNothing').hidden=!!O.length;if(!O.length)return;
+  drawCib(O);
   var all=[Rs].concat(Os),d1=dec(REF);
   var rank=function(key,dir){var v=Rs[key];if(v==null)return '';var L=all.map(function(o){return o[key]}).filter(function(x){return x!=null});var r=1+L.filter(function(x){return dir>0?x>v+1e-9:x<v-1e-9}).length;return r===1?fm(T.rank1,{n:L.length}):fm(T.rank,{r:r,n:L.length})};
   var fT=function(v){return nf(v,d1?1:0)},f2=function(v){return nf(v,2)},f1=function(v){return nf(v,1)},fP=function(v){return nf(v,0)+' '+T.pct},fS=function(v){return nf(v,1)+' '+T.sec},fM=function(v){return nf(v,1)+' '+T.mm_u};
