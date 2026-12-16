@@ -254,7 +254,7 @@ function temporal(D) {
   // essais
   if (D.ess.length) {
     var first = D.shots.find(function (s) { return s.t != null; }), tEss = first ? first.t - D.ess[0].t : null, mEss = mean(D.ess.filter(function (e) { return !isNaN(e.v); }).map(function (e) { return D.dec ? e.v : Math.floor(e.v + 1e-9); })), m10 = mean(D.shots.slice(0, 10).map(function (s) { return s.v; }));
-    h += '<h3 class="ap-t">' + esc(T.sight) + '</h3><div class="ap-cards ap-row">' + card(T.sight, esc(fm(T.sight_v, { n: D.ess.length })), esc(fm(T.sight_t, { t: dur(tEss) })), esc(fm(T.sight_m, { a: mEss == null ? '–' : nf(mEss, 2), b: nf(m10, 2) }))) + '</div>';
+    D._ess = '<h3 class="ap-t">' + esc(T.sight) + '</h3><div class="ap-cards ap-row">' + card(T.sight, esc(fm(T.sight_v, { n: D.ess.length })), esc(fm(T.sight_t, { t: dur(tEss) })), esc(fm(T.sight_m, { a: mEss == null ? '–' : nf(mEss, 2), b: nf(m10, 2) }))) + '</div>';
   }
   return h;
 }
@@ -333,13 +333,15 @@ function spatioTemp(D) {
 function render() {
   var A = null; try { A = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   var a = $('ap-spat'), b = $('ap-temp'), c = $('ap-autres'); if (!a || !b || !c) return;
-  if (!A || !A.shots || !A.shots.length) { a.innerHTML = b.innerHTML = c.innerHTML = ''; ['ap-half', 'ap-rank', 'ap-st'].forEach(function (k) { var e = $(k); if (e) e.innerHTML = ''; }); return; }
+  if (!A || !A.shots || !A.shots.length) { a.innerHTML = b.innerHTML = c.innerHTML = ''; ['ap-half', 'ap-rank', 'ap-st', 'ap-ess'].forEach(function (k) { var e = $(k); if (e) e.innerHTML = ''; }); return; }
   var D = prep(A);
   try { a.innerHTML = spatial(D); } catch (e) { a.innerHTML = ''; console.error(e); }
-  D._half = '';
+  D._half = ''; D._ess = '';
   try { b.innerHTML = temporal(D); } catch (e) { b.innerHTML = ''; console.error(e); }
   var hf = $('ap-half'), rb = $('ap-rank'), st = $('ap-st'), rh = '';
   try { rh = rankBlock(D); } catch (e) { console.error(e); }
+  /* Les essais : dans la carte du score (#ap-ess), sinon avec le rythme du tir */
+  var es = $('ap-ess'); if (es) es.innerHTML = D._ess; else b.innerHTML += D._ess;
   if (hf) hf.innerHTML = D._half || '<p class="an-n">' + esc(TS.nohalf) + '</p>'; else b.innerHTML += D._half;
   if (rb) rb.innerHTML = rh || '<p class="an-n">' + esc(TS.norank) + '</p>'; else b.innerHTML += rh;
   if (st) { try { st.innerHTML = spatioTemp(D); } catch (e) { st.innerHTML = ''; console.error(e); } }
