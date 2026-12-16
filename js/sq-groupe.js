@@ -334,9 +334,18 @@
       de: { qr: 'Link des SQ-QR-Codes', ana: 'Auswertung der Einheit' }, it: { qr: 'Link del codice QR SQ', ana: 'Analisi della sessione' }, pt: { qr: 'Ligação do código QR SQ', ana: 'Análise da sessão' } })[LANG] || { qr: 'Lien du QR code SQ', ana: 'Analyse de la séance' };
   }
 
+  function LIB() {
+    return ({ fr: { p: 'Vos matchs et entraînements enregistrés se gèrent dans votre bibliothèque : liste, recherche, dossiers, doublons, export et sauvegarde.', b: 'Gérer ma bibliothèque de matchs' },
+      en: { p: 'Your saved matches and training sessions are managed in your library: list, search, folders, duplicates, export and back-up.', b: 'Manage my match library' },
+      de: { p: 'Deine gespeicherten Wettkämpfe und Trainings verwaltest du in deiner Bibliothek: Liste, Suche, Ordner, Doppelte, Export und Sicherung.', b: 'Meine Wettkampfbibliothek verwalten' },
+      es: { p: 'Sus matches y entrenamientos guardados se gestionan en su biblioteca: lista, búsqueda, carpetas, duplicados, exportación y copia de seguridad.', b: 'Gestionar mi biblioteca de matches' },
+      it: { p: 'Le tue gare e i tuoi allenamenti salvati si gestiscono nella tua biblioteca: elenco, ricerca, cartelle, doppioni, esportazione e salvataggio.', b: 'Gestire la mia biblioteca di gare' },
+      pt: { p: 'As suas provas e treinos guardados gerem-se na sua biblioteca: lista, pesquisa, pastas, duplicados, exportação e cópia de segurança.', b: 'Gerir a minha biblioteca de provas' } })[LANG] || { p: '', b: 'Ma bibliothèque de matchs' };
+  }
+
   function viewCompte() {
     render(header() + (membre ?
-      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a><div class="sqg-cta-h" style="flex-basis:100%;width:100%"><div class="sqg-row" style="margin:0;justify-content:flex-end"><button type="button" class="sqg-btn sec" id="sqg-csv">⬇ ' + esc(L.csv) + '</button></div><div id="sqg-stats"></div><div id="sqg-hist">' + esc(L.loading) + '</div></div></div>' : '') + (membre ? profileView() + '<dialog id="sqg-pdlg" class="sqg-dlg" aria-label="' + esc(L.prof_t) + '"><button type="button" class="sqg-btn sec sqg-dlg-x" id="sqg-pclose">✕ ' + esc(PV().close) + '</button>' + profileForm(false) + '</dialog>' : profileForm(true)) + (membre ?
+      '<div class="sqg-card sqg-cta"><span class="sqg-cta-i" aria-hidden="true">🎯</span><div class="sqg-cta-t"><h2>' + esc(U.next_t) + '</h2><p>' + esc(U.next_p) + '</p></div><a class="sqg-btn" href="' + BASE + 'enregistrer-match.html">' + esc(U.next_b) + ' →</a><div class="sqg-cta-h" style="flex-basis:100%;width:100%"><p style="margin:.2rem 0 .6rem">' + esc(LIB().p) + '</p><a class="sqg-btn sec" href="' + BASE + 'bibliotheque-matchs.html">🗂️ ' + esc(LIB().b) + ' →</a></div></div>' : '') + (membre ? profileView() + '<dialog id="sqg-pdlg" class="sqg-dlg" aria-label="' + esc(L.prof_t) + '"><button type="button" class="sqg-btn sec sqg-dlg-x" id="sqg-pclose">✕ ' + esc(PV().close) + '</button>' + profileForm(false) + '</dialog>' : profileForm(true)) + (membre ?
       '<div class="sqg-card"><h2>🗂️ ' + esc(L.data_t) + '</h2><p>' + esc(L.data_p) + '</p>' +
       '<div class="sqg-sub"><h3>' + esc(U.dl_t) + '</h3><p>' + esc(U.dl_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn sec" id="sqg-txt">⬇ ' + esc(X.txt) + '</button><button type="button" class="sqg-btn sec" id="sqg-exp">⬇ ' + esc(X.json) + '</button></div></div>' +
       '<div class="sqg-sub dz"><h3>' + esc(U.dz_t) + '</h3><p>' + esc(U.dz_p) + '</p><div class="sqg-row"><button type="button" class="sqg-btn danger" id="sqg-del">' + esc(L.del) + '</button><span id="sqg-dm" class="sqg-msg"></span></div></div></div>' : ''));
