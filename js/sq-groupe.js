@@ -34,7 +34,7 @@
       res_t: 'Enregistrer un match ou un entraînement', jour: 'Date', type: 'Type', match: 'Match', entr: 'Entraînement', discipline: 'Discipline', coups: 'Nombre de coups', score: 'Score', decimal: 'Score en dixièmes (décimal)',
       compet: 'Compétition ou lieu (facultatif)', notes: 'Notes (facultatif)', pub: 'Compter ce résultat dans les classements du groupe', add: 'Ajouter', added: 'Résultat ajouté.', score_max: 'Score trop élevé pour ce nombre de coups.',
       hist_t: 'Vos résultats', none: 'Aucun résultat pour l’instant.', best: 'Meilleur', avg: 'Moyenne', count: 'Résultats', per: 'par coup', delr: 'Supprimer', delr_c: 'Supprimer ce résultat ?', csv: 'Exporter en tableur (CSV)',
-      need_prof: 'Complétez d’abord votre profil.', go_prof: 'Gérer votre compte →', go_match: 'Enregistrer un match ou un entraînement →', priv: 'Vos données sont hébergées en Europe et ne sont visibles que par vous et l’administrateur du groupe. Le groupe est indépendant de la société Sport Quantum.',
+      need_prof: 'Complétez d’abord votre profil.', go_prof: 'Gérer mon compte →', go_match: 'Enregistrer un match ou un entraînement →', priv: 'Vos données sont hébergées en Europe et ne sont visibles que par vous et l’administrateur du groupe. Le groupe est indépendant de la société Sport Quantum.',
       offline: 'Pas de connexion : le compte n’est disponible qu’en ligne.'
     },
     en: {
@@ -50,7 +50,7 @@
       res_t: 'Record a match or a training session', jour: 'Date', type: 'Type', match: 'Match', entr: 'Training', discipline: 'Discipline', coups: 'Number of shots', score: 'Score', decimal: 'Decimal score (tenths)',
       compet: 'Competition or place (optional)', notes: 'Notes (optional)', pub: 'Count this result in the group’s rankings', add: 'Add', added: 'Result added.', score_max: 'Score too high for this number of shots.',
       hist_t: 'Your results', none: 'No results yet.', best: 'Best', avg: 'Average', count: 'Results', per: 'per shot', delr: 'Delete', delr_c: 'Delete this result?', csv: 'Export to spreadsheet (CSV)',
-      need_prof: 'Please complete your profile first.', go_prof: 'Manage your account →', go_match: 'Record a match or training →', priv: 'Your data is hosted in Europe and is only visible to you and the group administrator. The group is independent of the company Sport Quantum.',
+      need_prof: 'Please complete your profile first.', go_prof: 'Manage my account →', go_match: 'Record a match or training →', priv: 'Your data is hosted in Europe and is only visible to you and the group administrator. The group is independent of the company Sport Quantum.',
       offline: 'No connection: your account is only available online.'
     },
     de: {
@@ -66,7 +66,7 @@
       res_t: 'Wettkampf oder Training eintragen', jour: 'Datum', type: 'Art', match: 'Wettkampf', entr: 'Training', discipline: 'Disziplin', coups: 'Anzahl der Schüsse', score: 'Ergebnis', decimal: 'Zehntelwertung',
       compet: 'Wettkampf oder Ort (optional)', notes: 'Notizen (optional)', pub: 'Dieses Ergebnis in den Ranglisten der Gruppe zählen', add: 'Hinzufügen', added: 'Ergebnis hinzugefügt.', score_max: 'Ergebnis zu hoch für diese Schusszahl.',
       hist_t: 'Deine Ergebnisse', none: 'Noch keine Ergebnisse.', best: 'Bestes', avg: 'Durchschnitt', count: 'Ergebnisse', per: 'pro Schuss', delr: 'Löschen', delr_c: 'Dieses Ergebnis löschen?', csv: 'Als Tabelle exportieren (CSV)',
-      need_prof: 'Bitte vervollständige zuerst dein Profil.', go_prof: 'Dein Konto verwalten →', go_match: 'Wettkampf oder Training eintragen →', priv: 'Deine Daten werden in Europa gespeichert und sind nur für dich und den Administrator der Gruppe sichtbar. Die Gruppe ist unabhängig vom Unternehmen Sport Quantum.',
+      need_prof: 'Bitte vervollständige zuerst dein Profil.', go_prof: 'Mein Konto verwalten →', go_match: 'Wettkampf oder Training eintragen →', priv: 'Deine Daten werden in Europa gespeichert und sind nur für dich und den Administrator der Gruppe sichtbar. Die Gruppe ist unabhängig vom Unternehmen Sport Quantum.',
       offline: 'Keine Verbindung: Dein Konto ist nur online verfügbar.'
     },
     es: {
@@ -98,7 +98,7 @@
       res_t: 'Registra una gara o un allenamento', jour: 'Data', type: 'Tipo', match: 'Gara', entr: 'Allenamento', discipline: 'Disciplina', coups: 'Numero di colpi', score: 'Punteggio', decimal: 'Punteggio decimale',
       compet: 'Gara o luogo (facoltativo)', notes: 'Note (facoltativo)', pub: 'Conta questo risultato nelle classifiche del gruppo', add: 'Aggiungi', added: 'Risultato aggiunto.', score_max: 'Punteggio troppo alto per questo numero di colpi.',
       hist_t: 'I tuoi risultati', none: 'Ancora nessun risultato.', best: 'Migliore', avg: 'Media', count: 'Risultati', per: 'per colpo', delr: 'Elimina', delr_c: 'Eliminare questo risultato?', csv: 'Esporta in foglio di calcolo (CSV)',
-      need_prof: 'Completa prima il tuo profilo.', go_prof: 'Gestisci il tuo account →', go_match: 'Registra una gara o un allenamento →', priv: 'I tuoi dati sono ospitati in Europa e sono visibili solo a te e all’amministratore del gruppo. Il gruppo è indipendente dalla società Sport Quantum.',
+      need_prof: 'Completa prima il tuo profilo.', go_prof: 'Gestisci il mio account →', go_match: 'Registra una gara o un allenamento →', priv: 'I tuoi dati sono ospitati in Europa e sono visibili solo a te e all’amministratore del gruppo. Il gruppo è indipendente dalla società Sport Quantum.',
       offline: 'Nessuna connessione: l’account è disponibile solo online.'
     },
     pt: {
@@ -114,7 +114,7 @@
       res_t: 'Registar uma prova ou um treino', jour: 'Data', type: 'Tipo', match: 'Prova', entr: 'Treino', discipline: 'Disciplina', coups: 'Número de tiros', score: 'Pontuação', decimal: 'Pontuação decimal',
       compet: 'Prova ou local (opcional)', notes: 'Notas (opcional)', pub: 'Contar este resultado nas classificações do grupo', add: 'Adicionar', added: 'Resultado adicionado.', score_max: 'Pontuação demasiado alta para este número de tiros.',
       hist_t: 'Os seus resultados', none: 'Ainda não há resultados.', best: 'Melhor', avg: 'Média', count: 'Resultados', per: 'por tiro', delr: 'Apagar', delr_c: 'Apagar este resultado?', csv: 'Exportar para folha de cálculo (CSV)',
-      need_prof: 'Complete primeiro o seu perfil.', go_prof: 'Gerir a sua conta →', go_match: 'Registar uma prova ou um treino →', priv: 'Os seus dados estão alojados na Europa e só são visíveis para si e para o administrador do grupo. O grupo é independente da empresa Sport Quantum.',
+      need_prof: 'Complete primeiro o seu perfil.', go_prof: 'Gerir a minha conta →', go_match: 'Registar uma prova ou um treino →', priv: 'Os seus dados estão alojados na Europa e só são visíveis para si e para o administrador do grupo. O grupo é independente da empresa Sport Quantum.',
       offline: 'Sem ligação: a conta só está disponível online.'
     }
   };

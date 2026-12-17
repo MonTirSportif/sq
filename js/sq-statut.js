@@ -4,14 +4,14 @@
   var KEY = 'sb-usubspvspiuqirugdurj-auth-token';
   var LANG = (document.documentElement.lang || 'fr').slice(0, 2);
   var T = {
-    fr: ['Connecté', 'Se connecter', 'Vous êtes connecté au groupe SQ Air : gérer votre compte', 'Vous n’êtes pas connecté : rejoindre le groupe SQ Air ou se connecter'],
+    fr: ['Connecté', 'Se connecter', 'Vous êtes connecté au groupe SQ Air : gérer mon compte', 'Vous n’êtes pas connecté : rejoindre le groupe SQ Air ou se connecter'],
     en: ['Signed in', 'Sign in', 'You are signed in to the SQ Air group: manage your account', 'You are not signed in: join the SQ Air group or sign in'],
     de: ['Angemeldet', 'Anmelden', 'Du bist in der SQ-Air-Gruppe angemeldet: Konto verwalten', 'Du bist nicht angemeldet: der SQ-Air-Gruppe beitreten oder anmelden'],
     es: ['Conectado', 'Conectarse', 'Está conectado al grupo SQ Air: gestionar su cuenta', 'No está conectado: unirse al grupo SQ Air o conectarse'],
     it: ['Connesso', 'Accedi', 'Sei connesso al gruppo SQ Air: gestisci il tuo account', 'Non sei connesso: unisciti al gruppo SQ Air o accedi'],
     pt: ['Ligado', 'Entrar', 'Está ligado ao grupo SQ Air: gerir a sua conta', 'Não está ligado: entrar no grupo SQ Air ou iniciar sessão']
   }[LANG] || null;
-  if (!T) T = ['Connecté', 'Se connecter', 'Gérer votre compte', 'Se connecter'];
+  if (!T) T = ['Connecté', 'Se connecter', 'Gérer mon compte', 'Se connecter'];
 
   var st = document.createElement('style');
   st.textContent = '.sqg-status{display:inline-flex;align-items:center;gap:.4rem;flex:none;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:99px;padding:.4rem .8rem;font-size:.88rem;text-decoration:none;margin-right:.4rem;white-space:nowrap;max-width:14rem}' +
