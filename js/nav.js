@@ -977,3 +977,29 @@ function MTS_L(fr, en) { return window.MTS_PT ? (window.MTS_PTD ? window.MTS_PTD
     '@media print{.gsq-steps{display:none}}';
   (document.head || document.documentElement).appendChild(st);
 })();
+
+/* Bandeau « site en cours de construction », sur toutes les pages. */
+(function () {
+  if (document.getElementById('mts-wip')) return;
+  var L = (document.documentElement.lang || 'fr').slice(0, 2);
+  var T = {
+    fr: '🚧 Site en cours de construction : certaines pages et fonctions évoluent encore. Merci de votre indulgence !',
+    en: '🚧 Site under construction: some pages and features are still changing. Thank you for your patience!',
+    es: '🚧 Sitio en construcción: algunas páginas y funciones todavía están cambiando. ¡Gracias por su paciencia!',
+    de: '🚧 Seite im Aufbau: Einige Seiten und Funktionen ändern sich noch. Danke für Ihre Geduld!',
+    pt: '🚧 Site em construção: algumas páginas e funções ainda estão a mudar. Obrigado pela sua paciência!',
+    it: '🚧 Sito in costruzione: alcune pagine e funzioni stanno ancora cambiando. Grazie per la pazienza!'
+  };
+  function put() {
+    if (document.getElementById('mts-wip')) return;
+    var p = document.createElement('p');
+    p.id = 'mts-wip'; p.setAttribute('role', 'status');
+    p.textContent = T[L] || T.fr;
+    p.style.cssText = 'margin:0;padding:.45rem .9rem;background:#FEF3C7;color:#78350F;border-bottom:1px solid #FCD34D;font-size:.88rem;line-height:1.35;text-align:center';
+    var h = document.querySelector('body > header'), m = document.querySelector('main');
+    if (h && h.parentNode) h.parentNode.insertBefore(p, h.nextSibling);
+    else if (m && m.parentNode) m.parentNode.insertBefore(p, m);
+    else document.body.insertBefore(p, document.body.firstChild);
+  }
+  if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+})();
