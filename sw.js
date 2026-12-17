@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-17-parcours';
+var VERSION = 'mts-sq-2026-12-17-serie-violet';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -79,7 +79,7 @@ var PRECACHE = [
   "js/analyse-seance.js?v=20261209ln",
   "js/sq-analyse-plus.js?v=20261217ps",
   "js/analyse-match.js?v=20261217ps",
-  "js/an-ps.js?v=2",
+  "js/an-ps.js?v=3",
   "js/analyse-match.js?v=20261208i18n",
   "js/brotli-decode.min.js",
   "en/analyser-seance.html",
