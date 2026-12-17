@@ -269,6 +269,15 @@ var PS = {
   pt: ['Globalmente', 'Por série', 'Série', 'Pontuação', 'Tempo médio antes do tiro', 'Mais curto', 'Mais longo', 'Média dos tiros rápidos', 'Média dos tiros lentos', 'Rápidos / lentos: menos / mais de {t} antes do tiro (tempo mediano da prova).']
 };
 var TP = PS[LANG] || PS.fr;
+var PN = {
+  fr: { lab: 'Découper le match en', unit: 'parties égales', part: 'Partie {k}', rng: 'coups {a}–{b}', fat: 'La dernière partie est moins bonne que la première ({d} par coup) : pensez à la récupération et à l’endurance du bras.', bet: 'La dernière partie est meilleure que la première (+{d} par coup) : la mise en route est peut-être un peu longue.', even: 'La première et la dernière partie du match se valent.' },
+  en: { lab: 'Split the match into', unit: 'equal parts', part: 'Part {k}', rng: 'shots {a}–{b}', fat: 'The last part is weaker than the first ({d} per shot): think about recovery and arm endurance.', bet: 'The last part is better than the first (+{d} per shot): getting started may take a little long.', even: 'The first and last parts of the match are on a par.' },
+  es: { lab: 'Dividir el match en', unit: 'partes iguales', part: 'Parte {k}', rng: 'disparos {a}–{b}', fat: 'La última parte es peor que la primera ({d} por disparo): piense en la recuperación y la resistencia del brazo.', bet: 'La última parte es mejor que la primera (+{d} por disparo): quizá cueste un poco arrancar.', even: 'La primera y la última parte del match están igualadas.' },
+  de: { lab: 'Wettkampf teilen in', unit: 'gleiche Teile', part: 'Teil {k}', rng: 'Schüsse {a}–{b}', fat: 'Der letzte Teil ist schwächer als der erste ({d} pro Schuss): an Erholung und Ausdauer des Arms denken.', bet: 'Der letzte Teil ist besser als der erste (+{d} pro Schuss): Der Einstieg dauert vielleicht etwas lang.', even: 'Erster und letzter Teil des Wettkampfs sind gleichwertig.' },
+  it: { lab: 'Dividere la gara in', unit: 'parti uguali', part: 'Parte {k}', rng: 'colpi {a}–{b}', fat: 'L’ultima parte è peggiore della prima ({d} per colpo): pensate al recupero e alla resistenza del braccio.', bet: 'L’ultima parte è migliore della prima (+{d} per colpo): forse la partenza è un po’ lenta.', even: 'La prima e l’ultima parte della gara si equivalgono.' },
+  pt: { lab: 'Dividir a prova em', unit: 'partes iguais', part: 'Parte {k}', rng: 'tiros {a}–{b}', fat: 'A última parte é pior do que a primeira ({d} por tiro): pense na recuperação e na resistência do braço.', bet: 'A última parte é melhor do que a primeira (+{d} por tiro): talvez o arranque demore um pouco.', even: 'A primeira e a última parte da prova equivalem-se.' }
+};
+var TN = PN[LANG] || PN.fr;
 function paceBySeries(D, med) {
   var rows = '', nS = Math.ceil(D.shots.length / D.per), fv = function (v) { return v == null ? '–' : nf(v, 2); };
   for (var k = 0; k < nS; k++) {
@@ -306,14 +315,23 @@ function temporal(D) {
   cards += card(T.corr, fm(T.corr_v, { r: r == null ? '–' : nf(r, 2) }), esc(ar < .15 ? T.c_none : r > 0 ? T.c_pos : T.c_neg), esc(ar < .15 ? '' : ar < .35 ? T.weak : ar < .6 ? T.modr : T.strong));
   h += '<h3 class="ap-t">' + esc(T.pace) + '</h3><p class="ap-cap">' + esc(T.pace_h) + '</p><div class="ap-cards ap-row">' + cards + '</div><p class="an-n"><b>' + esc(fm(T.pace_best, { w: [T.w_fast, T.w_mid, T.w_slow][best] })) + '</b></p>';
   h += paceBySeries(D, med);
-  // moitiés
-  var half = Math.floor(D.shots.length / 2), H1 = D.shots.slice(0, half), H2 = D.shots.slice(half);
+  // moitiés, ou 2 à 6 parties égales au choix
+  var np = 2; try { np = Math.max(2, Math.min(6, parseInt(localStorage.getItem('mts-sq-parts'), 10) || 2)); } catch (e) {}
+  var nS = D.shots.length; if (np > nS) np = Math.max(2, Math.min(nS, 6));
+  var P = []; for (var pi = 0; pi < np; pi++) { var a0 = Math.round(pi * nS / np), a1 = Math.round((pi + 1) * nS / np); P.push({ a: a0, b: a1, s: D.shots.slice(a0, a1) }); }
   var f = function (a, k) { var v = a.map(k).filter(function (x) { return x != null; }); return v.length ? mean(v) : null; };
-  var sc1 = f(H1, function (s) { return s.v; }), sc2 = f(H2, function (s) { return s.v; }), d1 = f(H1, function (s) { return s.x != null ? Math.hypot(s.x, s.y) : null; }), d2 = f(H2, function (s) { return s.x != null ? Math.hypot(s.x, s.y) : null; }), g1 = f(H1, function (s) { return s.gap; }), g2 = f(H2, function (s) { return s.gap; });
-  var diff = sc2 - sc1, thr = D.dec ? .08 : .1, msg = diff < -thr ? fm(T.fatigue, { d: '−' + nf(-diff, 2) }) : diff > thr ? fm(T.better2, { d: nf(diff, 2) }) : T.even;
-  var row = function (lab, a, b, fmt) { return '<tr><th scope="row">' + esc(lab) + '</th><td>' + (a == null ? '–' : fmt(a)) + '</td><td>' + (b == null ? '–' : fmt(b)) + '</td></tr>'; };
-  D._half = '<h3 class="ap-t">' + esc(T.half) + '</h3><div class="ap-tab"><table><thead><tr><th></th><th scope="col">' + esc(T.first) + '</th><th scope="col">' + esc(T.second) + '</th></tr></thead><tbody>'
-    + row(T.h_score, sc1, sc2, function (v) { return nf(v, 2); }) + (d1 != null ? row(T.h_dist, d1, d2, function (v) { return nf(v, 1) + ' mm'; }) : '') + row(T.h_gap, g1, g2, dur) + '</tbody></table></div><p class="an-n"><b>' + esc(msg) + '</b></p>';
+  var kv = function (s) { return s.v; }, kd = function (s) { return s.x != null ? Math.hypot(s.x, s.y) : null; }, kg = function (s) { return s.gap; };
+  P.forEach(function (p) { p.sc = f(p.s, kv); p.d = f(p.s, kd); p.g = f(p.s, kg); });
+  var sc1 = P[0].sc, sc2 = P[np - 1].sc, diff = sc2 - sc1, thr = D.dec ? .08 : .1;
+  var msg = np === 2 ? (diff < -thr ? fm(T.fatigue, { d: '−' + nf(-diff, 2) }) : diff > thr ? fm(T.better2, { d: nf(diff, 2) }) : T.even)
+    : (diff < -thr ? fm(TN.fat, { d: '−' + nf(-diff, 2) }) : diff > thr ? fm(TN.bet, { d: nf(diff, 2) }) : TN.even);
+  var scs = P.map(function (p) { return p.sc; }).filter(function (v) { return v != null; }), bestP = Math.max.apply(null, scs), worstP = Math.min.apply(null, scs);
+  var head = P.map(function (p, i) { return '<th scope="col">' + esc(np === 2 ? (i ? T.second : T.first) : fm(TN.part, { k: i + 1 })) + '<br><small style="font-weight:400;white-space:nowrap">' + esc(fm(TN.rng, { a: p.a + 1, b: p.b })) + '</small></th>'; }).join('');
+  var row = function (lab, k, fmt, mark) { return '<tr><th scope="row">' + esc(lab) + '</th>' + P.map(function (p) { var v = p[k], hl = mark && np > 2 && scs.length > 2 && bestP !== worstP && (v === bestP ? ' style="font-weight:700;color:#08705F"' : v === worstP ? ' style="font-weight:700;color:#B3261E"' : ''); return '<td' + (hl || '') + '>' + (v == null ? '–' : fmt(v)) + '</td>'; }).join('') + '</tr>'; };
+  var pick = '<div class="ap-parts" role="group" aria-label="' + esc(TN.lab) + '" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.2rem 0 .6rem"><span style="font-weight:600;margin-right:4px">' + esc(TN.lab) + '</span>'
+    + [2, 3, 4, 5, 6].map(function (n) { var on = n === np, dis = n > nS; return '<button type="button" data-ap-parts="' + n + '" aria-pressed="' + on + '"' + (dis ? ' disabled' : '') + ' style="min-width:44px;min-height:44px;border-radius:10px;border:1px solid ' + (on ? '#0e756e' : 'var(--line,#d5dbe3)') + ';background:' + (on ? '#0e756e' : 'var(--card,#fff)') + ';color:' + (on ? '#fff' : 'var(--txt,#1b2430)') + ';font:inherit;font-weight:600;cursor:pointer">' + n + '</button>'; }).join('') + '<span class="ap-cap" style="margin:0 0 0 4px">' + esc(TN.unit) + '</span></div>';
+  D._half = '<h3 class="ap-t">' + esc(T.half) + '</h3>' + pick + '<div class="ap-tab" style="overflow-x:auto"><table><thead><tr><th></th>' + head + '</tr></thead><tbody>'
+    + row(T.h_score, 'sc', function (v) { return nf(v, 2); }, true) + (P.some(function (p) { return p.d != null; }) ? row(T.h_dist, 'd', function (v) { return nf(v, 1) + ' mm'; }) : '') + row(T.h_gap, 'g', dur) + '</tbody></table></div><p class="an-n"><b>' + esc(msg) + '</b></p>';
   // essais
   if (D.ess.length) {
     var first = D.shots.find(function (s) { return s.t != null; }), tEss = first ? first.t - D.ess[0].t : null, mEss = mean(D.ess.filter(function (e) { return !isNaN(e.v); }).map(function (e) { return D.dec ? e.v : Math.floor(e.v + 1e-9); })), m10 = mean(D.shots.slice(0, 10).map(function (s) { return s.v; }));
@@ -411,6 +429,7 @@ function render() {
   try { c.innerHTML = others(D); } catch (e) { c.innerHTML = ''; console.error(e); }
 }
 window.addEventListener('storage', function (e) { if (e.key === KEY) render(); });
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-ap-parts]'); if (!b) return; try { localStorage.setItem('mts-sq-parts', b.getAttribute('data-ap-parts')); } catch (x) {} render(); var nb = document.querySelector('[data-ap-parts="' + b.getAttribute('data-ap-parts') + '"]'); if (nb) nb.focus(); });
 var last = null; setInterval(function () { var v = null; try { v = localStorage.getItem(KEY); } catch (e) {} if (v !== last) { last = v; render(); } }, 1500);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
 })();
