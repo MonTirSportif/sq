@@ -163,7 +163,7 @@ function render() {
     !P.hit && [T('Somme des 10 et des 9'), bG.hi, T('{0} dix + {1} neuf', bG.n10, bG.n9) + ' · ' + T('{0} % des coups', Math.round(bG.hi / shots.length * 100))],
   ].concat(tz ? [] : timeT));
   if (tz) tz.innerHTML = tiles(timeT);
-  let hs = `<h3>${T('Par série')}</h3>` + tiles([
+  let hs = `<h3 data-ps>${T('Par série')}</h3>` + tiles([
     [T('Moyenne des séries'), full.length ? virg(mean(tots), 1) : '–', T(full.length > 1 ? '{0} séries complètes' : '{0} série complète', full.length)],
     [T('Médiane des séries'), full.length ? virg(median(tots), 1) : '–'],
     [T('Écart type entre les séries'), f2(sdev(tots)), T('régularité d’une série à l’autre')],
@@ -201,7 +201,7 @@ function render() {
   } else {
     h += (P.hit ? '' : tiles(bandTiles(bG))) + `<p class="an-n">${T('Point moyen et diamètre du groupement : disponibles pour un match importé d’une cible SQ (positions des impacts).')}</p>`;
   }
-  h += `<h3>${T('Par série')}</h3>`;
+  h += `<h3 data-ps>${T('Par série')}</h3>`;
   if (gG) h += `<div class="an-mini">${ser.map((s, j) => { const g = groupStats(s.shots); return `<figure><button type="button" class="an-z" data-zg="${j}" aria-label="${T('Agrandir la cible de la série {0}', s.k + 1)}">${target(P, s.shots, g, P.R, true)}</button><figcaption><b>${s.name}</b> · ${f(s.tot)}${g ? `<br>⌀ ${virg(g.diam, 1)} mm` : ''}</figcaption></figure>`; }).join('')}</div>`;
   h += `<div class="an-tw"><table><thead><tr><th>${T('Série')}</th>${gG ? `<th>${T('Point moyen')}</th><th>${T('Position')}</th><th>${T('Diamètre')}</th><th>${T('Rayon moyen')}</th>` : ''}${P.hit ? '' : `<th>${T('Mouches')}</th><th>10</th><th>9</th><th>10 + 9</th><th>${T('Sous 9')}</th><th>${T('Détail sous 9')}</th>`}</tr></thead><tbody>` +
     ser.map(s => { const g = groupStats(s.shots), b = bands(s.shots, A);
@@ -300,7 +300,7 @@ function extra(P) {
     const z = zones(shots);
     hz += `<h3>${T('Répartition des impacts')}</h3>` + tiles([['10', z[10]], ['9', z[9]], ['8', z[8]], ['7', z[7]], [T('6 et moins'), z.low]]);
     const decOk = P.hasPos && !dec;
-    hz += `<h3>${T('Bilan des séries')}</h3><div class="an-tw"><table class="an-sm"><thead><tr><th>${T('Série')}</th><th>${T('Score')}</th>${decOk ? `<th>${T('Décimal')}</th>` : ''}<th class="l">${T('Composition des impacts')}</th></tr></thead><tbody>` +
+    hz += `<h3 data-ps>${T('Bilan des séries')}</h3><div class="an-tw"><table class="an-sm"><thead><tr><th>${T('Série')}</th><th>${T('Score')}</th>${decOk ? `<th>${T('Décimal')}</th>` : ''}<th class="l">${T('Composition des impacts')}</th></tr></thead><tbody>` +
       ser.map(s => `<tr><td>${s.name}</td><td class="b">${f(s.tot)}</td>${decOk ? `<td>${virg(sum(s.shots.map(x => x.sd)), 1)}</td>` : ''}<td class="l">${compo(zones(s.shots))}</td></tr>`).join('') +
       `<tr class="tot"><td>${T('Total')}</td><td class="b">${f(sum(shots.map(s => s.v)))}</td>${decOk ? `<td class="b">${virg(sum(shots.map(x => x.sd)), 1)}</td>` : ''}<td class="l">${compo(zones(shots))}</td></tr></tbody></table></div>`;
   }
@@ -318,7 +318,7 @@ function extra(P) {
   if (RS.length) {
     const dm = mean(RS.map(r => r.d)), sg = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${virg(Math.abs(v), 2)}`;
     const reg = RS.reduce((m, r) => r.sd < m.sd ? r : m), irr = RS.reduce((m, r) => r.sd > m.sd ? r : m);
-    h += `<h3>${T('Régularité dans les séries')}</h3><p class="an-n" style="margin-top:0">${T('Moyenne par coup en début et en fin de chaque série (première et seconde moitié de la série), et écart type des coups de la série.')}</p>` +
+    h += `<h3 data-ps>${T('Régularité dans les séries')}</h3><p class="an-n" style="margin-top:0">${T('Moyenne par coup en début et en fin de chaque série (première et seconde moitié de la série), et écart type des coups de la série.')}</p>` +
       `<div class="an-tw"><table class="an-sm"><thead><tr><th>${T('Série')}</th><th>${T('Début de série')}</th><th>${T('Fin de série')}</th><th>${T('Écart')}</th><th>${T('Écart type')}</th></tr></thead><tbody>` +
       RS.map(r => `<tr><td>${r.s.name}</td><td>${virg(r.m1, 2)}</td><td>${virg(r.m2, 2)}</td><td class="b ${r.d < 0 ? 'neg' : r.d > 0 ? 'pos' : ''}">${sg(r.d)}</td><td>${virg(r.sd, 2)}</td></tr>`).join('') +
       `</tbody></table></div><p class="an-n"><b>` + (Math.abs(dm) < 0.15 ? T('Séries régulières : pas de différence nette entre le début et la fin des séries.') : dm < 0 ? T('En moyenne, la fin de série est plus faible que le début ({0} point par coup).', sg(dm)) : T('En moyenne, la fin de série est meilleure que le début ({0} point par coup).', sg(dm))) + '</b>' +

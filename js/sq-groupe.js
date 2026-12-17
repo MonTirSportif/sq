@@ -508,7 +508,7 @@
     flush().then(function (n) { if (n) { window.dispatchEvent(new Event('mts-sqg-synced')); var m = $('#sqg-rm') || $('#sqg-pm'); if (m) msg(m, n + ' ' + K.sent_n, true); } start(); });
   });
   window.addEventListener('offline', function () { if (user && membre) { OFF = true; start(); } });
-  /* Ma feuille de match SQ : enregistrement automatique dans le compte après un import depuis la cible SQ */
+  /* Mes matchs SQ : enregistrement automatique dans le compte après un import depuis la cible SQ */
   var AUTO = {
     fr: { ok: 'Match enregistré dans votre compte SQ Air.', dup: 'Ce match est déjà dans votre compte SQ Air.', login: 'Connectez-vous ci-dessous pour enregistrer vos matchs dans votre compte SQ Air.', prof: 'Complétez votre profil ci-dessous pour enregistrer vos matchs dans votre compte SQ Air.' },
     en: { ok: 'Match saved to your SQ Air account.', dup: 'This match is already in your SQ Air account.', login: 'Log in below to save your matches to your SQ Air account.', prof: 'Complete your profile below to save your matches to your SQ Air account.' },

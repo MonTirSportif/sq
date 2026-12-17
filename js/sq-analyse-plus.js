@@ -215,7 +215,7 @@ function spatial(D) {
       var tops = []; cs.forEach(function (c, i) { if (c && c === ms) tops.push((i || 12) + ' h'); });
       mini += '<div class="ap-mini"><b>S' + (si + 1) + '</b>' + svg(160, 160, g3, T.rose + ' S' + (si + 1)) + '<small>' + esc(ms ? fm(T.rose_ser_v, { h: tops.join(', '), n: ms }) : T.rose_ser_0) + '</small></div>';
     }
-    if (nser > 1) h += '<h3 class="ap-t">' + esc(T.rose_ser) + '</h3><style>.ap-minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.ap-mini{border:1px solid var(--line,#d5dbe3);border-radius:12px;padding:8px;text-align:center}.ap-mini b{display:block}.ap-mini svg{width:100%;max-width:160px;height:auto}.ap-mini small{display:block;color:var(--mut,#5a6676);font-size:.82rem}</style><div class="ap-minis">' + mini + '</div><p class="ap-cap">' + esc(T.rose_ser_h) + '</p>';
+    if (nser > 1) h += '<h3 class="ap-t" data-ps>' + esc(T.rose_ser) + '</h3><style>.ap-minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.ap-mini{border:1px solid var(--line,#d5dbe3);border-radius:12px;padding:8px;text-align:center}.ap-mini b{display:block}.ap-mini svg{width:100%;max-width:160px;height:auto}.ap-mini small{display:block;color:var(--mut,#5a6676);font-size:.82rem}</style><div class="ap-minis">' + mini + '</div><p class="ap-cap">' + esc(T.rose_ser_h) + '</p>';
   }
   // distance au centre coup par coup
   var dist = D.shots.map(function (s) { return s.x != null ? Math.hypot(s.x, s.y) : null; });
@@ -256,7 +256,7 @@ function distBySeries(D, dist) {
   for (var k = 0; k < nS; k++) { var v = []; D.shots.forEach(function (s, i) { if (s.ser === k && dist[i] != null) v.push(dist[i]); }); if (v.length) R.push({ k: k, m: mean(v), lo: Math.min.apply(null, v), hi: Math.max.apply(null, v), sd: v.length > 1 ? Math.sqrt(mean(v.map(function (x) { var d = x - mean(v); return d * d; }))) : null }); }
   if (R.length < 2) return '';
   var best = R.reduce(function (a, r) { return r.m < a.m ? r : a; }), mm = function (v) { return v == null ? '–' : nf(v, 1) + ' mm'; };
-  return '<h3 class="ap-t">' + esc(TD[0]) + '</h3><div class="ap-tab" style="overflow-x:auto"><table><thead><tr><th scope="col">' + esc(TD[1]) + '</th><th scope="col">' + esc(TD[2]) + '</th><th scope="col">' + esc(TD[3]) + '</th><th scope="col">' + esc(TD[4]) + '</th><th scope="col">' + esc(TD[5]) + '</th></tr></thead><tbody>'
+  return '<h3 class="ap-t" data-ps>' + esc(TD[0]) + '</h3><div class="ap-tab" style="overflow-x:auto"><table><thead><tr><th scope="col">' + esc(TD[1]) + '</th><th scope="col">' + esc(TD[2]) + '</th><th scope="col">' + esc(TD[3]) + '</th><th scope="col">' + esc(TD[4]) + '</th><th scope="col">' + esc(TD[5]) + '</th></tr></thead><tbody>'
     + R.map(function (r) { var b = r === best; return '<tr' + (b ? ' style="font-weight:700"' : '') + '><th scope="row">S' + (r.k + 1) + '</th><td>' + mm(r.m) + '</td><td>' + mm(r.lo) + '</td><td>' + mm(r.hi) + '</td><td>' + mm(r.sd) + '</td></tr>'; }).join('')
     + '</tbody></table></div><p class="ap-cap">' + esc(TD[6]) + '</p>';
 }
@@ -279,7 +279,7 @@ function paceBySeries(D, med) {
     rows += '<tr><th scope="row">S' + (k + 1) + '</th><td>' + nf(sc, D.dec ? 1 : 0) + '</td><td>' + (gp.length ? dur(mean(gp)) : '–') + '</td><td>' + (gp.length ? dur(Math.min.apply(null, gp)) : '–') + '</td><td>' + (gp.length ? dur(Math.max.apply(null, gp)) : '–') + '</td><td>' + fv(q.length ? mean(q.map(function (s) { return s.v; })) : null) + '</td><td>' + fv(l.length ? mean(l.map(function (s) { return s.v; })) : null) + '</td></tr>';
   }
   if (!rows) return '';
-  return '<h3>' + esc(TP[1]) + '</h3><div class="ap-tab" style="overflow-x:auto"><table style="max-width:none"><thead><tr><th scope="col">' + esc(TP[2]) + '</th><th scope="col">' + esc(TP[3]) + '</th><th scope="col">' + esc(TP[4]) + '</th><th scope="col">' + esc(TP[5]) + '</th><th scope="col">' + esc(TP[6]) + '</th><th scope="col">' + esc(TP[7]) + '</th><th scope="col">' + esc(TP[8]) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="ap-cap">' + esc(fm(TP[9], { t: dur(med) })) + '</p>';
+  return '<h3 data-ps>' + esc(TP[1]) + '</h3><div class="ap-tab" style="overflow-x:auto"><table style="max-width:none"><thead><tr><th scope="col">' + esc(TP[2]) + '</th><th scope="col">' + esc(TP[3]) + '</th><th scope="col">' + esc(TP[4]) + '</th><th scope="col">' + esc(TP[5]) + '</th><th scope="col">' + esc(TP[6]) + '</th><th scope="col">' + esc(TP[7]) + '</th><th scope="col">' + esc(TP[8]) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="ap-cap">' + esc(fm(TP[9], { t: dur(med) })) + '</p>';
 }
 function temporal(D) {
   if (!D.hasTime) return '<p class="an-n">' + esc(T.notime) + '</p>';

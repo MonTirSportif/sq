@@ -169,7 +169,7 @@ function posSeries(m,t){
     let heat='';a.forEach(p=>{heat+=`<circle cx="${p.x}" cy="${p.y}" r="${t.pas*0.9}" fill="url(#sqa-hs)"/>`});
     let tg=target(t,a,R);const cut=tg.indexOf('<g><circle cx');const at=cut>=0?cut:tg.lastIndexOf('</svg>');tg=tg.slice(0,at)+defs+heat+tg.slice(at);
     return `<div class="sqa-card sqa-chart sqa-ps"><h3>Série ${k}</h3>${tg}<p class="sqa-note" style="margin:.4rem 0 0">Gauche ${pc(L)} · droite ${pc(1-L)}<br>Haut ${pc(U)} · bas ${pc(1-U)}<br>Groupement moyen : ${sg(mx)} mm / ${sg(my)} mm</p></div>`}).join('');
-  return `<h4 class="st-h">Par série</h4><div class="sqa-psg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:.8rem;align-items:start">${cards}</div><p class="sqa-note">Même échelle pour toutes les séries. Groupement moyen : horizontal / vertical, positif vers la droite / vers le haut.</p>`;
+  return `<h4 class="st-h" data-ps>Par série</h4><div class="sqa-psg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:.8rem;align-items:start">${cards}</div><p class="sqa-note">Même échelle pour toutes les séries. Groupement moyen : horizontal / vertical, positif vers la droite / vers le haut.</p>`;
 }
 function position(data,dec,opt){
   data=norm(data);

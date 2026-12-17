@@ -1,6 +1,6 @@
 /* MonTirSportif – site SQ : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-sq-2026-12-17-bibliotheque-feuille';
+var VERSION = 'mts-sq-2026-12-17-par-serie';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -77,8 +77,9 @@ var PRECACHE = [
   "js/reglage-clics.js?v=20261208rc",
   "js/analyse-i18n.js?v=20261208i18n",
   "js/analyse-seance.js?v=20261209ln",
-  "js/sq-analyse-plus.js?v=20261216parts",
-  "js/analyse-match.js?v=20261216parts",
+  "js/sq-analyse-plus.js?v=20261217ps",
+  "js/analyse-match.js?v=20261217ps",
+  "js/an-ps.js?v=2",
   "js/analyse-match.js?v=20261208i18n",
   "js/brotli-decode.min.js",
   "en/analyser-seance.html",
@@ -117,7 +118,7 @@ var PRECACHE = [
   "img/sportquantum-logo.webp",
   "js/listen.js?v=20261207pt",
   "js/sq-statut.js?v=20261208off",
-  "js/nav.js?v=20261217wip",
+  "js/nav.js?v=20261217mm",
   "js/search.js?v=20261207ptq14",
   "js/share.js?v=20261207ptq14",
   "manifest.webmanifest"
