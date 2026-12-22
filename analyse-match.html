@@ -161,13 +161,16 @@ html.an-lock{overflow:hidden}
 :is(#fm,.fmx) .tile{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
 :is(#fm,.fmx) .tile b{display:block;font-family:var(--display);font-size:1.9rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
 :is(#fm,.fmx) .tile span{font-size:.8rem;color:var(--muted)}
+:is(#fm,.fmx) .tile b{white-space:nowrap}
+:is(#fm,.fmx) .tile span{overflow-wrap:anywhere;hyphens:auto}
 :is(#fm,.fmx) .tile.fm-hero{grid-column:span 3;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft)}
 :is(#fm,.fmx) .tile.fm-hero b{font-size:3.2rem}
+@media (max-width:480px){:is(#fm,.fmx) .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#fm,.fmx) .tile.fm-hero{grid-column:span 2}}
 :is(#fm,.fmx) .pill{display:inline-block;font-size:.8rem;border-radius:999px;padding:2px 10px;border:1px solid currentColor;font-weight:600}
 :is(#fm,.fmx) .pill.up{color:var(--good)}
 :is(#fm,.fmx) .pill.down{color:var(--accent)}
 :is(#fm,.fmx) .pill.flat{color:var(--muted)}
-:is(#fm,.fmx) .scroll{overflow-x:auto}
+main .scroll{overflow-x:auto;max-width:100%}
 :is(#fm,.fmx) table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 :is(#fm,.fmx) th,:is(#fm,.fmx) td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 :is(#fm,.fmx) th{font-family:var(--display);font-weight:600;color:var(--muted);background:var(--soft)}
