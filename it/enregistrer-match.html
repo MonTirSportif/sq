@@ -616,7 +616,7 @@
 <script defer="" src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
 </footer>
 <script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
-<script src="../js/sq-analyse.js?v=20261217ps"></script>
+<script src="../js/sq-analyse.js?v=20261222l"></script>
 <script>
 (function(){
 'use strict';
@@ -828,7 +828,7 @@ function drawSeries(S){
   for(let k=0;k<=steps;k++){const v=lo+(hi-lo)*k/steps;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="${css('--muted')}">${fmt(v,D.dec&&(hi-lo)<10)}</text>`}
   for(let i=0;i<D.n;i++)g+=`<text x="${x(i)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="${css('--muted')}">S${i+1}</text>`;
   const avg=known.reduce((a,v)=>a+v,0)/known.length;
-  g+=`<line x1="${L}" x2="${W-R}" y1="${y(avg)}" y2="${y(avg)}" stroke="${css('--muted')}" stroke-dasharray="2 3"/><text x="${L+4}" y="${y(avg)-5}" font-size="10" fill="${css('--muted')}">avg. ${fmt(avg,true)}${known.length>1?` · σ ${f2(sdev(known))}`:''}</text>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(avg)}" y2="${y(avg)}" stroke="${css('--muted')}" stroke-dasharray="2 3"/><text x="${L+4}" y="${y(avg)-5}" font-size="10" fill="${css('--muted')}">media ${fmt(avg,true)}${known.length>1?` · σ ${f2(sdev(known))}`:''}</text>`;
   const pts=vals.map((v,i)=>v===null?null:[x(i),y(v)]).filter(Boolean);
   if(pts.length>1){g+=`<path d="M${pts[0][0]},${y(lo)} L${pts.map(p=>p.join(',')).join(' L')} L${pts[pts.length-1][0]},${y(lo)} Z" fill="${css('--ink')}" fill-opacity=".07"/>`;
     g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${css('--ink')}" stroke-width="2"/>`}
@@ -877,7 +877,7 @@ function drawTargets(){
     const val=r.p===null?'–':hit?Math.round(r.p*100)+' %':r.avg.toFixed(D.dec?2:2).replace('.',',');
     const sub=hit?`${r.sum} / ${r.tot} colpiti`:`${r.tot} colpo${r.tot>1?'s':''}`;
     const tag=weak?(hit?'più mancato':'il più debole'):top?(hit?'più colpito':'il migliore'):'';
-    return `<div class="tg${weak?' weak':''}${top?' top':''}"><span>${D.ser?'Gong':byT?'Target':'Shot'} ${k+1}</span>
+    return `<div class="tg${weak?' weak':''}${top?' top':''}"><span>${D.ser?'Gong':byT?'Bersaglio':'Colpo'} ${k+1}</span>
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${rad}" fill="none" stroke="${line}" stroke-width="7"/>${arc}<circle cx="32" cy="32" r="12" fill="#121212"/><circle cx="32" cy="32" r="4" fill="none" stroke="#f6f5f0" stroke-width="1"/></svg>
       <b>${val}</b><span>${sub}</span>${tag?`<em>${tag}</em>`:''}</div>`}).join('');
 }
@@ -1089,9 +1089,9 @@ function sqEssais(){const v=M.sqv;if(!v||!v.shots)return[];return v.shots.filter
 function summary(){
   const D=d(),S=stats(M);
   const lines=[`${M.name||'Match'} · ${D.code} ${D.label} · ${CATN[M.cat||'S1']}${M.date?' · '+new Date(M.date).toLocaleDateString('it-IT'):''}`];
-  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · moy. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'C':'M'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
+  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · media ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'C':'M'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
   {const es=sqEssais();if(es.length)lines.push(`Colpi di prova (non contati): ${es.map(p=>D.dec?fmt(Math.round(p.sd*10)/10,true):Math.floor(p.sd+1e-9)).join(' ')}`)}
-  lines.push(`Total: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} colpi su ${N()})`}`);
+  lines.push(`Totale: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} colpi su ${N()})`}`);
   if(S.avg!==null&&D.kind!=='hit')lines.push(`Media per colpo: ${S.avg.toFixed(2).replace('.',',')}${S.sdShot!=null?` · dev. std. ${f2(S.sdShot)}`:''}`);
   if(S.sdSer!=null)lines.push(`Deviazione standard delle serie: ${f2(S.sdSer)}`);
   if(D.mouche)lines.push(`Mouche: ${S.mo}`);
@@ -1158,7 +1158,7 @@ let jspdfP=null;
 function loadJsPDF(){if(window.jspdf)return Promise.resolve();if(jspdfP)return jspdfP;
   jspdfP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='../js/jspdf.umd.min.js';s.onload=()=>ok();s.onerror=()=>{jspdfP=null;ko(new Error('jsPDF'))};document.head.appendChild(s)});return jspdfP}
 function imgData(src){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);ok({d:c.toDataURL('image/png'),w:im.naturalWidth,h:im.naturalHeight})}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src=src})}
-const pdfTxt=s=>String(s??'').replace(/✱/g,'*').replace(/≈ ?/g,'moy. ').replace(/σ ?/g,'dev. std. ').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/ | /g,' ');
+const pdfTxt=s=>String(s??'').replace(/✱/g,'*').replace(/≈ ?/g,'media ').replace(/σ ?/g,'dev. std. ').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/ | /g,' ');
 function svgPng(svg,px){
   return new Promise(ok=>{try{let s=new XMLSerializer().serializeToString(svg);if(!/xmlns=/.test(s))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
     const vb=(svg.getAttribute('viewBox')||'0 0 100 60').trim().split(/[\s,]+/).map(Number),r=vb[3]/vb[2];
@@ -1177,7 +1177,7 @@ async function pdfSq(doc,P){
     if(svg)P.y+=await put(svg,cw)+2;c.querySelectorAll('.sqa-note').forEach(n=>note(n.textContent));P.y+=3};
   doc.addPage();P.y=16;
   doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(27,36,48);doc.text('Analisi del bersaglio SQ',mL,P.y+4);P.y+=8;
-  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,120,135);doc.text(pdfTxt(`Punteggi ${dec?'in decimals':'in whole points'} · * : mouche (X)`),mL,P.y+2);P.y+=6;
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,120,135);doc.text(pdfTxt(`Punteggi ${dec?'in decimali':'in punti interi'} · * : mouche (X)`),mL,P.y+2);P.y+=6;
   // Cibles
   const C=parse(SQA.cibles(v,dec)),top=C.querySelector('.sqa-top');
   if(top){P.head('Bersagli',90);const w=78,y0=P.y;const hh=await put(top.querySelector('svg'),w,mL,1200);const x=mL+w+8;let yy=y0+4;

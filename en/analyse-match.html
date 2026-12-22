@@ -29,11 +29,11 @@
 <meta property="og:locale" content="en_GB">
 <link rel="preload" href="https://pistol.montirsportif.com/fonts/luciole-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/site.css?v=20261213stab2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MonTirSportif – SQ","item":"https://sq.montirsportif.com/en/"},{"@type":"ListItem","position":2,"name":"Analyse my session","item":"https://sq.montirsportif.com/en/analyse-match.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Match analysis","description":"Scan the SQ target’s QR code or paste its share link: the score, group, progression and time management of your session appear straight away. Everything is calculated on your device.","inLanguage":"en-GB","mainEntityOfPage":"https://sq.montirsportif.com/en/analyse-match.html","url":"https://sq.montirsportif.com/en/analyse-match.html","image":"https://sq.montirsportif.com/img/sqair/ludique-jeux.jpg","dateModified":"2026-12-22","author":{"@type":"Organization","name":"MonTirSportif","url":"https://www.montirsportif.com/"},"publisher":{"@type":"Organization","name":"MonTirSportif","url":"https://www.montirsportif.com/","logo":{"@type":"ImageObject","url":"https://sq.montirsportif.com/img/logo.png"}}}</script>
 <style>.home-tools{margin:0 0 1rem}.home-tools .print-btn{margin-left:0;display:inline-block;text-decoration:none}.nav-site-btn{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important;font-weight:600}@media print{.home-tools{display:none}}</style>
 <style>.tile .soon{margin-top:.3rem;font-weight:700;color:var(--t);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}.nav-ext{margin-left:auto}</style>
 <style>#lib-btn{font:inherit;font-size:.9rem;color:var(--mut);background:none;border:0;padding:.35rem .65rem;border-radius:99px;cursor:pointer;white-space:nowrap}#lib-btn:hover,#lib-btn[aria-expanded="true"]{background:var(--card);color:var(--txt)}#lib-btn.on,#prep-btn.on{color:#fff;background:var(--navc)}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MonTirSportif – SQ","item":"https://sq.montirsportif.com/en/"},{"@type":"ListItem","position":2,"name":"Analyse my session","item":"https://sq.montirsportif.com/en/analyse-match.html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Match analysis","description":"Scan the SQ target’s QR code or paste its share link: the score, group, progression and time management of your session appear straight away. Everything is calculated on your device.","inLanguage":"en-GB","mainEntityOfPage":"https://sq.montirsportif.com/en/analyse-match.html","url":"https://sq.montirsportif.com/en/analyse-match.html","image":"https://sq.montirsportif.com/img/sqair/ludique-jeux.jpg","dateModified":"2026-11-24","author":{"@type":"Organization","name":"MonTirSportif","url":"https://www.montirsportif.com/"},"publisher":{"@type":"Organization","name":"MonTirSportif","url":"https://www.montirsportif.com/","logo":{"@type":"ImageObject","url":"https://sq.montirsportif.com/img/logo.png"}}}</script>
 <style>
 #an{--acc:#e4572e;font-variant-numeric:tabular-nums}
 #an .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-top:1rem;min-width:0}
@@ -364,9 +364,7 @@ main .scroll{overflow-x:auto;max-width:100%}
 #fmTitle .code{display:block;font-size:.5em;color:var(--mut);margin-top:.25em;letter-spacing:.02em}
 @media (max-width:560px){:is(#fm,.fmx) .tg b{font-size:1.2rem}:is(#fm,.fmx) .lpnav b{font-size:1.25rem}}
 </style>
-<style>#stResume svg.chart{display:block;width:100%;max-width:640px!important;height:auto}</style>
-<style>#an-stats #fm>*:not(#blkStats){display:none!important}#an-stats #fm #blkStats{display:flex!important}#an-stats #sqaHint{display:none!important}</style>
-<link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
+<style>#an-stats #fm>*{display:none!important}.fmx h4.st-h{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:.4rem 0 0;letter-spacing:.02em;color:var(--ink)}</style>
 <style>
 /* Analyses spatiale, temporelle et autres repères (js/sq-analyse-plus.js) */
 .ap-grid{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:16px;align-items:start;margin:8px 0}
@@ -377,11 +375,13 @@ main .scroll{overflow-x:auto;max-width:100%}
 .ap-c{background:var(--card);border:1px solid var(--line);border-left:5px solid #14E5BF;border-radius:8px;padding:10px 12px}
 .ap-c.warn{border-left-color:#e0a100}.ap-c.good{border-left-color:#08705F}
 .ap-c h4{margin:0 0 4px;font-size:.95rem}.ap-v{font-size:1.4rem;font-weight:700;line-height:1.2}.ap-s{font-size:.875rem;color:var(--mut);margin-top:2px}.ap-h{font-size:.9rem;margin:6px 0 0}
+.an-part{margin:1.6rem 0 .6rem;padding:.7rem 1rem;border-left:4px solid #0e756e;background:color-mix(in srgb,#0e756e 8%,transparent);border-radius:0}.an-part h2{display:flex;align-items:center;gap:.55rem;margin:0}.an-part p{margin:.25rem 0 0;font-size:.92rem;color:var(--mut,#5b6876)}.an-pn{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#0e756e;color:#fff;font-size:1rem;flex:none}#an h3.an-h{font-family:inherit;font-size:1.25rem;text-transform:none;letter-spacing:0;color:var(--txt,#1c2430);margin:0 0 .2rem}@media print{.an-part{break-after:avoid}}
 .ap-t{font-size:1.05rem;margin:20px 0 6px}.ap-cap{font-size:.875rem;color:var(--mut);margin:4px 0}
 .ap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0 0;font-size:.875rem;color:var(--mut)}.ap-leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
 .ap-tab table{border-collapse:collapse;width:100%;max-width:560px;font-size:.95rem}.ap-tab th,.ap-tab td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right}.ap-tab th[scope=row],.ap-tab thead th:first-child{text-align:left}
 @media print{.ap-c{break-inside:avoid}.ap-svg{break-inside:avoid}}
 </style>
+<link rel="stylesheet" href="https://pistol.montirsportif.com/css/mts-commun.css">
 </head>
 <body>
 <a class="skip-link" href="#analyse-match">Skip to content</a>
@@ -389,191 +389,197 @@ main .scroll{overflow-x:auto;max-width:100%}
 <nav id="nav"><a href="index.html">Home</a><a class="on" href="outils-entrainement.html" style="--navc:#0e756e">Training tools</a><a href="tir-de-precision.html">Precision shooting</a><a href="jeux.html">Games</a><a href="suivi.html">Tracking</a><a href="annonce.html">Shot calling</a><a href="groupe-utilisateurs.html">Users group</a><a href="gerer-compte.html">My account</a><a href="enregistrer-match.html">Log a session</a><a href="a-propos.html">About</a></nav><button aria-label="Search the site" class="srch-btn" id="srch-btn" title="Search (/ key)" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" stroke-width="2.2"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.4" x1="15.5" x2="21" y1="15.5" y2="21"></line></svg><span>Search</span></button></div></header>
 <main class="view on" id="analyse-match" style="--acc:#0e756e">
 <div class="theme-head"><img class="th-illus" src="../img/illus/scatt-14e5bf.svg" alt="" width="400" height="300"><a class="back" href="groupe-utilisateurs.html">← The users group</a><div class="kicker">The SQ Air group · step 3 of 4</div><h1>Match analysis</h1>
-<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-11">Updated 11 December 2026</time></p><p class="lead">The score, the consistency of the series, the group, the progression and the time management of the match open in My SQ matches. Everything is calculated on your device: nothing is sent.</p><nav class="gsq-steps" aria-label="The SQ Air group in four steps"><ol><li><a href="gerer-compte.html"><span>1</span>My account</a></li><li><a href="enregistrer-match.html"><span>2</span>My SQ matches</a></li><li><a href="analyse-match.html" aria-current="page"><span>3</span>Match analysis</a></li><li><a href="comparer-matchs.html"><span>4</span>Compare my matches</a></li></ol></nav><nav class="somm" aria-label="Contents"><p class="somm-t">Contents</p><ul><li><a href="#statistics">Statistics</a></li><li><a href="#1-the-score">1. The score</a></li><li><a href="#2-the-group-on-the-target">2. The group on the target</a></li><li><a href="#3-progression">3. Progression</a></li><li><a href="#4-time-management">4. Time management</a></li><li><a href="#5-misses-by-sector">5. Misses by sector</a></li><li><a href="#6-spatial-analysis">6. Spatial analysis</a></li><li><a href="#7-time-analysis">7. Time analysis</a></li><li><a href="#8-other-markers">8. Other markers</a></li><li><a href="#9-action-plan">9. Action plan</a></li><li><a href="#an-info">Session details</a></li><li><a href="#10-coachs-notes">10. Coach’s notes</a></li></ul></nav></div><section id="session-details"><div id="an" data-no-i18n>
+<p class="maj" style="font-size:.85rem;color:var(--mut,#5a6676);margin:.2rem 0 .6rem"><time datetime="2026-12-22">Updated 22 December 2026</time></p><p class="lead">The match opened in My SQ matches, analysed in four parts: the score (the value of the shots), the spatial analysis (where the shots land), the time analysis (the timing) and the space-time analysis (timing and shot positions together). Everything is calculated on your device: nothing is sent.</p><nav class="gsq-steps" aria-label="The SQ Air group in four steps"><ol><li><a href="gerer-compte.html"><span>1</span>My account</a></li><li><a href="enregistrer-match.html"><span>2</span>My SQ matches</a></li><li><a href="analyse-match.html" aria-current="page"><span>3</span>Match analysis</a></li><li><a href="comparer-matchs.html"><span>4</span>Compare my matches</a></li></ol></nav><nav class="somm" aria-label="Contents"><p class="somm-t">Contents</p><div class="somm-cols"><div class="somm-grp"><p class="somm-g">1. Score analysis</p><ul><li><a href="#le-score">The overall score</a></li><li><a href="#les-chiffres-du-match">The match in figures</a></li><li><a href="#la-repartition-des-impacts">The distribution of the shots</a></li><li><a href="#autres-reperes">Other indicators</a></li><li><a href="#le-score-par-serie">The score by series</a></li><li><a href="#les-series-sq">The series (SQ)</a></li><li><a href="#la-progression">The progression</a></li><li><a href="#le-rang-dans-la-serie">The position in the series</a></li></ul></div><div class="somm-grp"><p class="somm-g">2. Spatial analysis</p><ul><li><a href="#les-cibles-sq">The targets (SQ)</a></li><li><a href="#position-des-impacts">Shot positions</a></li><li><a href="#le-groupement">The group</a></li><li><a href="#forme-et-direction">Shape and direction</a></li><li><a href="#les-erreurs-par-secteur">Misses by sector</a></li></ul></div><div class="somm-grp"><p class="somm-g">3. Time analysis</p><ul><li><a href="#la-duree-du-match">The duration of the match</a></li><li><a href="#le-rythme-du-tir">The shooting rhythm</a></li><li><a href="#la-gestion-du-temps">Time management</a></li></ul></div><div class="somm-grp"><p class="somm-g">4. Space-time analysis</p><ul><li><a href="#groupement-et-rythme">Group and rhythm</a></li><li><a href="#debut-et-fin-de-match">Start and end of the match</a></li><li><a href="#les-longues-attentes">The long waits</a></li></ul></div><div class="somm-grp"><p class="somm-g">5. The debrief</p><ul><li><a href="#plan-daction">Action plan</a></li><li><a href="#an-info">Session details</a></li><li><a href="#remarques-de-lentraineur">Coach’s notes</a></li></ul></div></div></nav></div><section id="informations-de-la-seance"><div id="an">
 <div class="card an-sel"><div class="anpick" data-no-i18n style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin:.6rem 0 .4rem"><label for="anPick" style="display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.95rem;flex:1 1 320px;max-width:560px">Match analysed<select id="anPick" style="font:inherit;font-weight:400;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--txt)"></select></label><a class="btn2 btnlink" href="comparer-matchs.html" style="min-height:44px;display:inline-flex;align-items:center">Compare my matches →</a></div><div id="an-head" hidden><p class="who" id="an-who">—</p><div class="chips" id="an-meta"></div><p class="an-n" id="an-note"></p></div></div>
 <div id="an-empty" class="card" hidden><p style="margin:0">No session analysed yet: scan the SQ’s QR code or paste its share link above.</p></div>
 <div id="an-app" hidden>
 <div id="an-stats"><div id="fm"><span id="fmTitle" hidden></span>
-<!-- 1. Récupérer les scores -->
-<div class="card blk" id="blkGet">
-<div class="blkhead"><h2 id="import-the-scores"><span class="num">1</span>Import the scores</h2><button class="btn2" id="newM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span class="lbl">New match</span></button></div>
-<div class="meta">
-<label for="disc">Event
+  
+  <div class="card blk" id="blkGet">
+    <div class="blkhead"><h2 id="recuperer-les-scores"><span class="num">1</span>Import the scores</h2><button id="newM" class="btn2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">New match</span></button></div>
+    <div class="meta">
+      <label for="disc">Event
         <select id="disc">
-<option value="p10">10 m air pistol</option>
-<option value="vit10">10 m rapid fire pistol</option>
-<option value="v37">3/7 rapid fire pistol (shooting school)</option>
-<option value="std10">10 m standard pistol</option>
-<option value="c10">10 m air rifle</option>
-<option value="c3x20">3x20 rifle (shooting school)</option>
-<option value="cm10">10 m running target (shooting school)</option>
-<option value="p25">25 m pistol</option>
-<option value="vo25">25 m rapid fire pistol</option>
-<option value="std25">25 m standard pistol</option>
-<option value="pc25">25 m centre-fire pistol</option>
-<option value="p50">50 m pistol (free pistol)</option>
-<optgroup label="TAR · Tir aux Armes Réglementaires">
-<option value="t830">830 · Pistol / revolver, modern service arms</option>
-<option value="t831">831 · Service rapid fire</option>
-<option value="t832">832 · Pistol / revolver, historical service arms</option>
-<option value="t810">810 · Bolt-action rifle</option>
-<option value="t811">811 · Modified rifle, large calibre</option>
-<option value="t812">812 · Modified rifle, small calibre</option>
-<option value="t813">813 · Any rifle, seated</option>
-<option value="t815">815 · Semi-automatic rifle, large calibre</option>
-<option value="t816">816 · Semi-automatic rifle, small calibre</option>
-<option value="t820">820 · Military training rifle</option>
-<option value="t821">821 · Semi-automatic .22 LR rifle</option>
-<option value="t822">822 · Training rifle, seated</option>
-<option value="t823">823 · Military match rifle</option>
-</optgroup>
-</select>
-</label>
-<label for="cat">Shooter’s category
+          <option value="p10">10 m air pistol</option>
+          <option value="vit10">10 m rapid fire pistol</option>
+          <option value="v37">3/7 rapid fire pistol (shooting school)</option>
+          <option value="std10">10 m standard pistol</option>
+          <option value="c10">10 m air rifle</option>
+          <option value="c3x20">3x20 rifle (shooting school)</option>
+          <option value="cm10">10 m running target (shooting school)</option>
+          <option value="p25">25 m pistol</option>
+          <option value="vo25">25 m rapid fire pistol</option>
+          <option value="std25">25 m standard pistol</option>
+          <option value="pc25">25 m centre-fire pistol</option>
+          <option value="p50">50 m pistol (free pistol)</option>
+          <optgroup label="TAR · Tir aux Armes Réglementaires">
+          <option value="t830">830 · Pistol / revolver, modern service arms</option>
+          <option value="t831">831 · Service rapid fire</option>
+          <option value="t832">832 · Pistol / revolver, historical service arms</option>
+          <option value="t810">810 · Bolt-action rifle</option>
+          <option value="t811">811 · Modified rifle, large calibre</option>
+          <option value="t812">812 · Modified rifle, small calibre</option>
+          <option value="t813">813 · Any rifle, seated</option>
+          <option value="t815">815 · Semi-automatic rifle, large calibre</option>
+          <option value="t816">816 · Semi-automatic rifle, small calibre</option>
+          <option value="t820">820 · Military training rifle</option>
+          <option value="t821">821 · Semi-automatic .22 LR rifle</option>
+          <option value="t822">822 · Training rifle, seated</option>
+          <option value="t823">823 · Military match rifle</option>
+          </optgroup>
+        </select>
+      </label>
+      <label for="cat">Shooter’s category
         <select id="cat">
-<option value="PO">Poussin (shooting school)</option>
-<option value="BE">Benjamin (shooting school)</option>
-<option value="MI">Minime (shooting school)</option>
-<option value="CA">Cadet</option>
-<option value="JU">Junior</option>
-<option value="S1">Senior 1</option>
-<option value="S2">Senior 2</option>
-<option value="S3">Senior 3</option>
-<option value="D1">Dame 1</option>
-<option value="D2">Dame 2</option>
-<option value="D3">Dame 3</option>
-</select>
-</label>
-<label for="mDate">Date<input id="mDate" type="date"/></label>
-<label for="mName">Match or session<input id="mName" placeholder="Championship, training…" type="text"/></label>
-</div>
-<p class="fmt" id="fmtInfo"></p>
-<h3 class="sub3">From an SQ target</h3>
-<div class="imp">
-<button class="imp-b main" id="sqScan" type="button"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><b>Scan</b><small>the SQ QR code</small></button>
-<button class="imp-b" id="sqImp" title="Import the CSV export of the SQ electronic target (Sport Quantum)" type="button"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M12 11v6M9 14l3 3 3-3"></path></svg><b>File</b><small>SQ CSV export</small></button><input accept=".csv,text/csv" hidden="" id="sqFile" type="file"/>
-<button aria-controls="sqLinkRow" aria-expanded="false" class="imp-b" id="sqLinkTog" type="button"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg><b>Link</b><small>paste the sqm.app link</small></button>
-</div>
-<div class="linkrow" hidden="" id="sqLinkRow"><input aria-label="SQ target share link" id="sqLink" inputmode="url" placeholder="https://sqm.app/s?s=…" type="url"/><button class="btn1" id="sqLinkBtn" type="button">Import</button></div>
-<p class="muted" style="margin:0">The sheet fills itself in: shots, sighters, date and inner tens.</p>
-<div class="sharep" hidden="" id="scanPanel">
-<div class="row" style="justify-content:space-between"><h3 class="sub3" style="margin:0">Point at the SQ QR code</h3><button id="scanClose" type="button">Close</button></div>
-<div class="scanbox"><video id="scanVid" muted="" playsinline=""></video><span aria-hidden="true" class="scanframe"></span></div>
-<p aria-live="polite" class="muted" id="scanInfo" style="margin:0">Allow the camera, then frame the QR code in the square.</p>
-</div>
-</div>
+          <option value="PO">Poussin (shooting school)</option>
+          <option value="BE">Benjamin (shooting school)</option>
+          <option value="MI">Minime (shooting school)</option>
+          <option value="CA">Cadet</option>
+          <option value="JU">Junior</option>
+          <option value="S1">Senior 1</option>
+          <option value="S2">Senior 2</option>
+          <option value="S3">Senior 3</option>
+          <option value="D1">Dame 1</option>
+          <option value="D2">Dame 2</option>
+          <option value="D3">Dame 3</option>
+        </select>
+      </label>
+      <label for="mDate">Date<input id="mDate" type="date"></label>
+      <label for="mName">Match or session<input id="mName" type="text" placeholder="Championship, training…"></label>
+    </div>
+    <p class="fmt" id="fmtInfo"></p>
+    <h3 class="sub3">From an SQ target</h3>
+    <div class="imp">
+      <button id="sqScan" class="imp-b main" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Scan</b><small>the SQ QR code</small></button>
+      <button id="sqImp" class="imp-b" type="button" title="Import the CSV export of the SQ electronic target (Sport Quantum)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 11v6M9 14l3 3 3-3"/></svg><b>File</b><small>SQ CSV export</small></button><input type="file" id="sqFile" accept=".csv,text/csv" hidden>
+      <button id="sqLinkTog" class="imp-b" type="button" aria-expanded="false" aria-controls="sqLinkRow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><b>Link</b><small>paste the sqm.app link</small></button>
+    </div>
+    <div class="linkrow" id="sqLinkRow" hidden><input id="sqLink" type="url" inputmode="url" placeholder="https://sqm.app/s?s=…" aria-label="SQ target share link"><button id="sqLinkBtn" class="btn1" type="button">Import</button></div>
+    <p class="muted" style="margin:0">The sheet fills itself in: shots, sighters, date and inner tens.</p>
+    <div id="scanPanel" class="sharep" hidden>
+      <div class="row" style="justify-content:space-between"><h3 class="sub3" style="margin:0">Point at the SQ QR code</h3><button id="scanClose" type="button">Close</button></div>
+      <div class="scanbox"><video id="scanVid" playsinline muted></video><span class="scanframe" aria-hidden="true"></span></div>
+      <p class="muted" id="scanInfo" style="margin:0" aria-live="polite">Allow the camera, then frame the QR code in the square.</p>
+    </div>
+  </div>
   <style>#blkShow #pad,#blkShow #pending,#blkShow .row:has(> #undo),#saveM{display:none!important}#fBody [data-idx]{cursor:default}</style>
-<!-- 2. Afficher les scores -->
-<div aria-label="Entry" class="card blk" id="blkShow">
-<div class="blkhead"><h2 id="my-sheet"><span class="num">2</span>My sheet</h2></div>
-<div class="serhead"><div><b id="serTitle">Series 1</b> <span class="muted" id="serInfo"></span></div>
-<button aria-pressed="false" class="loupebtn" id="loupe"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="10" cy="10" fill="none" r="6.5" stroke="currentColor" stroke-width="2.4"></circle><line stroke="currentColor" stroke-linecap="round" stroke-width="2.6" x1="15" x2="21" y1="15" y2="21"></line></svg> Zoom</button></div>
-<div class="lpnav"><button id="lpPrev">◀ Previous series</button><b id="lpTitle"></b><button id="lpNext">Next series ▶</button></div>
-<div class="scroll"><table class="mx"><thead id="fHead"></thead><tbody id="fBody"></tbody><tfoot><tr><td>Total</td><td colspan="20" id="fTot" style="text-align:right"></td></tr></tfoot></table></div>
-<div aria-live="polite" class="pending" id="pending"></div>
-<div id="pad"></div>
-<div class="row">
-<button class="btn2" id="undo"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M9 14 4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg><span class="lbl">Delete the last shot</span></button>
-<button hidden="" id="clearSel">Cancel the correction</button>
-</div>
-<p class="note" hidden="" id="sampleNote">Example match: tap “New match” to enter yours.</p>
-<div class="actions">
-<button class="btn1 wide" id="saveM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4M8 20v-6h8v6"></path></svg><span>Save this match</span></button>
-<div class="acts">
-<button class="act ana" id="anaM" title="Open the match analysis in a new window"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-5 3 3 5-6"></path></svg><span>The analysis</span></button>
-<button class="act" id="shareM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"></path></svg><span>Share</span></button>
-<button class="act" id="pdfM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg><span>PDF</span></button>
-<button class="act" id="printM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M7 9V3h10v6"></path><rect height="8" rx="2" width="18" x="3" y="9"></rect><path d="M7 14h10v7H7z"></path></svg><span>Print</span></button>
-<button aria-controls="qrPanel" aria-expanded="false" class="act" id="qrM"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4h-1"></path></svg><span>QR code</span></button>
-</div>
-</div>
-<div class="sharep" hidden="" id="sharePanel">
-<div class="row" style="justify-content:space-between"><h2>Share this match</h2><button id="shareClose">Close</button></div>
-<textarea aria-label="Summary text" id="shareTxt" readonly="" rows="8"></textarea>
-<div class="row">
-<button class="primary" id="shareCopy">Copy the text</button>
-<a class="btnlink" href="#" id="shareWa">WhatsApp</a>
-<a class="btnlink" href="#" id="shareMail">E-mail</a>
-</div>
-<p class="muted" style="margin:0">If a link doesn’t open, copy the text and paste it into your messaging app.</p>
-</div>
-<div class="sharep" hidden="" id="qrPanel">
-<div class="row" style="justify-content:space-between"><h2>Scan to open the score sheet</h2><button id="qrClose">Close</button></div>
-<div class="qrbox">
-<div aria-label="QR code of the score sheet link" class="qr" id="qrImg" role="img"></div>
-<code id="qrLink"></code>
-<div class="row" style="justify-content:center"><button class="primary" id="qrCopy">Copy the link</button></div>
-<p class="muted" style="margin:0">Point another phone’s camera at this code: the score sheet opens on the same event. The current match stays on this device.</p>
-</div>
-</div>
-</div>
-<!-- 3. Statistiques -->
-<div aria-label="Numbers" class="card blk" id="blkStats">
-<div class="blkhead"><h2 id="statistics">Statistics</h2></div>
-<div aria-label="Statistics" class="sqa-tabs sqa-tabs-g" role="tablist">
-<div class="sqa-tg" role="none"><span class="sqa-tgl" aria-hidden="true">Score</span><div class="sqa-tgb" role="none"><button aria-selected="true" data-st="resume" role="tab" type="button">Details</button><button aria-selected="false" class="sqa-only" data-st="series" hidden="" role="tab" type="button">Series</button></div></div>
-<div class="sqa-tg sqa-only" role="none" hidden><span class="sqa-tgl" aria-hidden="true">Shots</span><div class="sqa-tgb" role="none"><button aria-selected="false" class="sqa-only" data-st="cibles" hidden="" role="tab" type="button">Targets</button><button aria-selected="false" class="sqa-only" data-st="position" hidden="" role="tab" type="button">Shot positions</button></div></div>
-<div class="sqa-tg sqa-only" role="none" hidden><span class="sqa-tgl" aria-hidden="true">Time</span><div class="sqa-tgb" role="none"><button aria-selected="false" class="sqa-only" data-st="timings" hidden="" role="tab" type="button">Time</button></div></div>
-</div>
-<div aria-label="SQ score display" class="sqa-seg" hidden="" id="sqaMode" role="group"><button data-dec="1" type="button">Decimal</button><button data-dec="0" type="button">Whole points</button></div>
-<div class="sqa-pane" id="stResume">
-<div class="tiles">
-<div class="tile fm-hero"><div><b id="tTot">0</b><span id="tTotSub">points from 0 shots</span></div></div>
-<div class="tile"><b id="tAvg">–</b><span>Average per shot</span></div>
-<div class="tile"><b id="tProj">–</b><span id="tProjSub">Projected total</span></div>
-<div class="tile"><b id="tMo">0</b><span id="tMoSub">Inner tens</span></div>
-<div class="tile"><b id="tBest">–</b><span id="tBestSub">Best series</span></div>
-<div class="tile"><b id="tWorst">–</b><span id="tWorstSub">Worst series</span></div>
-<div class="tile"><b id="tReg">–</b><span>Best / worst gap</span></div>
-<div class="tile"><b id="tSdShot">–</b><span>Standard deviation per shot</span></div>
-<div class="tile"><b id="tSdSer">–</b><span>Standard deviation of series</span></div>
-</div>
-<h2 id="series">Series</h2>
-<svg aria-label="Total of each series" class="chart" id="chart" role="img" viewbox="0 0 420 180"></svg>
-<div hidden="" id="tgtBox">
-<h2 id="tgtTitle">Hits per target</h2>
-<p class="muted" id="tgtHelp" style="margin:4px 0 8px">Targets numbered from left to right, in shooting order.</p>
-<div class="tgts" id="tgts"></div>
-</div>
-<div hidden="" id="serBox">
-<h2>Series detail</h2>
-<p class="muted" style="margin:4px 0 8px">Gap: difference from the average of your complete series.</p>
-<div class="scroll"><table class="sertab"><thead id="sdHead"></thead><tbody id="sdBody"></tbody></table></div>
-</div>
+  
+  <div class="card blk" id="blkShow" aria-label="Entry">
+    <div class="blkhead"><h2 id="ma-feuille"><span class="num">2</span>My sheet</h2></div>
+      <div class="serhead"><div><b id="serTitle">Series 1</b> <span class="muted" id="serInfo"></span></div>
+        <button id="loupe" class="loupebtn" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="15" y1="15" x2="21" y2="21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg> Zoom</button></div>
+      <div class="lpnav"><button id="lpPrev">◀ Previous series</button><b id="lpTitle"></b><button id="lpNext">Next series ▶</button></div>
+      <div class="scroll"><table class="mx"><thead id="fHead"></thead><tbody id="fBody"></tbody><tfoot><tr><td>Total</td><td id="fTot" colspan="20" style="text-align:right"></td></tr></tfoot></table></div>
+      <div class="pending" id="pending" aria-live="polite"></div>
+      <div id="pad"></div>
+      <div class="row">
+        <button id="undo" class="btn2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="lbl">Delete the last shot</span></button>
+        <button id="clearSel" hidden>Cancel the correction</button>
+      </div>
+      <p id="sampleNote" class="note" hidden>Example match: tap “New match” to enter yours.</p>
+    <div class="actions">
+      <button id="saveM" class="btn1 wide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span>Save this match</span></button>
+      <div class="acts">
+        <button id="anaM" class="act ana" title="Open the match analysis in a new window"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-6"/></svg><span>The analysis</span></button>
+        <button id="shareM" class="act"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span>Share</span></button>
+        <button id="pdfM" class="act"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>PDF</span></button>
+        <button id="printM" class="act"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Print</span></button>
+        <button id="qrM" class="act" aria-expanded="false" aria-controls="qrPanel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4h-1"/></svg><span>QR code</span></button>
+      </div>
+    </div>
+    <div id="sharePanel" class="sharep" hidden>
+      <div class="row" style="justify-content:space-between"><h2>Share this match</h2><button id="shareClose">Close</button></div>
+      <textarea id="shareTxt" readonly rows="8" aria-label="Summary text"></textarea>
+      <div class="row">
+        <button id="shareCopy" class="primary">Copy the text</button>
+        <a id="shareWa" class="btnlink" href="#">WhatsApp</a>
+        <a id="shareMail" class="btnlink" href="#">E-mail</a>
+      </div>
+      <p class="muted" style="margin:0">If a link doesn’t open, copy the text and paste it into your messaging app.</p>
+    </div>
+    <div id="qrPanel" class="sharep" hidden>
+      <div class="row" style="justify-content:space-between"><h2>Scan to open the score sheet</h2><button id="qrClose">Close</button></div>
+      <div class="qrbox">
+        <div class="qr" id="qrImg" role="img" aria-label="QR code of the score sheet link"></div>
+        <code id="qrLink"></code>
+        <div class="row" style="justify-content:center"><button id="qrCopy" class="primary">Copy the link</button></div>
+        <p class="muted" style="margin:0">Point another phone’s camera at this code: the score sheet opens on the same event. The current match stays on this device.</p>
+      </div>
+    </div>
+  </div>
 
-
-<p class="muted sqa-hint" id="sqaHint" style="margin:0">Import a match from an SQ target (block 1): the Targets, Series, Shot positions and Time tabs are added here.</p>
-</div>
-<div class="sqa-pane" hidden="" id="stSq"></div>
-</div>
-  <div class="card blk" id="blkHist"><div class="blkhead" style="margin-top:8px"><h2 id="my-matches">My matches</h2><a class="btn2 btnlink" href="https://pistol.montirsportif.com/en/ma-progression.html"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-4 3 3 5-6"></path></svg><span>My progress</span></a></div>
-<style>.hdisc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.7rem 0 .2rem}.hdisc>span{font-weight:600;font-size:.9rem;margin-right:2px}#hDisc button{font:inherit;font-size:.85rem;min-height:34px!important;width:auto!important;padding:4px 12px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;cursor:pointer;box-shadow:none!important}.hdisc button small{color:var(--muted)}#hDisc button[aria-pressed="true"]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;font-weight:600}#hDisc button[aria-pressed="true"] small{color:#fff}@media print{.hdisc{display:none}}</style><div class="hdisc" id="hDisc" role="group" aria-label="Charts for the discipline" hidden></div>
-    <svg aria-label="Progress of the totals" class="chart" id="prog" role="img" viewbox="0 0 420 130"></svg>
-<style>.hmore{margin-top:4px}.hmore>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;font-weight:600;color:var(--accent)}.hmore>summary::-webkit-details-marker{display:none}.hmore>summary::after{content:none!important;display:none!important}.hmore>summary::before{content:"▸";transition:transform .15s}.hmore[open]>summary::before{transform:rotate(90deg)}@media print{.hmore>summary{display:none}}</style><div class="hist" id="hist"></div>
-</div>
-<div aria-live="polite" class="msg" id="msg"></div>
+  <div class="card blk" id="blkHist"><div class="blkhead" style="margin-top:8px"><h2 id="mes-matchs">My matches</h2><a href="https://pistol.montirsportif.com/ma-progression.html" class="btn2 btnlink"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/></svg><span>My progress</span></a></div>
+    <style>.hdisc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.7rem 0 .2rem}.hdisc>span{font-weight:600;font-size:.9rem;margin-right:2px}#hDisc button{font:inherit;font-size:.85rem;min-height:34px!important;width:auto!important;padding:4px 12px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;cursor:pointer;box-shadow:none!important}.hdisc button small{color:var(--muted)}#hDisc button[aria-pressed="true"]{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;font-weight:600}#hDisc button[aria-pressed="true"] small{color:#fff}@media print{.hdisc{display:none}}</style><div class="hdisc" id="hDisc" role="group" aria-label="Charts for the discipline" hidden></div>
+    <svg id="prog" class="chart" viewBox="0 0 420 130" role="img" aria-label="Totals over time"></svg>
+    <style>.hmore{margin-top:4px}.hmore>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;font-weight:600;color:var(--accent)}.hmore>summary::-webkit-details-marker{display:none}.hmore>summary::after{content:none!important;display:none!important}.hmore>summary::before{content:"▸";transition:transform .15s}.hmore[open]>summary::before{transform:rotate(90deg)}@media print{.hmore>summary{display:none}}</style><div class="hist" id="hist"></div>
+  </div>
+  <div class="msg" id="msg" aria-live="polite"></div>
 </div></div>
-<div class="card"><h2 id="1-the-score">1. The score</h2><p class="an-n" style="margin-top:0">Basic statistics, overall then series by series.</p><div id="an-score"></div><div id="an-score-ser"></div><div id="an-score2"></div><div id="an-zones"></div><style>.an-zmove svg.chart{display:block;width:100%;max-width:640px!important;height:auto}.an-zmove{margin-top:1rem}</style><div class="an-zmove"><h2 id="distTitle">Score distribution</h2><svg aria-label="Number of shots per value" class="chart" id="dist" role="img" viewbox="0 0 420 150"></svg><div hidden="" id="dsBox">
-<h2>Score distribution by series</h2>
-<p class="muted" style="margin:4px 0 8px">Number of shots of each value in each series; the darker the box, the more there are.</p>
-<div class="scroll"><table class="dstab"><thead id="dsHead"></thead><tbody id="dsBody"></tbody></table></div>
-</div><div class="sqa-pane" hidden="" id="stScoresSq"></div></div><div id="ap-ess"></div></div>
-<div class="card"><h2 id="2-the-group-on-the-target">2. The group on the target</h2><p class="an-n" style="margin-top:0">Where the shots go: mean point of impact, group size, inner tens and score distribution.</p><div id="an-group"></div><div id="an-group2"></div></div>
-<div class="card"><h2 id="3-progression">3. Progression</h2><p class="an-n" style="margin-top:0">The score of each series in match order.</p><div id="an-prog"></div></div>
-<div class="card"><h2 id="4-time-management">4. Time management</h2><p class="an-n" style="margin-top:0">Compare the duration of each series: a series shot much faster or slower than the others often goes with a lower score.</p><div id="an-time"></div><div id="an-time2"></div></div>
-<div class="card"><h2 id="5-misses-by-sector">5. Misses by sector</h2><p class="an-n" style="margin-top:0">Clearly off-centre shots, sorted by direction, with the most common cause of each miss.</p><div id="an-sect"></div></div>
-<div class="card"><h2 id="6-spatial-analysis">6. Spatial analysis</h2><p class="an-n" style="margin-top:0">Where the shots go: drift of the mean point, group shape, direction of the misses, distance from the centre shot by shot.</p><div id="ap-spat"></div></div>
-<div class="card"><h2 id="7-time-analysis">7. Time analysis</h2><p class="an-n" style="margin-top:0">The shooting rhythm: time before each shot, score by rhythm, start and end of the match, place in the series, sighters.</p><div id="ap-temp"></div></div>
-<div class="card"><h2 id="8-other-markers">8. Other markers</h2><p class="an-n" style="margin-top:0">How you react after a weak shot, runs of good shots, consistency and decimals.</p><div id="ap-autres"></div></div>
-<div class="card"><h2 id="9-action-plan">9. Action plan</h2><p class="an-n" style="margin-top:0">The areas to work on that stand out from this match.</p><div id="an-plan"></div></div>
-<div class="card" id="an-info"><h2>Session details</h2><p class="an-n" style="margin-top:0">To fill in: saved on this device with this match and included when printing.</p><div class="an-form"><label>Shooter<input type="text" data-n="tireur" autocomplete="name"></label><label>Session type<select data-n="seance"><option value="">—</option><option>Training</option><option>Qualification</option><option>Competition</option></select></label><label>Place<input type="text" data-n="lieu"></label><label>Gun · pellets · pressure<input type="text" data-n="arme" placeholder="e.g. Steyr Evo · RWS R10 4,50 · 200 bar"></label></div></div>
-<div class="card"><h2 id="10-coachs-notes">10. Coach’s notes</h2><p class="an-n" style="margin-top:0">To fill in during the debrief: saved on this device with this match.</p><div class="an-form one"><label>Further observations<textarea data-n="obs" rows="3"></textarea></label><label>Recommended drills for the next session<textarea data-n="exos" rows="3"></textarea></label><label>Next follow-up meeting<input type="text" data-n="rdv" placeholder="e.g. Saturday 12 December, 10 am, at the club"></label></div></div>
+<div class="an-part" id="analyse-du-score"><h2><span class="an-pn">1</span>Score analysis</h2><p>Everything about the value of the shots: total, averages, series, consistency.</p><div class="fmx sqa-only" hidden style="margin-top:.5rem"><span class="an-n" style="margin:0 .5rem 0 0">SQ scores:</span><div class="sqa-seg" id="sqaMode" role="group" aria-label="SQ score display" hidden><button type="button" data-dec="1">Decimal</button><button type="button" data-dec="0">Whole points</button></div></div></div>
+<p class="an-sub" style="margin:1.4rem 0 .5rem;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc,#0e756e)">Over the whole match</p>
+<div class="card"><h3 class="an-h" id="le-score">The overall score</h3><p class="an-n" style="margin-top:0">The basic statistics over the whole match, the sighters, then the match in figures: total, series and hits per target.</p><div id="an-score"></div><div id="ap-ess"></div><style>#stResume svg.chart{display:block;width:100%;max-width:640px!important;height:auto}</style><h3 id="les-chiffres-du-match">The match in figures</h3><div id="stResume" class="fmx">
+      <div class="tiles">
+        <div class="tile fm-hero"><div><b id="tTot">0</b><span id="tTotSub">points from 0 shots</span></div></div>
+        <div class="tile"><b id="tAvg">–</b><span>Average per shot</span></div>
+        <div class="tile"><b id="tProj">–</b><span id="tProjSub">Projected total</span></div>
+        <div class="tile"><b id="tMo">0</b><span id="tMoSub">Inner tens</span></div>
+        <div class="tile"><b id="tBest">–</b><span id="tBestSub">Best series</span></div>
+        <div class="tile"><b id="tWorst">–</b><span id="tWorstSub">Worst series</span></div>
+        <div class="tile"><b id="tReg">–</b><span>Best / worst gap</span></div>
+        <div class="tile"><b id="tSdShot">–</b><span>Standard deviation per shot</span></div>
+        <div class="tile"><b id="tSdSer">–</b><span>Standard deviation of series</span></div>
+      </div>
+      <h4 class="st-h" id="series">Series</h4>
+      <svg id="chart" class="chart" viewBox="0 0 420 180" role="img" aria-label="Total of each series"></svg>
+      <div id="tgtBox" hidden>
+        <h4 class="st-h" id="tgtTitle">Hits per target</h4>
+        <p class="muted" style="margin:4px 0 8px" id="tgtHelp">Targets numbered from left to right, in shooting order.</p>
+        <div class="tgts" id="tgts"></div>
+      </div>
+      <div id="serBox" hidden>
+        <h4 class="st-h">Series detail</h4>
+        <p class="muted" style="margin:4px 0 8px">Gap: difference from the average of your complete series.</p>
+        <div class="scroll"><table class="sertab"><thead id="sdHead"></thead><tbody id="sdBody"></tbody></table></div>
+      </div>
+
+
+      <p class="muted sqa-hint" id="sqaHint" style="margin:0">Import a match from an SQ target: the SQ targets, series, shot positions and timings are added to the analyses below.</p>
+    </div></div>
+<div class="card"><h3 class="an-h" id="la-repartition-des-impacts">The distribution of the shots</h3><p class="an-n" style="margin-top:0">The number of 10s, 9s, 8s… over the match, then the make-up of each series.</p><div id="an-zones"></div><style>.an-zmove svg.chart{display:block;width:100%;max-width:640px!important;height:auto}.an-zmove{margin-top:1rem}</style><div class="an-zmove"><h4 class="st-h" id="distTitle">Shot distribution</h4><svg id="dist" class="chart" viewBox="0 0 420 150" role="img" aria-label="Number of shots per value"></svg><div id="dsBox" hidden>
+        <h4 class="st-h">Score distribution by series</h4>
+        <p class="muted" style="margin:4px 0 8px">Number of shots of each value in each series; the darker the box, the more there are.</p>
+        <div class="scroll"><table class="dstab"><thead id="dsHead"></thead><tbody id="dsBody"></tbody></table></div>
+      </div><div id="stScoresSq" class="sqa-pane" hidden></div></div></div>
+<div class="card"><h3 class="an-h" id="autres-reperes">Other indicators</h3><p class="an-n" style="margin-top:0">The reaction after a weak shot, runs of good shots, consistency and decimals.</p><div id="ap-autres"></div></div>
+<p class="an-sub" style="margin:1.4rem 0 .5rem;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc,#0e756e)">Series by series</p>
+<div class="card"><h3 class="an-h" id="le-score-par-serie">The score by series</h3><p class="an-n" style="margin-top:0">The statistics series by series, then the consistency over the match and within the series.</p><div id="an-score-ser"></div><div id="an-score2"></div></div>
+<div class="card sqa-only" hidden><h3 class="an-h" id="les-series-sq">The series (SQ target)</h3><p class="an-n" style="margin-top:0">How the series scores change, and the score of each shot, series by series.</p><div class="fmx" id="sqSeries"></div></div>
+<div class="card"><h3 class="an-h" id="la-progression">The progression</h3><p class="an-n" style="margin-top:0">The score of each series in match order.</p><div id="an-prog"></div></div>
+<div class="card"><h3 class="an-h" id="le-rang-dans-la-serie">The position in the series</h3><p class="an-n" style="margin-top:0">The average value of the 1st shot of each series, of the 2nd, and so on.</p><div id="ap-rank"></div></div>
+<div class="an-part" id="analyse-spatiale"><h2><span class="an-pn">2</span>Spatial analysis</h2><p>Everything about where the shots land on the target.</p></div>
+<div class="card sqa-only" hidden><h3 class="an-h" id="les-cibles-sq">The targets (SQ target)</h3><p class="an-n" style="margin-top:0">The target of the match and of each series, with the shots numbered in shooting order.</p><div class="fmx" id="sqCibles"></div></div>
+<div class="card sqa-only" hidden><h3 class="an-h" id="position-des-impacts">Shot positions (SQ target)</h3><p class="an-n" style="margin-top:0">Left or right, high or low: the distribution of the shots and the heat map.</p><div class="fmx" id="sqPos"></div></div>
+<div class="card"><h3 class="an-h" id="le-groupement">The group on the target</h3><p class="an-n" style="margin-top:0">Mean point, group diameter, centre of the group and spread, overall then series by series.</p><div id="an-group"></div><div id="an-group2"></div></div>
+<div class="card"><h3 class="an-h" id="forme-et-direction">Shape and direction of the shots</h3><p class="an-n" style="margin-top:0">Drift of the mean point, shape of the group, direction of the deviations, distance from the centre shot by shot.</p><div id="ap-spat"></div></div>
+<div class="card"><h3 class="an-h" id="les-erreurs-par-secteur">Misses by sector</h3><p class="an-n" style="margin-top:0">Clearly off-centre shots, sorted by direction, with the most common cause of each miss.</p><div id="an-sect"></div></div>
+<div class="an-part" id="analyse-temporelle"><h2><span class="an-pn">3</span>Time analysis</h2><p>Everything about time: duration of the match, of the series and of each shot.</p></div>
+<div class="card"><h3 class="an-h" id="la-duree-du-match">The duration of the match</h3><p class="an-n" style="margin-top:0">From the first to the last shot, with or without the sighters; with an SQ target, also the time left, the time per series and the score of each shot over time.</p><span id="les-temps-sq"></span><style>.card:has(#sqTemps .sqa-tiles) #an-time0{display:none}</style><div id="an-time0"></div><div class="fmx" id="sqTemps"></div></div>
+<div class="card"><h3 class="an-h" id="le-rythme-du-tir">The shooting rhythm</h3><p class="an-n" style="margin-top:0">Time before each shot and score by rhythm.</p><div id="ap-temp"></div></div>
+<div class="card"><h3 class="an-h" id="la-gestion-du-temps">Time management</h3><p class="an-n" style="margin-top:0">Compare the duration of each series: a series shot much faster or slower than the others often goes with a lower score.</p><div id="an-time"></div></div>
+<div class="an-part" id="analyse-spatio-temporelle"><h2><span class="an-pn">4</span>Space-time analysis</h2><p>Everything that combines time and shot positions: where the shots go depending on the time taken.</p></div>
+<div class="card"><h3 class="an-h" id="groupement-et-rythme">The group by rhythm</h3><p class="an-n" style="margin-top:0">The distance from the centre and the mean point of the fast, medium and slow shots.</p><div id="ap-st"></div></div>
+<div class="card"><h3 class="an-h" id="debut-et-fin-de-match">Start and end of the match</h3><p class="an-n" style="margin-top:0">The match split into 2 to 6 equal parts (two halves by default): score, distance from the centre, time between shots. The best part is in green, the weakest in red.</p><div id="ap-half"></div></div>
+<div class="card"><h3 class="an-h" id="les-longues-attentes">Shots after a long wait</h3><p class="an-n" style="margin-top:0">Shots fired after an unusually long wait, with their value and direction.</p><div id="an-time2"></div></div>
+<div class="an-part" id="debriefing"><h2><span class="an-pn">5</span>The debrief</h2><p>The action plan, the session details and the coach’s notes.</p></div>
+<div class="card"><h3 class="an-h" id="plan-daction">Action plan</h3><p class="an-n" style="margin-top:0">The areas to work on that stand out from this match.</p><div id="an-plan"></div></div>
+<div class="card" id="an-info"><h3 class="an-h">Session details</h3><p class="an-n" style="margin-top:0">To fill in: saved on this device with this match and included when printing.</p><div class="an-form"><label>Shooter<input type="text" data-n="tireur" autocomplete="name"></label><label>Session type<select data-n="seance"><option value="">—</option><option>Training</option><option>Qualification</option><option>Competition</option></select></label><label>Place<input type="text" data-n="lieu"></label><label>Gun · pellets · pressure<input type="text" data-n="arme" placeholder="e.g. Steyr Evo · RWS R10 4,50 · 200 bar"></label></div></div>
+<div class="card"><h3 class="an-h" id="remarques-de-lentraineur">Coach’s notes</h3><p class="an-n" style="margin-top:0">To fill in during the debrief: saved on this device with this match.</p><div class="an-form one"><label>Further observations<textarea data-n="obs" rows="3"></textarea></label><label>Recommended drills for the next session<textarea data-n="exos" rows="3"></textarea></label><label>Next follow-up meeting<input type="text" data-n="rdv" placeholder="e.g. Saturday 12 December, 10 am, at the club"></label></div></div>
 <p class="foot" id="an-upd"></p>
 <p class="foot">Tap a target to enlarge it: shot numbers, zoom on the group or the black, previous or next series (← → keys). Standard deviation: spread around the average (the smaller, the steadier). Mean point: centre of the group, to correct with the rear sight if it stays off from one match to the next. Group size: the largest distance between two shots, centre to centre.</p>
 </div>
 </div><p class="haut-page" style="text-align:right;margin:1rem 0 0;font-size:.9rem"><a href="#top">↑ Back to top</a></p></section>
-<div id="an-zoom" hidden data-no-i18n></div>
-<div class="nextnav"><a href="enregistrer-match.html"><small>← Previous step</small><b>The match sheet</b></a><a class="r" href="comparer-matchs.html"><small>Next step →</small><b>Compare my matches</b></a></div><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://sq.montirsportif.com/en/analyser-seance.html</p>
+<div id="an-zoom" hidden></div>
+<div class="nextnav"><a href="enregistrer-match.html"><small>← Previous step</small><b>The match sheet</b></a><a class="r" href="comparer-matchs.html"><small>Next step →</small><b>Compare my matches</b></a></div><p class="print-src" style="margin-top:8mm;font-size:9pt;color:#444">MonTirSportif – https://sq.montirsportif.com/en/analyse-match.html</p>
 </main>
 
 <footer> <img alt="MonTirSportif" class="footlogo" src="../img/logo-en.webp" width="961" height="449"/> <p><b>MonTirSportif</b> — A passion for shooting and sharing. Write to us: <a href="mailto:contact@MonTirSportif.fr">contact@MonTirSportif.fr</a></p>
@@ -589,7 +595,7 @@ main .scroll{overflow-x:auto;max-width:100%}
 <script data-base="../" data-index="js/search-index-en.js" src="../js/search.js?v=20261207ptq14"></script>
 <script src="../js/listen.js?v=20261207pt"></script>
 <script src="../js/vendor/supabase-2.120.0.js" defer></script><script src="../js/analyse-i18n.js?v=20261216reg" defer></script><script src="../js/analyse-match.js?v=20261217ps" defer></script>
-<script src="../js/sq-analyse.js?v=20261217ps"></script>
+<script src="../js/sq-analyse.js?v=20261222l"></script>
 <script>
 (function(){
 'use strict';
@@ -599,27 +605,27 @@ const DISC={
   std10:{label:'10 m standard pistol',n:8,shots:5,max:10,dec:false,mouche:true,kind:'int'},
   vit10:{label:'10 m rapid fire pistol',n:8,shots:5,max:1,dec:false,mouche:false,kind:'hit'},
   v37:{label:'10 m 3/7 rapid fire pistol',n:6,shots:5,max:10,dec:false,mouche:false,kind:'int'},
-  c3x20:{label:'10 m 3-position rifle (3x20)',n:6,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Genou','Genou','Prone','Prone','Debout','Debout']},
-  cm10:{label:'10 m running target',n:4,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Lent','Lent','Rapide','Rapide']},
+  c3x20:{label:'10 m 3-position rifle (3x20)',n:6,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Kneeling','Kneeling','Prone','Prone','Standing','Standing']},
+  cm10:{label:'10 m running target',n:4,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Slow','Slow','Fast','Fast']},
   p10:{label:'10 m air pistol',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'},
   c10:{label:'10 m air rifle',prec:true,n:6,shots:10,max:10.9,dec:true,mouche:false,kind:'dec'},
-  p25:{label:'25 m pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
-  pc25:{label:'25 m centre-fire pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
+  p25:{label:'25 m pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Rapid','Rapid','Rapid','Rapid','Rapid','Rapid']},
+  pc25:{label:'25 m centre-fire pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Rapid','Rapid','Rapid','Rapid','Rapid','Rapid']},
   vo25:{label:'25 m rapid fire pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',targets:true,ph:['8 s','8 s','6 s','6 s','4 s','4 s','8 s','8 s','6 s','6 s','4 s','4 s']},
   std25:{label:'25 m standard pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['150 s','150 s','150 s','150 s','20 s','20 s','20 s','20 s','10 s','10 s','10 s','10 s']},
   t830:{label:'TAR Pistol / revolver, modern service arms',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
   t831:{label:'TAR Service rapid fire',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['20 s','20 s','10 s','10 s']},
   t832:{label:'TAR Pistol / revolver, historical service arms',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
-  t810:{label:'TAR Bolt-action rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t811:{label:'TAR Modified rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t812:{label:'TAR Modified rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t813:{label:'TAR Any rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t815:{label:'TAR Semi-automatic rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t816:{label:'TAR Semi-automatic rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t820:{label:'TAR Military training rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t821:{label:'TAR Semi-automatic .22 LR rifle',n:4,shots:10,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t822:{label:'TAR Training rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t823:{label:'TAR Military match rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t810:{label:'TAR Bolt-action rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t811:{label:'TAR Modified rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t812:{label:'TAR Modified rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t813:{label:'TAR Any rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t815:{label:'TAR Semi-automatic rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t816:{label:'TAR Semi-automatic rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t820:{label:'TAR Military training rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t821:{label:'TAR Semi-automatic .22 LR rifle',n:4,shots:10,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t822:{label:'TAR Training rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t823:{label:'TAR Military match rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
   p50:{label:'50 m pistol',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'}
 };
 const today=()=>new Date().toISOString().slice(0,10);
@@ -955,7 +961,7 @@ function sqApply(shots,card,src,all,start){
     const view={disc:disc,card:card||D.label,start:start||(isNaN(shots[0].ts)?Date.now():shots[0].ts),
       shots:all.map(p=>({e:!!p.e,s:p.e?0:p.s,o:p.o,sd:p.sd,x:p.x,y:p.y,t:p.ts,x10:Math.floor(p.sd+1e-9)===10&&Math.hypot(p.x,p.y)<=xr}))};
     M.sqv=view;save();try{localStorage.setItem('mts-sq-view',JSON.stringify(view))}catch(e){}
-    stTab='resume';sqaRender();}
+    stTab='cibles';sqaRender();}
   /* Enregistrement automatique dans « Mes matchs ». Si la même séance SQ (même épreuve, même heure de début)
      est déjà enregistrée, on met à jour ce match au lieu d'en créer un doublon. */
   const st=M.sqv&&M.sqv.start;const dup=st?H.find(h=>h.disc===M.disc&&h.sqv&&h.sqv.start===st):null;
@@ -1049,7 +1055,7 @@ function sqEssais(){const v=M.sqv;if(!v||!v.shots)return[];return v.shots.filter
 function summary(){
   const D=d(),S=stats(M);
   const lines=[`${M.name||'Match'} · ${D.code} ${D.label} · ${CATN[M.cat||'S1']}${M.date?' · '+new Date(M.date).toLocaleDateString('en-GB'):''}`];
-  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · moy. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'H':'M'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
+  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · avg. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'H':'M'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
   {const es=sqEssais();if(es.length)lines.push(`Sighters (not counted): ${es.map(p=>D.dec?fmt(Math.round(p.sd*10)/10,true):Math.floor(p.sd+1e-9)).join(' ')}`)}
   lines.push(`Total: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} shots of ${N()})`}`);
   if(S.avg!==null&&D.kind!=='hit')lines.push(`Average per shot: ${S.avg.toFixed(2).replace('.',',')}${S.sdShot!=null?` · std dev. ${f2(S.sdShot)}`:''}`);
@@ -1075,7 +1081,7 @@ function anaPayload(){const D=d();return{v:1,name:M.name||'',date:M.date||'',pla
 $('#anaM').addEventListener('click',()=>{
   if(!M.shots.length){flash('Enter at least one shot before opening the analysis.');return}
   anaOn=true;store.set('mts-analyse-match',anaPayload());
-  const w=window.open('analyse-match.html','mts-analyse');if(w){try{w.focus()}catch(e){}}else location.href='../analyse-match.html';
+  const w=window.open('analyse-match.html','mts-analyse');if(w){try{w.focus()}catch(e){}}else location.href='analyse-match.html';
 });
 $('#shareClose').addEventListener('click',()=>{$('#sharePanel').hidden=true});
 /* ---------- Statistiques : Résumé + analyse SQ ---------- */
@@ -1083,20 +1089,17 @@ let stTab='resume',sqaDec=store.get('mts-sq-dec',null),stInit=false,sqaZoom='cib
 if(!M.sqv&&/^Import SQ/.test(M.name||'')){try{const v=JSON.parse(localStorage.getItem('mts-sq-view')||'null');if(v&&v.disc===M.disc)M.sqv=v}catch(e){}}
 function sqaRender(){
   const v=M.sqv,has=!!(window.SQA&&v&&SQA.ok(v));
-  if(!stInit){stInit=true}
   if(sqaDec===null&&v)sqaDec=v.disc==='c10';
-  document.querySelectorAll('#fm .sqa-only').forEach(b=>b.hidden=!has);
-  if(!has&&stTab!=='resume')stTab='resume';
-  document.querySelectorAll('#fm .sqa-tabs [data-st]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.st===stTab)));
-  $('#stResume').hidden=stTab!=='resume';$('#stSq').hidden=stTab==='resume';
-  $('#sqaHint').hidden=has;$('#sqaMode').hidden=!has||stTab==='resume'||stTab==='position'||stTab==='timings';
+  document.querySelectorAll('#an .sqa-only').forEach(b=>b.hidden=!has);
+  $('#sqaHint').hidden=has;$('#sqaMode').hidden=!has;
   document.querySelectorAll('#sqaMode [data-dec]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.dec==='1')===!!sqaDec)));
-  if(has&&stTab!=='resume')$('#stSq').innerHTML=SQA[stTab](v,!!sqaDec,{zoom:sqaZoom,impacts:sqaImp});
-  $('#stScoresSq').hidden=!has||stTab!=='resume';if(has&&stTab==='resume')$('#stScoresSq').innerHTML=SQA.evolution(v);
+  const put=(id,f)=>{const e=document.getElementById(id);if(!e)return;try{e.innerHTML=has?f():''}catch(x){e.innerHTML='';console.error(x)}};
+  put('sqCibles',()=>SQA.cibles(v,!!sqaDec));put('sqSeries',()=>SQA.series(v,!!sqaDec));
+  put('sqPos',()=>SQA.position(v,!!sqaDec,{zoom:sqaZoom,impacts:sqaImp}));put('sqTemps',()=>SQA.timings(v,!!sqaDec));
+  $('#stScoresSq').hidden=!has;if(has)$('#stScoresSq').innerHTML=SQA.evolution(v);
 }
-document.querySelector('#fm .sqa-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;stTab=b.dataset.st;sqaRender()});
-$('#stSq').addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;sqaZoom=b.dataset.zoom;sqaImp=null;sqaRender()});
-$('#stSq').addEventListener('change',e=>{if(e.target.matches('[data-impacts]')){sqaImp=e.target.checked;sqaRender()}});
+$('#sqPos').addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;sqaZoom=b.dataset.zoom;sqaImp=null;sqaRender()});
+$('#sqPos').addEventListener('change',e=>{if(e.target.matches('[data-impacts]')){sqaImp=e.target.checked;sqaRender()}});
 $('#sqaMode').addEventListener('click',e=>{const b=e.target.closest('[data-dec]');if(!b)return;sqaDec=b.dataset.dec==='1';store.set('mts-sq-dec',sqaDec);sqaRender()});
 /* ---------- QR code du lien ---------- */
 let qrP=null;
@@ -1118,7 +1121,7 @@ let jspdfP=null;
 function loadJsPDF(){if(window.jspdf)return Promise.resolve();if(jspdfP)return jspdfP;
   jspdfP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='../js/jspdf.umd.min.js';s.onload=()=>ok();s.onerror=()=>{jspdfP=null;ko(new Error('jsPDF'))};document.head.appendChild(s)});return jspdfP}
 function imgData(src){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);ok({d:c.toDataURL('image/png'),w:im.naturalWidth,h:im.naturalHeight})}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src=src})}
-const pdfTxt=s=>String(s??'').replace(/✱/g,'*').replace(/≈ ?/g,'moy. ').replace(/σ ?/g,'std dev. ').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/ | /g,' ');
+const pdfTxt=s=>String(s??'').replace(/✱/g,'*').replace(/≈ ?/g,'avg. ').replace(/σ ?/g,'std dev. ').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/ | /g,' ');
 function svgPng(svg,px){
   return new Promise(ok=>{try{let s=new XMLSerializer().serializeToString(svg);if(!/xmlns=/.test(s))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
     const vb=(svg.getAttribute('viewBox')||'0 0 100 60').trim().split(/[\s,]+/).map(Number),r=vb[3]/vb[2];
@@ -1335,7 +1338,7 @@ syncMeta();buildPad();render();
 </script>
 <script>window.addEventListener('storage',function(e){if(e.key==='mts-solo-cur')location.reload();});</script>
 <script>(function(){var sel=document.getElementById('anPick');if(!sel)return;var LB={"disc": {"std10": "10 m standard pistol", "vit10": "10 m rapid fire pistol", "v37": "10 m 3/7 rapid fire pistol", "c3x20": "10 m 3-position rifle (3x20)", "cm10": "10 m running target", "p10": "10 m air pistol", "c10": "10 m air rifle", "p25": "25 m pistol", "pc25": "25 m centre-fire pistol", "vo25": "25 m rapid fire pistol", "std25": "25 m standard pistol", "t830": "TAR Pistol / revolver, modern service arms", "t831": "TAR Service rapid fire", "t832": "TAR Pistol / revolver, historical service arms", "t810": "TAR Bolt-action rifle", "t811": "TAR Modified rifle, large calibre", "t812": "TAR Modified rifle, small calibre", "t813": "TAR Any rifle, seated", "t815": "TAR Semi-automatic rifle, large calibre", "t816": "TAR Semi-automatic rifle, small calibre", "t820": "TAR Military training rifle", "t821": "TAR Semi-automatic .22 LR rifle", "t822": "TAR Training rifle, seated", "t823": "TAR Military match rifle", "p50": "50 m pistol"}, "dcode": {"t830": "830", "t831": "831", "t832": "832", "t810": "810", "t811": "811", "t812": "812", "t813": "813", "t815": "815", "t816": "816", "t820": "820", "t821": "821", "t822": "822", "t823": "823", "c3x20": "3x20", "cm10": "CM", "v37": "3/7", "p10": "100", "c10": "104", "vit10": "102", "std10": "103", "p25": "252", "pc25": "251", "vo25": "253", "std25": "250", "p50": "500"}},LOC="en-GB",CUR="Current match";function g(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}function e(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}var H=g('mts-solo-hist',[]).filter(function(h){return h&&(h.shots||[]).length}),M=g('mts-solo-cur',null),cur=M&&M.from!=null?String(M.from):'';if(!H.length){sel.parentNode.parentNode.hidden=true;return}var G={};H.forEach(function(h){(G[h.disc]=G[h.disc]||[]).push(h)});var o=(cur&&H.some(function(h){return String(h.saved)===cur}))?'':'<option value="" selected>'+e(CUR)+'</option>';Object.keys(G).sort(function(a,b){return G[b].length-G[a].length}).forEach(function(k){o+='<optgroup label="'+e((LB.dcode[k]?LB.dcode[k]+' · ':'')+(LB.disc[k]||k))+'">'+G[k].sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||b.saved-a.saved}).map(function(h){var d=h.date?new Date(h.date+'T12:00:00').toLocaleDateString(LOC):'';return '<option value="'+h.saved+'"'+(String(h.saved)===cur?' selected':'')+'>'+e(d+' · '+(h.name||'—')+' · '+(Math.round(h.tot*10)/10).toLocaleString(LOC))+'</option>'}).join('')+'</optgroup>'});sel.innerHTML=o;if(cur&&H.some(function(h){return String(h.saved)===cur})){var w=document.getElementById('an-who');if(w)w.hidden=true}sel.addEventListener('change',function(){var h=H.find(function(x){return String(x.saved)===sel.value});if(!h)return;var N={cat:h.cat||'S1',disc:h.disc,date:h.date,name:h.name,type:h.type||'entrainement',place:h.place,goal:h.goal,shots:h.shots.map(function(s){return Object.assign({},s)}),sample:false,from:h.saved};if(h.sqv){N.sqv=h.sqv;try{localStorage.setItem('mts-sq-view',JSON.stringify(h.sqv))}catch(x){}}try{localStorage.setItem('mts-solo-cur',JSON.stringify(N))}catch(x){}location.reload()})})();</script>
-<script src="../js/sq-analyse-plus.js?v=20261217parts" defer></script>
+<script src="../js/sq-analyse-plus.js?v=20261222l" defer></script>
 <script src="../js/an-ps.js?v=3" defer></script>
 </body>
 </html>

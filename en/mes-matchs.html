@@ -488,7 +488,7 @@
 <script defer="" src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
 </footer>
 <script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
-<script src="../js/sq-analyse.js?v=20261217ps"></script>
+<script src="../js/sq-analyse.js?v=20261222l"></script>
 <script>
 (function(){
 'use strict';
@@ -498,27 +498,27 @@ const DISC={
   std10:{label:'10 m standard pistol',n:8,shots:5,max:10,dec:false,mouche:true,kind:'int'},
   vit10:{label:'10 m rapid fire pistol',n:8,shots:5,max:1,dec:false,mouche:false,kind:'hit'},
   v37:{label:'10 m 3/7 rapid fire pistol',n:6,shots:5,max:10,dec:false,mouche:false,kind:'int'},
-  c3x20:{label:'10 m 3-position rifle (3x20)',n:6,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Genou','Genou','Prone','Prone','Debout','Debout']},
-  cm10:{label:'10 m running target',n:4,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Lent','Lent','Rapide','Rapide']},
+  c3x20:{label:'10 m 3-position rifle (3x20)',n:6,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Kneeling','Kneeling','Prone','Prone','Standing','Standing']},
+  cm10:{label:'10 m running target',n:4,shots:10,max:10,dec:false,mouche:false,kind:'int',ph:['Slow','Slow','Fast','Fast']},
   p10:{label:'10 m air pistol',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'},
   c10:{label:'10 m air rifle',prec:true,n:6,shots:10,max:10.9,dec:true,mouche:false,kind:'dec'},
-  p25:{label:'25 m pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
-  pc25:{label:'25 m centre-fire pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Vit.','Vit.','Vit.','Vit.','Vit.','Vit.']},
+  p25:{label:'25 m pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Rapid','Rapid','Rapid','Rapid','Rapid','Rapid']},
+  pc25:{label:'25 m centre-fire pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Prec.','Prec.','Prec.','Prec.','Rapid','Rapid','Rapid','Rapid','Rapid','Rapid']},
   vo25:{label:'25 m rapid fire pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',targets:true,ph:['8 s','8 s','6 s','6 s','4 s','4 s','8 s','8 s','6 s','6 s','4 s','4 s']},
   std25:{label:'25 m standard pistol',n:12,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['150 s','150 s','150 s','150 s','20 s','20 s','20 s','20 s','10 s','10 s','10 s','10 s']},
   t830:{label:'TAR Pistol / revolver, modern service arms',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
   t831:{label:'TAR Service rapid fire',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['20 s','20 s','10 s','10 s']},
   t832:{label:'TAR Pistol / revolver, historical service arms',n:6,shots:5,max:10,dec:false,mouche:true,kind:'int',ser:['int','int','gong','gong','gong','gong'],gong:5,ph:['Prec.','Prec.','20 s','20 s','10 s','10 s']},
-  t810:{label:'TAR Bolt-action rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t811:{label:'TAR Modified rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t812:{label:'TAR Modified rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t813:{label:'TAR Any rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t815:{label:'TAR Semi-automatic rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t816:{label:'TAR Semi-automatic rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t820:{label:'TAR Military training rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t821:{label:'TAR Semi-automatic .22 LR rifle',n:4,shots:10,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t822:{label:'TAR Training rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
-  t823:{label:'TAR Military match rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Vit.','Vit.']},
+  t810:{label:'TAR Bolt-action rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t811:{label:'TAR Modified rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t812:{label:'TAR Modified rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t813:{label:'TAR Any rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t815:{label:'TAR Semi-automatic rifle, large calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t816:{label:'TAR Semi-automatic rifle, small calibre',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t820:{label:'TAR Military training rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t821:{label:'TAR Semi-automatic .22 LR rifle',n:4,shots:10,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t822:{label:'TAR Training rifle, seated',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
+  t823:{label:'TAR Military match rifle',n:4,shots:5,max:10,dec:false,mouche:true,kind:'int',ph:['Prec.','Prec.','Rapid','Rapid']},
   p50:{label:'50 m pistol',prec:true,n:6,shots:10,max:10,dec:false,mouche:true,kind:'int'}
 };
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -961,7 +961,7 @@ function sqEssais(){const v=M.sqv;if(!v||!v.shots)return[];return v.shots.filter
 function summary(){
   const D=d(),S=stats(M);
   const lines=[`${M.name||'Match'} · ${D.code} ${D.label} · ${CATN[M.cat||'S1']}${M.date?' · '+new Date(M.date).toLocaleDateString('en-GB'):''}`];
-  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · moy. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'H':'M'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
+  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · avg. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'H':'M'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
   {const es=sqEssais();if(es.length)lines.push(`Sighters (not counted): ${es.map(p=>D.dec?fmt(Math.round(p.sd*10)/10,true):Math.floor(p.sd+1e-9)).join(' ')}`)}
   lines.push(`Total: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} shots of ${N()})`}`);
   if(S.avg!==null&&D.kind!=='hit')lines.push(`Average per shot: ${S.avg.toFixed(2).replace('.',',')}${S.sdShot!=null?` · std dev. ${f2(S.sdShot)}`:''}`);
@@ -1030,7 +1030,7 @@ let jspdfP=null;
 function loadJsPDF(){if(window.jspdf)return Promise.resolve();if(jspdfP)return jspdfP;
   jspdfP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='../js/jspdf.umd.min.js';s.onload=()=>ok();s.onerror=()=>{jspdfP=null;ko(new Error('jsPDF'))};document.head.appendChild(s)});return jspdfP}
 function imgData(src){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);ok({d:c.toDataURL('image/png'),w:im.naturalWidth,h:im.naturalHeight})}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src=src})}
-const pdfTxt=s=>String(s??'').replace(/✱/g,'*').replace(/≈ ?/g,'moy. ').replace(/σ ?/g,'std dev. ').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/ | /g,' ');
+const pdfTxt=s=>String(s??'').replace(/✱/g,'*').replace(/≈ ?/g,'avg. ').replace(/σ ?/g,'std dev. ').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/ | /g,' ');
 function svgPng(svg,px){
   return new Promise(ok=>{try{let s=new XMLSerializer().serializeToString(svg);if(!/xmlns=/.test(s))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
     const vb=(svg.getAttribute('viewBox')||'0 0 100 60').trim().split(/[\s,]+/).map(Number),r=vb[3]/vb[2];

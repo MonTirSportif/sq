@@ -609,7 +609,7 @@
 <script defer="" src="https://pistol.montirsportif.com/js/footer-commun.js"></script>
 </footer>
 <script>document.querySelectorAll(".yt").forEach(function(w){var b=w.querySelector(".yt-btn");if(!b||w.dataset.bound)return;w.dataset.bound=1;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+w.dataset.id+"?autoplay=1&rel=0";f.title="Video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;w.innerHTML="";w.appendChild(f);});});</script>
-<script src="../js/sq-analyse.js?v=20261217ps"></script>
+<script src="../js/sq-analyse.js?v=20261222l"></script>
 <script>
 (function(){
 'use strict';
@@ -680,7 +680,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 /* ---------- Méta ---------- */
 function syncTitle(){const D=d();$('#fmTitle').innerHTML=`Meine SQ-Wettkämpfe`;
   $('#fmtInfo').innerHTML=`<b>${D.n*D.shots} Schüsse</b> · ${D.n} Serien zu ${D.shots} ${D.kind==='hit'?'Scheiben':'Schuss'} · ${esc(CATN[M.cat||'S1'])}${D.warn?` · <span class="warn">${esc(D.warn)}</span>`:''}`;
-  try{document.title=`My score sheet · ${D.code} ${D.label}`}catch(e){}}
+  try{document.title=`Mein Wettkampfbogen · ${D.code} ${D.label}`}catch(e){}}
 const TYPN={entrainement:'Training',match:'Wettkampf'};
 function syncMeta(){$('#disc').value=M.disc;$('#cat').value=M.cat||'S1';syncTitle();$('#mDate').value=M.date||'';$('#mName').value=M.name||'';$('#mType').value=M.type||'entrainement';$('#sampleNote').hidden=!M.sample}
 $('#mType').addEventListener('change',e=>{M.type=e.target.value;save();render();
@@ -701,8 +701,8 @@ $('#disc').addEventListener('change',e=>{
 /* ---------- Pavé ---------- */
 function buildPad(k){
   if(!k){const D=d();k=kindAt(D,Math.floor(curIdx()/D.shots))}padKind=k;let h='';
-  if(k==='gong'){const g=d().gong;h=`<div class="big"><button data-v="${g}" data-g="1" class="k10">Gong hit (${g})</button><button data-v="0" data-g="1" class="k0">Fehlschuss</button></div>`}
-  else if(k==='hit'){h='<div class="big"><button data-v="1" class="k10">Hit</button><button data-v="0" class="k0">Miss</button></div>'}
+  if(k==='gong'){const g=d().gong;h=`<div class="big"><button data-v="${g}" data-g="1" class="k10">Gong getroffen (${g})</button><button data-v="0" data-g="1" class="k0">Fehlschuss</button></div>`}
+  else if(k==='hit'){h='<div class="big"><button data-v="1" class="k10">Treffer</button><button data-v="0" class="k0">Fehlschuss</button></div>'}
   else if(k==='int'){
     h='<div class="pad">';
     [10,9,8,7,6,5,4,3,2,1,0].forEach(v=>{h+=`<button data-v="${v}" class="${v===10?'k10':v===0?'k0':''}">${v}</button>`});
@@ -771,7 +771,7 @@ function fixSq(u){try{var m=/[?&]s=([^&#]*)/.exec(u||'');if(!m)return u;var r=de
 
   // tuiles
   $('#tTot').textContent=fmt(S.tot,D.dec);
-  $('#tTotSub').textContent=`Ringe aus ${n} shot${n>1?'s':''} / ${N()} · maximum ${fmt(totMax(D),D.dec)}`;
+  $('#tTotSub').textContent=`Ringe aus ${n} ${n>1?'Schüssen':'Schuss'} / ${N()} · Maximum ${fmt(totMax(D),D.dec)}`;
   $('#tAvg').textContent=S.avg!==null?(D.kind==='hit'?Math.round(S.avg*100)+' %':S.avg.toFixed(2).replace('.',',')):'–';
   $('#tProj').textContent=S.complete?fmt(S.tot,D.dec):S.proj!==null?(D.dec?S.proj.toFixed(1):Math.round(S.proj)).toString().replace('.',','):'–';
   $('#tProjSub').textContent=S.complete?'Endergebnis':'Hochgerechnetes Gesamtergebnis bei diesem Tempo';
@@ -821,7 +821,7 @@ function drawSeries(S){
   for(let k=0;k<=steps;k++){const v=lo+(hi-lo)*k/steps;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="${css('--muted')}">${fmt(v,D.dec&&(hi-lo)<10)}</text>`}
   for(let i=0;i<D.n;i++)g+=`<text x="${x(i)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="${css('--muted')}">S${i+1}</text>`;
   const avg=known.reduce((a,v)=>a+v,0)/known.length;
-  g+=`<line x1="${L}" x2="${W-R}" y1="${y(avg)}" y2="${y(avg)}" stroke="${css('--muted')}" stroke-dasharray="2 3"/><text x="${L+4}" y="${y(avg)-5}" font-size="10" fill="${css('--muted')}">avg. ${fmt(avg,true)}${known.length>1?` · σ ${f2(sdev(known))}`:''}</text>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(avg)}" y2="${y(avg)}" stroke="${css('--muted')}" stroke-dasharray="2 3"/><text x="${L+4}" y="${y(avg)-5}" font-size="10" fill="${css('--muted')}">Mittel ${fmt(avg,true)}${known.length>1?` · σ ${f2(sdev(known))}`:''}</text>`;
   const pts=vals.map((v,i)=>v===null?null:[x(i),y(v)]).filter(Boolean);
   if(pts.length>1){g+=`<path d="M${pts[0][0]},${y(lo)} L${pts.map(p=>p.join(',')).join(' L')} L${pts[pts.length-1][0]},${y(lo)} Z" fill="${css('--ink')}" fill-opacity=".07"/>`;
     g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${css('--ink')}" stroke-width="2"/>`}
@@ -921,7 +921,7 @@ function renderHist(){
     let g='';[lo,hi].forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="${css('--line')}"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="10" fill="${css('--muted')}">${fmt(t,D.dec)}</text>`});
     g+=`<polyline points="${same.map((h,i)=>x(i)+','+y(h.tot)).join(' ')}" fill="none" stroke="${css('--accent')}" stroke-width="2"/>`;
     same.forEach((h,i)=>{const last=i===same.length-1;g+=`<circle cx="${x(i)}" cy="${y(h.tot)}" r="${last?5:3}" fill="${css('--accent')}"/>`;
-      if(last||same.length<=8)g+=`<text x="${x(i)}" y="${Hh-6}" text-anchor="middle" font-size="10" fill="${css('--muted')}">${h.date?new Date(h.date).toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit'}):''}</text>`});
+      if(last||same.length<=8)g+=`<text x="${x(i)}" y="${Hh-6}" text-anchor="middle" font-size="10" fill="${css('--muted')}">${h.date?new Date(h.date).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}):''}</text>`});
     same.forEach((h,i)=>{const last=i===same.length-1;if(!last&&same.length>15)return;const yy=y(h.tot),up=yy-T>14,an=i===0?'start':(last?'end':'middle'),dx=i===0?6:(last?4:0);g+=`<text x="${x(i)+dx}" y="${up?yy-9:yy+16}" text-anchor="${an}" font-size="${last?12:10}" font-weight="${last?600:500}" fill="${css('--ink')}">${fmt(h.tot,D.dec)}</text>`});
     prog.innerHTML=g;
   }
@@ -931,7 +931,7 @@ function renderHist(){
   const rec={};H.forEach(h=>{const k=key(h);if(h.complete&&(!rec[k]||h.tot>rec[k]))rec[k]=h.tot});
   $('#hist').innerHTML=list.length?foldHist(list.slice().reverse().map(h=>{const D=spec(h.disc,h.cat||'S1');
     const isRec=h.complete&&rec[key(h)]===h.tot;
-    return `<div class="hrow"><div><div>${esc(h.name)||'Wettkampf'}${TYPN[h.type]?` <span class="pill">${TYPN[h.type]}</span>`:''}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('en-GB'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · unvollständig'}</div>${h.sqv&&/^https:\/\/sqm\.app\//.test(h.sqv.link||'')?`<div><a class="sqlk" href="${esc(h.sqv.link)}" target="_blank" rel="noopener" title="Wettkampf der SQ-Scheibe in neuem Tab öffnen" style="color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none">🔗 SQ-Link ↗</a></div>`:''}</div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Öffnen</button><button class="del" data-del="${h.saved}">Löschen</button></div>`}))
+    return `<div class="hrow"><div><div>${esc(h.name)||'Wettkampf'}${TYPN[h.type]?` <span class="pill">${TYPN[h.type]}</span>`:''}${isRec?' <span class="pill up">record</span>':''}</div><div class="muted">${h.date?new Date(h.date).toLocaleDateString('de-DE'):''} · ${D.code} · ${D.label}${h.cat?' · '+(CATN[h.cat]||h.cat):''}${h.complete?'':' · unvollständig'}</div>${h.sqv&&/^https:\/\/sqm\.app\//.test(h.sqv.link||'')?`<div><a class="sqlk" href="${esc(h.sqv.link)}" target="_blank" rel="noopener" title="Wettkampf der SQ-Scheibe in neuem Tab öffnen" style="color:var(--accent);font-weight:600;font-size:.9rem;text-decoration:none">🔗 SQ-Link ↗</a></div>`:''}</div><b>${fmt(h.tot,D.dec)}</b><button class="del" data-open="${h.saved}">Öffnen</button><button class="del" data-del="${h.saved}">Löschen</button></div>`}))
     :'<p class="muted" style="margin:0">Kein Wettkampf gespeichert.</p>';
 }
 $('#hDisc')&&$('#hDisc').addEventListener('click',e=>{const b=e.target.closest('[data-hk]');if(!b)return;const L0=H.slice();const kk=h=>{const D=spec(h.disc,h.cat||'S1');return D.code+'/'+D.n*D.shots};hSel={k:b.dataset.hk,m:kk(M)};renderHist()});
@@ -978,7 +978,7 @@ function sqApply(shots,card,src,all,start){
     if(D.kind==='dec')return{v:isNaN(r.sd)?r.si:Math.round(r.sd*10)/10,x:0};
     let mx=0;if(disc==='p10'&&r.si===10&&!isNaN(r.x)&&!isNaN(r.y)&&Math.hypot(r.x,r.y)<=4.75)mx=1;
     return{v:Math.min(isNaN(r.si)?0:r.si,D.max),x:mx}});
-  M={cat:M.cat||'S1',type:M.type||'entrainement',disc:disc,date:iso,name:'SQ importieren'+(card?' · '+card:''),place:'',shots:list,sample:false};
+  M={cat:M.cat||'S1',type:M.type||'entrainement',disc:disc,date:iso,name:'SQ-Import'+(card?' · '+card:''),place:'',shots:list,sample:false};
   wantDisc=null;sel=null;pendingInt=null;buildPad();save();syncMeta();render();
   if(all&&all.length){const xr=disc==='p10'?4.75:-1;
     const view={disc:disc,card:card||D.label,start:start||(isNaN(shots[0].ts)?Date.now():shots[0].ts),
@@ -1004,8 +1004,8 @@ function sqImport(text){sqLastLink=null;
   const num=v=>parseFloat(String(v??'').replace(',','.'));
   const shots=imp.filter(r=>!/sight/i.test(r['serie type']||'')&&!/essai/i.test(r['serie']||''))
     .sort((a,b)=>num(a['impact order'])-num(b['impact order']))
-    .map(r=>({si:num(r['score (integer)']),sd:num(r['score (decimal)']),x:num(r['Position x']),y:num(r['Position y']),ts:num(r['timestamp'])}));
-  const all=imp.map(r=>({e:/sight/i.test(r['serie type']||'')||/essai/i.test(r['serie']||''),s:num(r['serie']),o:num(r['impact order']),sd:num(r['score (decimal)']),x:num(r['Position x']),y:num(r['Position y']),ts:num(r['timestamp'])}));
+    .map(r=>({si:num(r['score (integer)']),sd:num(r['score (decimal)']),x:num(r['position x']),y:num(r['position y']),ts:num(r['timestamp'])}));
+  const all=imp.map(r=>({e:/sight/i.test(r['serie type']||'')||/essai/i.test(r['serie']||''),s:num(r['serie']),o:num(r['impact order']),sd:num(r['score (decimal)']),x:num(r['position x']),y:num(r['position y']),ts:num(r['timestamp'])}));
   const t0=Math.min(...all.map(p=>p.ts).filter(v=>!isNaN(v)));
   sqLastLink='';sqApply(shots,card,'der SQ-Datei',all,isFinite(t0)?t0:undefined);
 }
@@ -1081,11 +1081,11 @@ $('#sqFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)retur
 function sqEssais(){const v=M.sqv;if(!v||!v.shots)return[];return v.shots.filter(p=>p.e).slice().sort((a,b)=>(a.t||0)-(b.t||0)||a.o-b.o)}
 function summary(){
   const D=d(),S=stats(M);
-  const lines=[`${M.name||'Wettkampf'} · ${D.code} ${D.label} · ${CATN[M.cat||'S1']}${M.date?' · '+new Date(M.date).toLocaleDateString('en-GB'):''}`];
-  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · moy. ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'T':'F'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
+  const lines=[`${M.name||'Wettkampf'} · ${D.code} ${D.label} · ${CATN[M.cat||'S1']}${M.date?' · '+new Date(M.date).toLocaleDateString('de-DE'):''}`];
+  S.ser.forEach((s,i)=>{if(s.shots.length)lines.push(`S${i+1}: ${fmt(s.tot,D.dec)}${D.prec?` · Mittel ${(s.tot/s.shots.length).toFixed(2).replace('.',',')}${s.shots.length>1?` · σ ${f2(sdev(s.shots.map(x=>x.v)))}`:''} · 10 : ${s.shots.filter(x=>x.v>=10).length}`:''}  (${s.shots.map(x=>D.kind==='hit'?(x.v?'T':'F'):x.x?'X':fmt(x.v,D.dec)).join(' ')})`)});
   {const es=sqEssais();if(es.length)lines.push(`Probeschüsse (nicht gezählt): ${es.map(p=>D.dec?fmt(Math.round(p.sd*10)/10,true):Math.floor(p.sd+1e-9)).join(' ')}`)}
   lines.push(`Summe: ${fmt(S.tot,D.dec)} / ${fmt(totMax(D),D.dec)}${S.complete?'':` (${S.n} Schüsse von ${N()})`}`);
-  if(S.avg!==null&&D.kind!=='hit')lines.push(`Durchschnitt pro Schuss: ${S.avg.toFixed(2).replace('.',',')}${S.sdShot!=null?` · std dev. ${f2(S.sdShot)}`:''}`);
+  if(S.avg!==null&&D.kind!=='hit')lines.push(`Durchschnitt pro Schuss: ${S.avg.toFixed(2).replace('.',',')}${S.sdShot!=null?` · Standardabw. ${f2(S.sdShot)}`:''}`);
   if(S.sdSer!=null)lines.push(`Standardabweichung der Serien: ${f2(S.sdSer)}`);
   if(D.mouche)lines.push(`Innenzehner: ${S.mo}`);
   if(M.shots.length){const rs=rankStats();
@@ -1151,7 +1151,7 @@ let jspdfP=null;
 function loadJsPDF(){if(window.jspdf)return Promise.resolve();if(jspdfP)return jspdfP;
   jspdfP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='../js/jspdf.umd.min.js';s.onload=()=>ok();s.onerror=()=>{jspdfP=null;ko(new Error('jsPDF'))};document.head.appendChild(s)});return jspdfP}
 function imgData(src){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);ok({d:c.toDataURL('image/png'),w:im.naturalWidth,h:im.naturalHeight})}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src=src})}
-const pdfTxt=s=>String(s??'').replace(/✱/g,'*').replace(/≈ ?/g,'moy. ').replace(/σ ?/g,'Standardabw. ').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/ | /g,' ');
+const pdfTxt=s=>String(s??'').replace(/✱/g,'*').replace(/≈ ?/g,'Mittel ').replace(/σ ?/g,'Standardabw. ').replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/ | /g,' ');
 function svgPng(svg,px){
   return new Promise(ok=>{try{let s=new XMLSerializer().serializeToString(svg);if(!/xmlns=/.test(s))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
     const vb=(svg.getAttribute('viewBox')||'0 0 100 60').trim().split(/[\s,]+/).map(Number),r=vb[3]/vb[2];
@@ -1170,7 +1170,7 @@ async function pdfSq(doc,P){
     if(svg)P.y+=await put(svg,cw)+2;c.querySelectorAll('.sqa-note').forEach(n=>note(n.textContent));P.y+=3};
   doc.addPage();P.y=16;
   doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(27,36,48);doc.text('Analyse der SQ-Scheibe',mL,P.y+4);P.y+=8;
-  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,120,135);doc.text(pdfTxt(`Ergebnisse ${dec?'in Zehnteln':'in ganzen Ringen'} · * : Innenzehn (X)`),mL,P.y+2);P.y+=6;
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110,120,135);doc.text(pdfTxt(`Ergebnisse ${dec?'in Zehnteln':'in ganzen Ringen'} · * : Innenzehner (X)`),mL,P.y+2);P.y+=6;
   // Cibles
   const C=parse(SQA.cibles(v,dec)),top=C.querySelector('.sqa-top');
   if(top){P.head('Scheiben',90);const w=78,y0=P.y;const hh=await put(top.querySelector('svg'),w,mL,1200);const x=mL+w+8;let yy=y0+4;
@@ -1189,7 +1189,7 @@ async function pdfSq(doc,P){
       const half=Math.ceil(li.length/2);doc.setFontSize(7.5);doc.setTextColor(60,70,85);
       li.forEach((l,j)=>{const cx=x+(j<half?0:tw/2),cy=P.y+2.5+(j%half)*3.6;doc.text(l,cx,cy)});P.y+=half*3.6+4;mx=Math.max(mx,P.y)}
     P.y=mx+2}
-  note('* : Innenzehn (X). Die Zahlen auf den Scheiben zeigen die Schussreihenfolge.');
+  note('* : Innenzehner (X). Die Zahlen auf den Scheiben zeigen die Schussreihenfolge.');
   // Évolution
   P.head('Entwicklung der Schüsse',70);for(const c of parse(SQA.evolution(v)).querySelectorAll('.sqa-card'))await cardBlock(c);
   // Séries
@@ -1227,7 +1227,7 @@ async function buildPDF(){
   doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(27,36,48);doc.text('Meine SQ-Wettkämpfe',mL,y+4);
   doc.setFontSize(11);doc.setTextColor(229,71,61);doc.text(pdfTxt(`${D.code} · ${D.label}`),mL,y+11);
   y+=20;doc.setFont('helvetica','normal');doc.setTextColor(60,70,85);doc.setFontSize(10);
-  const meta=[['Wettkampf oder Training',M.name||'-'],['Art',TYPN[M.type||'entrainement']],['Klasse',CATN[M.cat||'S1']],['Datum',M.date?new Date(M.date).toLocaleDateString('en-GB'):'-'],['Format',`${N()} Schüsse · ${D.n} Serien zu ${per}`]];
+  const meta=[['Wettkampf oder Training',M.name||'-'],['Art',TYPN[M.type||'entrainement']],['Klasse',CATN[M.cat||'S1']],['Datum',M.date?new Date(M.date).toLocaleDateString('de-DE'):'-'],['Format',`${N()} Schüsse · ${D.n} Serien zu ${per}`]];
   const colW=cw/meta.length;meta.forEach((m,i)=>{doc.setFontSize(8);doc.setTextColor(110,120,135);doc.text(pdfTxt(m[0].toUpperCase()),mL+i*colW,y);doc.setFontSize(10.5);doc.setTextColor(27,36,48);doc.text(doc.splitTextToSize(pdfTxt(m[1]),colW-3).slice(0,2),mL+i*colW,y+5)});
   y+=15;doc.setFontSize(9);doc.setTextColor(110,120,135);doc.text('Schütze:',mL,y);doc.text('Verein:',mL+cw/2,y);doc.setDrawColor(190,198,210);doc.line(mL+14,y+0.6,mL+cw/2-6,y+0.6);doc.line(mL+cw/2+11,y+0.6,mL+cw,y+0.6);
   y+=8;
@@ -1321,7 +1321,7 @@ async function buildPDF(){
         doc.setDrawColor(225,229,235);doc.line(mL,y+6.5,mL+cw,y+6.5);y+=6.5});y+=6}}
   }
   await pdfSq(doc,{mL,cw,W,get y(){return y},set y(v){y=v},ensure,head});
-  const np=doc.getNumberOfPages();for(let pg=1;pg<=np;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(140,150,165);doc.text(pdfTxt(`MonTirSportif · pistol.montirsportif.com/en/feuille-de-match.html · ${new Date().toLocaleDateString('en-GB')}${np>1?` · page ${pg}/${np}`:''}`),W/2,290,{align:'center'})}
+  const np=doc.getNumberOfPages();for(let pg=1;pg<=np;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(140,150,165);doc.text(pdfTxt(`MonTirSportif · sq.montirsportif.com/de/enregistrer-match.html · ${new Date().toLocaleDateString('de-DE')}${np>1?` · page ${pg}/${np}`:''}`),W/2,290,{align:'center'})}
   const fname=`wettkampfbogen-${(M.date||today())}-${D.code}`.replace(/[^\w\-]+/g,'-')+'.pdf';
   return{doc,fname};
 }
