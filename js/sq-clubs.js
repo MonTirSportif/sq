@@ -16,10 +16,20 @@
   var MAX = 40, loading = null;
   var base = (function () { var s = document.querySelector('script[src*="sq-clubs.js"]'); return s ? s.src.replace(/sq-clubs\.js.*$/, '') : 'js/'; })();
 
+  /* liste commune à tous les sites : table « clubs » de la base Matchs en Provence (lecture publique, numéro, nom, ville et code postal).
+     L'API rend 1000 lignes au plus : lecture par tranches. */
+  var CLUBS = 'https://jxubyokjdhvrdthnpaze.supabase.co/rest/v1/clubs?select=numero_fftir,nom,ville,code_postal&order=numero_fftir&limit=1000&offset=';
+  var CLE = 'sb_publishable_K7MWp9iGclMyA-8Yn6VYOg_p5vDq3f7';
   function load() {
-    if (window.MTS_CLUBS_FFTIR) return Promise.resolve(window.MTS_CLUBS_FFTIR);
     if (loading) return loading;
-    loading = new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = base + 'clubs-fftir.js?v=20261209cp'; s.onload = function () { ok(window.MTS_CLUBS_FFTIR || []); }; s.onerror = ko; document.head.appendChild(s); });
+    function suite(l) {
+      return fetch(CLUBS + l.length, { headers: { apikey: CLE } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+        l = l.concat(d.map(function (c) { return [c.numero_fftir, c.nom, c.ville || '', c.code_postal || '']; }));
+        return d.length === 1000 ? suite(l) : l;
+      });
+    }
+    loading = suite([]);
+    loading.catch(function () { loading = null; });  /* réseau absent : nouvel essai à la prochaine saisie */
     return loading;
   }
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
@@ -74,12 +84,13 @@
     var clubs = [], idx = [], items = [], act = -1;
     var n0 = numOf(inp.value); if (n0) sel.value = n0.slice(0, 2);
     drawLig();
-    load().then(function (d) { clubs = d; idx = d.map(function (c) { return norm(c[0] + ' ' + c[1] + ' ' + c[2] + ' ' + (c[3] || '')); }); }).catch(function () {});
+    function remplir() { return load().then(function (d) { clubs = d; idx = d.map(function (c) { return norm(c[0] + ' ' + c[1] + ' ' + c[2] + ' ' + (c[3] || '')); }); }); }
+    remplir().catch(function () {});
     function close() { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); act = -1; }
     function pick(c) { inp.value = label(c); sel.value = c[0].slice(0, 2); gridOpen = false; drawLig(); close(); inp.dispatchEvent(new Event('change', { bubbles: true })); }
     function hl(txt, words) { var h = esc(txt); words.forEach(function (w) { if (w.length < 2) return; var re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'); h = h.replace(re, '<mark>$1</mark>'); }); return h; }
     function show(force) {
-      if (!clubs.length) { load().then(function () { if (document.activeElement === inp) show(force); }); return; }
+      if (!clubs.length) { remplir().then(function () { if (clubs.length && document.activeElement === inp) show(force); }).catch(function () {}); return; }
       var lg = sel.value; if (lg === 'x') { close(); return; }
       var q = norm(inp.value), words = q ? q.split(' ') : [];
       if (!words.length && !(force && lg)) { close(); return; }
